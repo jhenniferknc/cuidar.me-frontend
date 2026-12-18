@@ -133,6 +133,23 @@
   background-color: #0284c7;
 }
 
+.btn-excluir-paciente {
+  margin-right: auto;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background-color: #dc3545;
+  color: white;
+}
+
+.btn-excluir-paciente:hover {
+  background-color: #b02a37;
+}
+
 .btn-voltar {
   padding: 12px 24px;
   border: none;

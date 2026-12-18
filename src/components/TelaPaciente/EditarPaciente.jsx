@@ -163,6 +163,23 @@ const EditarPaciente = () => {
       });
   }
 
+  const handleExcluir = () => {
+    const confirmou = window.confirm(
+      `Tem certeza que deseja excluir ${nome}? As consultas, prontuários e pagamentos deste paciente também serão excluídos.`
+    );
+    if (!confirmou) return;
+
+    api.delete(`/pacientes/remover/${lookupId}`)
+      .then(() => {
+        alert('Paciente excluído com sucesso!');
+        navigate('/paciente');
+      })
+      .catch((error) => {
+        console.error('Erro ao excluir paciente:', error);
+        alert('Não foi possível excluir o paciente.');
+      });
+  };
+
   return (
     <div className="cadastro-paciente">
       <div className="cadastro-card">
@@ -574,6 +591,9 @@ const EditarPaciente = () => {
           </section>
 
           <div className="form-actions">
+            <button type="button" className="btn-excluir-paciente" onClick={handleExcluir}>
+              Excluir
+            </button>
             <NavLink to="/paciente" className="btn-voltar">
               Voltar
             </NavLink>
