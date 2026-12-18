@@ -1,7 +1,36 @@
 import './Principal.css';
+import { useEffect, useState } from 'react';
+import api from '../../services/api';
+import { proximasConsultas } from '../../utils/atendimentos';
+import { formatarData, formatarDataPorExtenso, formatarHorario, formatarValor, metodoPagamentoLabel } from '../../utils/formatacao';
+
+const LIMITE_ITENS = 3;
 
 const Principal = () => {
   const psicologo = JSON.parse(localStorage.getItem('psicologo'));
+  const [consultas, setConsultas] = useState([]);
+  const [pagamentos, setPagamentos] = useState([]);
+
+  useEffect(() => {
+    api.get(`/psicologos/atendimentos/${psicologo.lookupId}`)
+      .then(response => {
+        setConsultas(proximasConsultas(response.data).slice(0, LIMITE_ITENS));
+      })
+      .catch(error => {
+        console.error('Erro ao buscar próximas consultas:', error);
+      });
+
+    api.get('/pagamentos/listar')
+      .then(response => {
+        const recentes = [...response.data]
+          .sort((a, b) => new Date(b.data) - new Date(a.data))
+          .slice(0, LIMITE_ITENS);
+        setPagamentos(recentes);
+      })
+      .catch(error => {
+        console.error('Erro ao buscar pagamentos:', error);
+      });
+  }, [psicologo.lookupId]);
 
   return (
     <div className="principal">
@@ -16,19 +45,31 @@ const Principal = () => {
 
           <div className="card consultas">
             <h2>Próximas consultas</h2>
-            <div className="consulta">
-              <span>Paciente (Online)</span>
-              <div className="data-horario">
-                📅 8 de Junho <strong>14h - 15h</strong>
-              </div>
-            </div>
+            {consultas.length > 0 ? (
+              consultas.map(consulta => (
+                <div className="consulta" key={consulta.lookupId}>
+                  <span>{consulta.pacienteNome} ({consulta.localidade === 'Online' ? 'Online' : 'Presencial'})</span>
+                  <div className="data-horario">
+                    📅 {formatarDataPorExtenso(consulta.data)} <strong>{formatarHorario(consulta.data)}</strong>
+                  </div>
+                </div>
+              ))
+            ) : (
+              <div className="consulta">Nenhuma consulta agendada.</div>
+            )}
           </div>
 
           <div className="card notas">
             <h2>Notas</h2>
-            <div className="nota">
-              Paciente efetuou o pagamento!
-            </div>
+            {pagamentos.length > 0 ? (
+              pagamentos.map(pagamento => (
+                <div className="nota" key={pagamento.lookupId}>
+                  Pagamento de {formatarValor(pagamento.valor)} recebido em {formatarData(pagamento.data)} ({metodoPagamentoLabel[pagamento.metodo] || pagamento.metodo})
+                </div>
+              ))
+            ) : (
+              <div className="nota">Nenhum pagamento registrado.</div>
+            )}
           </div>
         </div>
       </main>

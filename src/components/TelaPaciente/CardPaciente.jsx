@@ -3,8 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPhone, faCalendarAlt, faClock, faEye, faEdit, faCalendar, faMapMarkerAlt, faHospital, faInfoCircle, faGenderless, faHeart, faBriefcase, faBookOpen, faBook } from '@fortawesome/free-solid-svg-icons';
 import { useState } from 'react';
+import { pacienteEstaAtivo, proximasConsultas, ultimaSessao } from '../../utils/atendimentos';
+import { formatarData as formatarDataConsulta, formatarHorario } from '../../utils/formatacao';
 
-const CardPaciente = ({ paciente }) => {
+const CardPaciente = ({ paciente, atendimentos = [] }) => {
     const navigate = useNavigate();
 
     const [mostrarDetalhes, setMostrarDetalhes] = useState(false);
@@ -40,6 +42,9 @@ const CardPaciente = ({ paciente }) => {
     };
 
     const idade = calcularIdade(dataNascimento);
+    const ativo = pacienteEstaAtivo(atendimentos);
+    const proximaConsulta = proximasConsultas(atendimentos)[0];
+    const ultimaConsulta = ultimaSessao(atendimentos);
 
     return (
         <div className="card-paciente">
@@ -51,13 +56,13 @@ const CardPaciente = ({ paciente }) => {
                     <h3>{nome}</h3>
                     <p>{idade} anos</p>
                 </div>  
-                <span className="status-badge ativo">ativo</span>
+                <span className={`status-badge ${ativo ? 'ativo' : 'inativo'}`}>{ativo ? 'ativo' : 'inativo'}</span>
             </div>
 
             <div className="card-body-paciente">
                 <p><FontAwesomeIcon icon={faPhone} />{paciente.telefone}</p>
-                <p><FontAwesomeIcon icon={faCalendarAlt} /> <strong>Próxima consulta:</strong>24/01/2025 10:30</p>
-                <p><FontAwesomeIcon icon={faClock} /> <strong>Última sessão:</strong>17/01/2025</p>
+                <p><FontAwesomeIcon icon={faCalendarAlt} /> <strong>Próxima consulta:</strong>{proximaConsulta ? `${formatarDataConsulta(proximaConsulta.data)} ${formatarHorario(proximaConsulta.data)}` : '-'}</p>
+                <p><FontAwesomeIcon icon={faClock} /> <strong>Última sessão:</strong>{ultimaConsulta ? formatarDataConsulta(ultimaConsulta.data) : '-'}</p>
             </div>
 
             <div className="card-footer">

@@ -132,3 +132,7 @@ body {
   margin-top: 8px;
   font-weight: 500;
 }
+.consulta + .consulta,
+.nota + .nota {
+  margin-top: 12px;
+}
