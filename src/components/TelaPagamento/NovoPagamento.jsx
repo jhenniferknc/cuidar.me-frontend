@@ -11,6 +11,8 @@ const NovoPagamento = ({onClose, onPagamentoCriado}) => {
     const [busca, setBusca] = useState("");
     const [pacientes, setPacientes] = useState([]);
     const [pacienteSelecionado, setPacienteSelecionado] = useState(null);
+    const [atendimentos, setAtendimentos] = useState([]);
+    const [atendimentoId, setAtendimentoId] = useState('');
 
     useEffect(() => {
         const buscarPacientes = async () => {
@@ -38,9 +40,40 @@ const NovoPagamento = ({onClose, onPagamentoCriado}) => {
         .filter(paciente => paciente.nome.toLowerCase().includes(busca.toLowerCase()))
         : [];
 
+    useEffect(() => {
+        setAtendimentoId('');
+        setAtendimentos([]);
+        if (!pacienteSelecionado) return;
+
+        api.get(`/pacientes/atendimentos/${pacienteSelecionado.lookupId}`)
+            .then(response => {
+                const atendimentosValidos = response.data
+                    .filter(atendimento => atendimento.status !== 'CANCELADO')
+                    .sort((a, b) => new Date(b.data) - new Date(a.data));
+                setAtendimentos(atendimentosValidos);
+            })
+            .catch(error => {
+                console.error('Erro ao buscar as consultas do paciente', error);
+            });
+    }, [pacienteSelecionado]);
+
     const handleSelecionarPaciente = (paciente) => {
         setPacienteSelecionado(paciente);
         setBusca(paciente.nome);
+    };
+
+    const formatarConsulta = (atendimento) => {
+        const dataObj = new Date(atendimento.data);
+        const data = dataObj.toLocaleDateString('pt-BR');
+        const horario = dataObj.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        return `${data} às ${horario} - ${atendimento.localidade}`;
+    };
+
+    const dataHoraLocal = () => {
+        const agora = new Date();
+        const doisDigitos = (n) => String(n).padStart(2, '0');
+        return `${agora.getFullYear()}-${doisDigitos(agora.getMonth() + 1)}-${doisDigitos(agora.getDate())}`
+            + `T${doisDigitos(agora.getHours())}:${doisDigitos(agora.getMinutes())}:${doisDigitos(agora.getSeconds())}`;
     };
 
     const handleCriarPagamento = async (event) => {
@@ -49,19 +82,27 @@ const NovoPagamento = ({onClose, onPagamentoCriado}) => {
             alert("Por favor, selecione um paciente da lista");
             return;
         }
-        
+
+        if (!atendimentoId) {
+            alert("Por favor, selecione a consulta referente ao pagamento");
+            return;
+        }
+
+        const valor = parseFloat(quantia.replace(',', '.'));
+        if (Number.isNaN(valor) || valor <= 0) {
+            alert("Informe um valor válido");
+            return;
+        }
+
         const novoPagamento = {
-            valor: parseFloat(quantia.replace(',', '.')),
-            metodo: metodo,
-            data: new Date().toISOString(), 
-            status: 'PAGO',
-            paciente: {
-                lookupId: pacienteSelecionado.lookupId 
-            }
-        } 
+            valor,
+            metodo,
+            data: dataHoraLocal(),
+            status: 'PAGO'
+        };
 
         try {
-            const response = await api.post('/pagamento/cadastrar', novoPagamento);
+            const response = await api.post(`/atendimentos/cadastrar-pagamento/${atendimentoId}`, novoPagamento);
             alert("Pagamento realizado com sucesso");
 
             if(onPagamentoCriado){
@@ -102,7 +143,6 @@ const NovoPagamento = ({onClose, onPagamentoCriado}) => {
                             <div className="resultados-busca">
                                 {pacientesFiltrados.map(paciente => (
                                     <div
-                                        // --- CORREÇÃO 3: Usar lookupId como key ---
                                         key={paciente.lookupId}
                                         className="resultado-item"
                                         onClick={() => handleSelecionarPaciente(paciente)}
@@ -113,6 +153,29 @@ const NovoPagamento = ({onClose, onPagamentoCriado}) => {
                             </div>
                         )}
                     </div>
+
+                    {pacienteSelecionado && (
+                        <div className="form-group">
+                            <label htmlFor="atendimento">Consulta</label>
+                            <div className="select-wrapper">
+                                <select
+                                    id="atendimento"
+                                    value={atendimentoId}
+                                    onChange={(e) => setAtendimentoId(e.target.value)}
+                                    required
+                                >
+                                    <option value="">
+                                        {atendimentos.length > 0 ? 'Selecione a consulta' : 'Nenhuma consulta encontrada para este paciente'}
+                                    </option>
+                                    {atendimentos.map(atendimento => (
+                                        <option key={atendimento.lookupId} value={atendimento.lookupId}>
+                                            {formatarConsulta(atendimento)}
+                                        </option>
+                                    ))}
+                                </select>
+                            </div>
+                        </div>
+                    )}
 
                     <div className="form-row">
                         <div className="form-group">
