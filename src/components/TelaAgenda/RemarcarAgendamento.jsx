@@ -8,12 +8,10 @@ const RemarcarAgendamento = ({ consulta, onSalvar, onCancelar }) => {
     const [tipo, setTipo] = useState('');
 
     useEffect(() => {
-        const dataObj = new Date(consulta.data);
-        const dataISO = dataObj.toISOString().split('T')[0];
-        const hora = dataObj.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        const [dataConsulta = '', horaConsulta = ''] = (consulta.data || '').split('T');
 
-        setData(dataISO);
-        setHorario(hora);
+        setData(dataConsulta);
+        setHorario(horaConsulta.slice(0, 5));
         setLocalidade(consulta.localidade);
         setTipo(consulta.localidade === 'Online' ? 'online' : 'presencial');
     }, [consulta]);

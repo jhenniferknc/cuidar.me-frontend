@@ -1,17 +1,15 @@
 import { useState, useEffect } from 'react';
 import api from '../../services/api';
-import { useNavigate } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronDown, faFileLines } from '@fortawesome/free-solid-svg-icons';
 import './ProntuarioList.css';
 
 const ProntuarioList = ({ busca }) => {
-    const navigate = useNavigate();
-    
     const [pacientes, setPacientes] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [pacienteAbertoId, setPacienteAbertoId] = useState(null);
+    const [prontuarioAbertoId, setProntuarioAbertoId] = useState(null);
 
     useEffect(() => {
         const psicologoSalvo = localStorage.getItem('psicologo');
@@ -46,6 +44,13 @@ const ProntuarioList = ({ busca }) => {
         setPacienteAbertoId(pacienteAbertoId === pacienteId ? null : pacienteId);
     };
 
+    const toggleDetalhesProntuario = (prontuarioId) => {
+        setProntuarioAbertoId(prontuarioAbertoId === prontuarioId ? null : prontuarioId);
+    };
+
+    const resumirDescricao = (descricao = '') =>
+        descricao.length > 100 ? `${descricao.substring(0, 100)}...` : descricao;
+
     const pacientesFiltrados = pacientes.filter(p => 
         p.nome.toLowerCase().includes(busca.toLowerCase())
     );
@@ -77,15 +82,19 @@ const ProntuarioList = ({ busca }) => {
                                             <div className="prontuario-item-info">
                                                 <FontAwesomeIcon icon={faFileLines} />
                                                 <div>
-                                                    <strong>Data: {new Date(prontuario.dataRegistro).toLocaleDateString('pt-BR', {timeZone: 'UTC'})}</strong>
-                                                    <p>{prontuario.descricao.substring(0, 100)}...</p>
+                                                    <strong>Data: {new Date(prontuario.dataRegistro).toLocaleDateString('pt-BR')}</strong>
+                                                    {prontuarioAbertoId === prontuario.lookupId ? (
+                                                        <p className="descricao-completa">{prontuario.descricao}</p>
+                                                    ) : (
+                                                        <p>{resumirDescricao(prontuario.descricao)}</p>
+                                                    )}
                                                 </div>
                                             </div>
                                             <button 
                                                 className="btn-ver-detalhes" 
-                                                onClick={() => navigate(`/prontuarios/${prontuario.lookupId}`)}
+                                                onClick={() => toggleDetalhesProntuario(prontuario.lookupId)}
                                             >
-                                                Ver Detalhes
+                                                {prontuarioAbertoId === prontuario.lookupId ? 'Ocultar Detalhes' : 'Ver Detalhes'}
                                             </button>
                                         </div>
                                     ))

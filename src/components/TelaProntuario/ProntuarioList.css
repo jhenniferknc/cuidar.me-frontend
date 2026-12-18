@@ -88,7 +88,12 @@
     color: #6b7280;
 }
 
+.prontuario-item-info p.descricao-completa {
+    white-space: pre-wrap;
+}
+
 .btn-ver-detalhes {
+    flex-shrink: 0;
     background-color: #f3e8ff;
     color: #7c3aed;
     border: none;

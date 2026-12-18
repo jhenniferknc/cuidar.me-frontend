@@ -13,7 +13,7 @@ const Agendamento = () => {
                 onMudarAba={setAbaAtiva} 
             />
             <main>
-                {abaAtiva === 'novo' && <NovoAgendamento />}
+                {abaAtiva === 'novo' && <NovoAgendamento onAgendado={() => setAbaAtiva('consultas')} />}
                 {abaAtiva === 'consultas' && <ConsultasAgendadas />}
             </main>
         </div>

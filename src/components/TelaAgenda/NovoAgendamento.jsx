@@ -6,7 +6,7 @@ import { useState, useEffect } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useNavigate } from 'react-router-dom';
 
-const NovoAgendamento = () => {
+const NovoAgendamento = ({ onAgendado }) => {
     const [pacientes, setPacientes] = useState([]);
     const [busca, setBusca] = useState("");
 
@@ -83,7 +83,11 @@ const NovoAgendamento = () => {
         api.post(`/pacientes/cadastrar-atendimentos/${pacienteSelecionado.lookupId}`, atendimento)
             .then(() => {
                 alert("Atendimento agendado com sucesso!");
-                navigate('/paciente');
+                if (onAgendado) {
+                    onAgendado();
+                } else {
+                    navigate('/agenda');
+                }
             })
             .catch(err => {
                 console.error("Erro ao salvar atendimento:", err);
