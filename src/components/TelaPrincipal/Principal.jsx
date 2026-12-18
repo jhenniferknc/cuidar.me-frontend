@@ -1,22 +1,7 @@
 import './Principal.css';
-import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 
 const Principal = () => {
-  const navigate = useNavigate();
-  const [psicologo, setPsicologo] = useState(null);
-
-  useEffect(() => {
-    const dadosSalvos = localStorage.getItem('psicologo');
-    if (dadosSalvos) {
-      setPsicologo(JSON.parse(dadosSalvos));
-    } else {
-      alert('Você precisa estar logado!');
-      navigate('/');
-    }
-  }, []);
-
-  if (!psicologo) return null;
+  const psicologo = JSON.parse(localStorage.getItem('psicologo'));
 
   return (
     <div className="principal">

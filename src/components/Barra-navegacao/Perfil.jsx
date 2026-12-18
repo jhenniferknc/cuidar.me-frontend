@@ -1,23 +1,9 @@
-import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
 import { faUser, faEnvelope, faPencilAlt } from '@fortawesome/free-solid-svg-icons';
 import './Perfil.css';
 
 const Perfil = () => {
-    const navigate = useNavigate();
-    const [psicologo, setPsicologo] = useState(null);
-
-    useEffect(() => {
-        const dadosSalvos = localStorage.getItem('usuarioLogado');
-        if (dadosSalvos) {
-            setPsicologo(JSON.parse(dadosSalvos));
-        } else {
-            alert('Você precisa estar logado!');
-            navigate('/');
-        }
-    }, []);
+    const psicologo = JSON.parse(localStorage.getItem('psicologo'));
 
     return (
         <div className="perfil-background">

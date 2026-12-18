@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Outlet } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Outlet, Navigate } from 'react-router-dom';
 import LoginCadastro from './components/TelaInicial/TelaInicial';
 import Login from './components/TelasLoginCadastro/Login';
 import Cadastro from './components/TelasLoginCadastro/Cadastro';
@@ -18,6 +18,10 @@ import ProntuarioCard from './components/TelaProntuario/ProntuarioCard';
 import Prontuario from './components/TelaProntuario/Prontuario';
 
 const MainLayout = () => {
+  if (!localStorage.getItem('psicologo')) {
+    return <Navigate to="/login" replace />;
+  }
+
   return (
     <>
     <BarraNavegacao />
@@ -48,10 +52,7 @@ function App() {
           <Route path='/novoProntuario' element={<NovoProntuario />}/>
           <Route path="/prontuario" element={<Prontuario />} />
           <Route path='/perfil' element={< Perfil />}/>
-          <Route/>
         </Route>
-
-        <Route element={<Perfil/>}></Route>
       </Routes>
     </BrowserRouter>
   )
