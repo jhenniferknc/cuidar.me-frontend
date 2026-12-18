@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import api from '../../services/api';
+import { obterPsicologoLogado } from '../../services/sessao';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronDown, faFileLines } from '@fortawesome/free-solid-svg-icons';
 import './ProntuarioList.css';
@@ -12,16 +13,7 @@ const ProntuarioList = ({ busca }) => {
     const [prontuarioAbertoId, setProntuarioAbertoId] = useState(null);
 
     useEffect(() => {
-        const psicologoSalvo = localStorage.getItem('psicologo');
-        if (!psicologoSalvo) {
-            setError("Sessão expirada. Faça o login novamente.");
-            setLoading(false);
-            return;
-        }
-
-        const psicologo = JSON.parse(psicologoSalvo);
-    
-        const url = `/psicologos/pacientes/${psicologo.lookupId}`;
+        const url = `/psicologos/pacientes/${obterPsicologoLogado().lookupId}`;
 
         api.get(url)
             .then(response => {

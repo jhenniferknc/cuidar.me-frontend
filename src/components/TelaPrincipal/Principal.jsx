@@ -1,13 +1,14 @@
 import './Principal.css';
 import { useEffect, useState } from 'react';
 import api from '../../services/api';
+import { obterPsicologoLogado } from '../../services/sessao';
 import { proximasConsultas } from '../../utils/atendimentos';
 import { formatarData, formatarDataPorExtenso, formatarHorario, formatarValor, metodoPagamentoLabel } from '../../utils/formatacao';
 
 const LIMITE_ITENS = 3;
 
 const Principal = () => {
-  const psicologo = JSON.parse(localStorage.getItem('psicologo'));
+  const psicologo = obterPsicologoLogado();
   const [consultas, setConsultas] = useState([]);
   const [pagamentos, setPagamentos] = useState([]);
 

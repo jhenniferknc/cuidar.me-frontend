@@ -16,9 +16,10 @@ import BotoesProntuario from './components/TelaProntuario/BotoesProntuario';
 import NovoProntuario from './components/TelaProntuario/NovoProntuario';
 import './components/TelaProntuario/ProntuarioCard.css';
 import Prontuario from './components/TelaProntuario/Prontuario';
+import { estaLogado } from './services/sessao';
 
 const MainLayout = () => {
-  if (!localStorage.getItem('psicologo')) {
+  if (!estaLogado()) {
     return <Navigate to="/login" replace />;
   }
 

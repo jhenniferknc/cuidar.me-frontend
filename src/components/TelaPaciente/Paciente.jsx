@@ -1,5 +1,6 @@
 import './Paciente.css';
 import api from '../../services/api';
+import { obterPsicologoLogado } from '../../services/sessao';
 import { useEffect, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faUserFriends, faCalendarDay, faClock, faSearch, faFilter, faPlus } from '@fortawesome/free-solid-svg-icons';
@@ -15,32 +16,23 @@ const Paciente = () => {
     const [statusFiltro, setStatusFiltro] = useState("todos");
 
     useEffect(() => {
-        const psicologoSalvo = localStorage.getItem('psicologo');
+        const psicologoLookupId = obterPsicologoLogado().lookupId;
 
-        if (psicologoSalvo) {
-            const psicologo = JSON.parse(psicologoSalvo);
-            const psicologoLookupId = psicologo.lookupId;
+        api.get(`/psicologos/pacientes/${psicologoLookupId}`)
+            .then(response => {
+                setPacientes(response.data);
+            })
+            .catch(error => {
+                console.error('Erro ao buscar pacientes do psicólogo:', error);
+            });
 
-            if (psicologoLookupId) {
-                api.get(`/psicologos/pacientes/${psicologoLookupId}`)
-                    .then(response => {
-                        setPacientes(response.data);
-                    })
-                    .catch(error => {
-                        console.error('Erro ao buscar pacientes do psicólogo:', error);
-                    });
-
-                api.get(`/psicologos/atendimentos/${psicologoLookupId}`)
-                    .then(response => {
-                        setAtendimentos(response.data);
-                    })
-                    .catch(error => {
-                        console.error('Erro ao buscar consultas do psicólogo:', error);
-                    });
-            }
-        } else {
-            console.error("Nenhum psicólogo logado encontrado.");
-        }
+        api.get(`/psicologos/atendimentos/${psicologoLookupId}`)
+            .then(response => {
+                setAtendimentos(response.data);
+            })
+            .catch(error => {
+                console.error('Erro ao buscar consultas do psicólogo:', error);
+            });
     }, []);
 
     const atendimentosPorPaciente = agruparPorPaciente(atendimentos);

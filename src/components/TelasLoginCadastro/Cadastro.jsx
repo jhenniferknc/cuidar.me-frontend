@@ -1,5 +1,6 @@
 import './LoginCadastro.css';
 import api from '../../services/api';
+import { iniciarSessao } from '../../services/sessao';
 import logonome from '../../assets/logonome.png';
 import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
@@ -23,8 +24,7 @@ const Cadastro = () => {
 
         api.post('/psicologos/cadastrar', psicologo)
             .then((response) => {
-                const psicologoCadastrado = response.data;
-                localStorage.setItem('psicologo', JSON.stringify(psicologoCadastrado));
+                iniciarSessao(response.data);
                 alert('Psicólogo cadastrado com sucesso!');
                 navigate('/principal');
             })

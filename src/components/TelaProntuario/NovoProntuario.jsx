@@ -1,6 +1,7 @@
 import './NovoProntuario.css';
 import { useState, useEffect } from 'react';
 import api from '../../services/api';
+import { obterPsicologoLogado } from '../../services/sessao';
 import { useNavigate } from 'react-router-dom';
 
 const NovoProntuario = () => {
@@ -15,14 +16,7 @@ const NovoProntuario = () => {
     const [mostrarSugestoes, setMostrarSugestoes] = useState(false);
 
     useEffect(() => {
-        const psicologoSalvo = localStorage.getItem('psicologo');
-        if (!psicologoSalvo) {
-            alert("Sessão expirada. Faça o login novamente.");
-            navigate('/');
-            return;
-        }
-
-        const psicologo = JSON.parse(psicologoSalvo);
+        const psicologo = obterPsicologoLogado();
         const url = `/psicologos/pacientes/${psicologo.lookupId}`;
 
         api.get(url)
@@ -33,7 +27,7 @@ const NovoProntuario = () => {
                 console.error('Erro ao buscar pacientes:', error);
                 alert('Não foi possível carregar a lista de pacientes.');
             });
-    }, [navigate]);
+    }, []);
 
     const selecionarPaciente = (paciente) => {
         setBusca(paciente.nome);
@@ -56,12 +50,6 @@ const NovoProntuario = () => {
         }
         if (!dataRegistro || !horario || !anotacoes) {
             alert("Por favor, preencha todos os campos: data, horário e anotações.");
-            return;
-        }
-
-        const psicologoLogado = JSON.parse(localStorage.getItem("psicologo"));
-        if (!psicologoLogado) {
-            alert("Sessão expirada. Faça login novamente.");
             return;
         }
 

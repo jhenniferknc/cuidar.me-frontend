@@ -1,6 +1,7 @@
 import { faCalendar } from '@fortawesome/free-regular-svg-icons';
 import { faSearch, faBell } from '@fortawesome/free-solid-svg-icons';
 import api from '../../services/api';
+import { obterPsicologoLogado } from '../../services/sessao';
 import './NovoAgendamento.css';
 import { useState, useEffect } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -21,26 +22,16 @@ const NovoAgendamento = ({ onAgendado }) => {
     const [localidade, setLocalidade] = useState("");
 
     useEffect(() => {
-        const psicologoSalvo = localStorage.getItem('psicologo');
+        const psicologo = obterPsicologoLogado();
 
-        if (psicologoSalvo) {
-            const psicologo = JSON.parse(psicologoSalvo);
-            const psicologoId = psicologo.lookupId;
-
-            if (psicologoId) {
-                api.get(`/psicologos/pacientes/${psicologoId}`)
-                    .then(response => {
-                        setPacientes(response.data);
-                    })
-                    .catch(error => {
-                        console.error('Erro ao buscar pacientes do psicólogo:', error);
-                    });
-            }
-        } else {
-            alert("Sessão expirada. Faça o login novamente.");
-            navigate('/');
-        }
-    }, [navigate]);
+        api.get(`/psicologos/pacientes/${psicologo.lookupId}`)
+            .then(response => {
+                setPacientes(response.data);
+            })
+            .catch(error => {
+                console.error('Erro ao buscar pacientes do psicólogo:', error);
+            });
+    }, []);
 
     const selecionarPaciente = (paciente) => {
         setBusca(paciente.nome);
@@ -63,12 +54,6 @@ const NovoAgendamento = ({ onAgendado }) => {
 
         if (!data || !horario) {
             alert("Selecione data e horário!");
-            return;
-        }
-
-        const psicologoLogado = JSON.parse(localStorage.getItem("psicologo"));
-        if (!psicologoLogado) {
-            alert("Você precisa estar logado!");
             return;
         }
 

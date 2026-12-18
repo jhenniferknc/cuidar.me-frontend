@@ -1,9 +1,10 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faUser, faEnvelope, faPencilAlt } from '@fortawesome/free-solid-svg-icons';
 import './Perfil.css';
+import { obterPsicologoLogado } from '../../services/sessao';
 
 const Perfil = () => {
-    const psicologo = JSON.parse(localStorage.getItem('psicologo'));
+    const psicologo = obterPsicologoLogado();
 
     return (
         <div className="perfil-background">

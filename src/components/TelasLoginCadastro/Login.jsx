@@ -1,5 +1,6 @@
 import './LoginCadastro.css';
 import api from '../../services/api';
+import { iniciarSessao } from '../../services/sessao';
 import { useNavigate } from 'react-router-dom';
 import logonome from '../../assets/logonome.png';
 import { useState } from 'react';
@@ -14,9 +15,7 @@ const Login = () => {
 
         api.post('/psicologos/login', { email, senha })
             .then((response) => {
-                const psicologoLogado = response.data;
-
-                localStorage.setItem('psicologo', JSON.stringify(psicologoLogado));
+                iniciarSessao(response.data);
 
                 navigate('/principal');
             })

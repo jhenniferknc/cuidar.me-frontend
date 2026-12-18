@@ -1,5 +1,6 @@
 import { useNavigate, NavLink } from 'react-router-dom';
 import api from '../../services/api';
+import { obterPsicologoLogado } from '../../services/sessao';
 import { useState, useEffect } from 'react';
 import { faCalendarDays, faMapMarkedAlt, faPhone, faUserFriends, faIdCard, faUser, faHouse, faLocationArrow, faNoteSticky, faBriefcase } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -109,16 +110,7 @@ const AddPaciente = () => {
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    const psicologoSalvo = localStorage.getItem('psicologo');
-
-    if (!psicologoSalvo) {
-      alert("Sessão expirada ou erro. Por favor, faça o login novamente.");
-      navigate('/login');
-      return;
-    }
-
-    const psicologo = JSON.parse(psicologoSalvo);
-    const psicologoId = psicologo.lookupId;
+    const psicologoId = obterPsicologoLogado().lookupId;
 
     const paciente = {
       nome,

@@ -1,5 +1,6 @@
 import { NavLink, useNavigate } from 'react-router-dom';
 import './Header.css';
+import { encerrarSessao } from '../../services/sessao';
 import logonome from '../../assets/logonome.png';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faUserFriends } from '@fortawesome/free-solid-svg-icons';
@@ -8,7 +9,7 @@ const Header = () => {
   const navigate = useNavigate();
 
   const handleLogout = () => {
-    localStorage.removeItem('psicologo');
+    encerrarSessao();
     navigate('/');
   };
 

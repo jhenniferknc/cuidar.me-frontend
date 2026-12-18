@@ -6,28 +6,22 @@ import { faVideo } from '@fortawesome/free-solid-svg-icons';
 import { faClock } from '@fortawesome/free-regular-svg-icons';
 import { useEffect, useState } from 'react';
 import api from '../../services/api';
+import { obterPsicologoLogado } from '../../services/sessao';
 
 const ConsultasAgendadas = () => {
     const [consultas, setConsultas] = useState([]);
     const [remarcandoConsultaId, setRemarcandoConsultaId] = useState(null);
 
     useEffect(() => {
-        const psicologoSalvo = localStorage.getItem('psicologo');
+        const url = `/psicologos/atendimentos/${obterPsicologoLogado().lookupId}`;
 
-        if (psicologoSalvo) {
-            const psicologo = JSON.parse(psicologoSalvo);
-            const psicologolookupId = psicologo.lookupId;
-
-            const url = `/psicologos/atendimentos/${psicologolookupId}`;
-
-            api.get(url)
-                .then(response => {
-                    setConsultas(response.data);
-                })
-                .catch(error => {
-                    console.error("Erro ao buscar agendamentos:", error);
-                });
-        }
+        api.get(url)
+            .then(response => {
+                setConsultas(response.data);
+            })
+            .catch(error => {
+                console.error("Erro ao buscar agendamentos:", error);
+            });
     }, []);
 
     const handleCancelarConsulta = (lookupId) => {

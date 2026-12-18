@@ -1,5 +1,6 @@
 import { useState } from 'react'; 
 import api from '../../services/api';
+import { obterPsicologoLogado } from '../../services/sessao';
 import { useEffect } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import './Pagamento.css'; 
@@ -30,9 +31,7 @@ const Pagamento = () => {
 
     useEffect(() => {
         const buscarPacientes = async () => {
-            const psicologoSalvo = localStorage.getItem('psicologo');
-            if (!psicologoSalvo) return;
-            const psicologo = JSON.parse(psicologoSalvo);
+            const psicologo = obterPsicologoLogado();
 
             try {
                 const response = await api.get(`/psicologos/pacientes/${psicologo.lookupId}`);

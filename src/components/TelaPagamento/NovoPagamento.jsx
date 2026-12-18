@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import './NovoPagamento.css';
 import api from '../../services/api';
+import { obterPsicologoLogado } from '../../services/sessao';
 import { useNavigate } from 'react-router-dom';
 
 const NovoPagamento = ({onClose, onPagamentoCriado}) => {
@@ -16,14 +17,7 @@ const NovoPagamento = ({onClose, onPagamentoCriado}) => {
 
     useEffect(() => {
         const buscarPacientes = async () => {
-            const psicologoSalvo = localStorage.getItem('psicologo');
-            if (!psicologoSalvo) {
-                console.error("Nenhum psicólogo logado encontrado.");
-                return;
-            }
-            
-            const psicologo = JSON.parse(psicologoSalvo);
-            const psicologoId = psicologo.lookupId;
+            const psicologoId = obterPsicologoLogado().lookupId;
 
             try {
                 const url = `/psicologos/pacientes/${psicologoId}`;
