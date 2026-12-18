@@ -45,29 +45,28 @@
     color: #9f3eff; 
 }
 
-.status-badge-status-agendado { 
+.card-header-agendamento [class^="status-badge-status-"] {
+    padding: 0.3rem 0.8rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: white;
+}
+
+.card-header-agendamento .status-badge-status-agendado {
     background-color: #9f3eff;
-    padding: 0.3rem 0.8rem;
-    border-radius: 12px;
-    font-size: 0.8rem;
-    font-weight: 500;
-    color: white;
 }
-.status-badge-status-confirmado { 
+
+.card-header-agendamento .status-badge-status-remarcado {
+    background-color: #f59e0b;
+}
+
+.card-header-agendamento .status-badge-status-concluido {
     background-color: #28a745;
-    padding: 0.3rem 0.8rem;
-    border-radius: 12px;
-    font-size: 0.8rem;
-    font-weight: 500;
-    color: white;
 }
-.status-badge-status-cancelado { 
+
+.card-header-agendamento .status-badge-status-cancelado {
     background-color: #dc3545;
-    padding: 0.3rem 0.8rem;
-    border-radius: 12px;
-    font-size: 0.8rem;
-    font-weight: 500;
-    color: white;
 }
 
 
