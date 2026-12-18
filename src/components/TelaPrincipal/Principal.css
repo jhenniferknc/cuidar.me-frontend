@@ -116,7 +116,8 @@ body {
 }
 
 .consulta,
-.nota {
+.nota,
+.resumo-pacientes {
   background-color: #ddc6ff;
   border-radius: 15px;
   padding: 12px;
@@ -133,7 +134,8 @@ body {
   font-weight: 500;
 }
 .consulta + .consulta,
-.nota + .nota {
+.nota + .nota,
+.resumo-pacientes + .resumo-pacientes {
   margin-top: 12px;
 }
 

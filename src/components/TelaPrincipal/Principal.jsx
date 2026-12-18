@@ -4,7 +4,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCalendar } from '@fortawesome/free-regular-svg-icons';
 import api from '../../services/api';
 import { obterPsicologoLogado } from '../../services/sessao';
-import { proximasConsultas } from '../../utils/atendimentos';
+import { agruparPorPaciente, pacienteEstaAtivo, proximasConsultas } from '../../utils/atendimentos';
 import { formatarData, formatarDataPorExtenso, formatarHorario, formatarValor, metodoPagamentoLabel } from '../../utils/formatacao';
 
 const LIMITE_ITENS = 3;
@@ -12,15 +12,26 @@ const LIMITE_ITENS = 3;
 const Principal = () => {
   const psicologo = obterPsicologoLogado();
   const [consultas, setConsultas] = useState([]);
+  const [pacientes, setPacientes] = useState([]);
+  const [atendimentos, setAtendimentos] = useState([]);
   const [pagamentos, setPagamentos] = useState([]);
 
   useEffect(() => {
     api.get(`/psicologos/atendimentos/${psicologo.lookupId}`)
       .then(response => {
+        setAtendimentos(response.data);
         setConsultas(proximasConsultas(response.data).slice(0, LIMITE_ITENS));
       })
       .catch(error => {
         console.error('Erro ao buscar próximas consultas:', error);
+      });
+
+    api.get(`/psicologos/pacientes/${psicologo.lookupId}`)
+      .then(response => {
+        setPacientes(response.data);
+      })
+      .catch(error => {
+        console.error('Erro ao buscar pacientes:', error);
       });
 
     api.get('/pagamentos/listar')
@@ -35,6 +46,11 @@ const Principal = () => {
       });
   }, [psicologo.lookupId]);
 
+  const atendimentosPorPaciente = agruparPorPaciente(atendimentos);
+  const totalAtivos = pacientes
+    .filter(paciente => pacienteEstaAtivo(atendimentosPorPaciente[paciente.lookupId] || []))
+    .length;
+
   return (
     <div className="principal">
       <main className="main">
@@ -44,6 +60,12 @@ const Principal = () => {
         <div className="card-container">
           <div className="card pacientes">
             <h2>Pacientes</h2>
+            <div className="resumo-pacientes">
+              <strong>{pacientes.length}</strong> {pacientes.length === 1 ? 'paciente cadastrado' : 'pacientes cadastrados'}
+            </div>
+            <div className="resumo-pacientes">
+              <strong>{totalAtivos}</strong> {totalAtivos === 1 ? 'paciente ativo' : 'pacientes ativos'}
+            </div>
           </div>
 
           <div className="card consultas">
