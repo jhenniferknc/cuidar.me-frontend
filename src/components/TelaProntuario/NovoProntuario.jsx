@@ -23,7 +23,7 @@ const NovoProntuario = () => {
         }
 
         const psicologo = JSON.parse(psicologoSalvo);
-        const url = `/psicologo/${psicologo.lookupId}/pacientes`;
+        const url = `/psicologos/pacientes/${psicologo.lookupId}`;
 
         api.get(url)
             .then(response => {
@@ -69,13 +69,12 @@ const NovoProntuario = () => {
 
         const novoProntuario = {
             paciente: { lookupId: pacienteSelecionadoId },
-            psicologo: { lookupId: psicologoLogado.lookupId },
-            dataRegistro: dataHoraFormatada, 
-            descricao: anotacoes           
+            dataRegistro: dataHoraFormatada,
+            descricao: anotacoes
         };
 
         try {
-            await api.post('/prontuario/adicionar', novoProntuario);
+            await api.post(`/pacientes/cadastrar-prontuarios/${pacienteSelecionadoId}`, novoProntuario);
             alert('Prontuário criado com sucesso!');
             navigate('/prontuarios');
         } catch (error) {

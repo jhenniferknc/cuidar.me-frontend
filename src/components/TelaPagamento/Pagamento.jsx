@@ -17,7 +17,7 @@ const Pagamento = () => {
 
     const buscarPagamentos = async ()=> {
         try {
-            const response = await api.get('/pagamento/listar');
+            const response = await api.get('/pagamentos/listar');
             setPagamentos(response.data);
         }catch (error) {
             console.error('Erro ao buscar a lista de pagamentos', error);
@@ -30,8 +30,12 @@ const Pagamento = () => {
 
     useEffect(() => {
         const buscarPacientes = async () => {
+            const psicologoSalvo = localStorage.getItem('psicologo');
+            if (!psicologoSalvo) return;
+            const psicologo = JSON.parse(psicologoSalvo);
+
             try {
-                const response = await api.get('/paciente/listar');
+                const response = await api.get(`/psicologos/pacientes/${psicologo.lookupId}`);
                 setPacientes(response.data);
             } catch (error) {
                 console.error('Erro ao buscar a lista de pacientes', error);
@@ -82,7 +86,7 @@ const Pagamento = () => {
                         <div className="resultados-busca">
                             {pacientesFiltrados.map(paciente => (
                                 <div
-                                    key={paciente.id}
+                                    key={paciente.lookupId}
                                      className="resultado-item"
                                     onClick={() => handleSelecionarPaciente(paciente)}
                                 >
@@ -99,7 +103,7 @@ const Pagamento = () => {
                 {isFormVisible && <NovoPagamento onClose={() => setIsFormVisible(false)} onPagamentoCriado={handlePagamentoCriado} />}
                 <div className="pagamento-list">
                     {pagamentos.map((pagamento) => (
-                        <PagamentoCard key={pagamento.id} pagamento={pagamento} />
+                        <PagamentoCard key={pagamento.lookupId} pagamento={pagamento} />
                     ))}
                 </div>
             </div>

@@ -24,7 +24,7 @@ const NovoPagamento = ({onClose, onPagamentoCriado}) => {
             const psicologoId = psicologo.lookupId;
 
             try {
-                const url = `/psicologo/${psicologoId}/pacientes`;
+                const url = `/psicologos/pacientes/${psicologoId}`;
                 const response = await api.get(url);
                 setPacientes(response.data);
             } catch (error) {

@@ -23,13 +23,13 @@ const ProntuarioList = ({ busca }) => {
 
         const psicologo = JSON.parse(psicologoSalvo);
     
-        const url = `/psicologo/${psicologo.lookupId}/pacientes-com-prontuarios`;
+        const url = `/psicologos/pacientes/${psicologo.lookupId}`;
 
         api.get(url)
             .then(response => {
                 const pacientesComProntuariosOrdenados = response.data.map(paciente => ({
                     ...paciente,
-                    prontuarios: paciente.prontuarios.sort((a, b) => new Date(b.dataRegistro) - new Date(a.dataRegistro))
+                    prontuarios: [...(paciente.prontuarios || [])].sort((a, b) => new Date(b.dataRegistro) - new Date(a.dataRegistro))
                 }));
                 setPacientes(pacientesComProntuariosOrdenados);
             })

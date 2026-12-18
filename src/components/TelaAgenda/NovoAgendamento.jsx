@@ -28,7 +28,7 @@ const NovoAgendamento = () => {
             const psicologoId = psicologo.lookupId;
 
             if (psicologoId) {
-                api.get(`/psicologo/${psicologoId}/pacientes`)
+                api.get(`/psicologos/pacientes/${psicologoId}`)
                     .then(response => {
                         setPacientes(response.data);
                     })
@@ -77,12 +77,10 @@ const NovoAgendamento = () => {
         const atendimento = {
             data: dataHora,
             localidade: tipo === "presencial" ? localidade : "Online",
-            status: "AGENDADO", 
-            psicologo: { lookupId: psicologoLogado.lookupId },
-            paciente: { lookupId: pacienteSelecionado.lookupId }
+            status: "AGENDADO"
         };
 
-        api.post("/atendimento/salvar", atendimento)
+        api.post(`/pacientes/cadastrar-atendimentos/${pacienteSelecionado.lookupId}`, atendimento)
             .then(() => {
                 alert("Atendimento agendado com sucesso!");
                 navigate('/paciente');

@@ -18,7 +18,7 @@ const ConsultasAgendadas = () => {
             const psicologo = JSON.parse(psicologoSalvo);
             const psicologolookupId = psicologo.lookupId;
 
-            const url = `/psicologo/${psicologolookupId}/atendimento`;
+            const url = `/psicologos/atendimentos/${psicologolookupId}`;
 
             api.get(url)
                 .then(response => {
@@ -35,9 +35,9 @@ const ConsultasAgendadas = () => {
             return;
         }
 
-        const url = `/atendimento/cancelar/${lookupId}`;
+        const url = `/atendimentos/cancelar/${lookupId}`;
 
-        api.put(url)
+        api.patch(url)
             .then(() => {
                 setConsultas(consultasAtuais =>
                     consultasAtuais.map(consulta =>
@@ -56,7 +56,7 @@ const ConsultasAgendadas = () => {
     };
 
     const handleSalvarRemarcacao = (consultaId, novosDados) => {
-        const url = `/atendimento/remarcar/${consultaId}`;
+        const url = `/atendimentos/remarcar/${consultaId}`;
 
         api.patch(url, novosDados)
             .then(response => {
@@ -97,7 +97,7 @@ const ConsultasAgendadas = () => {
                     <div className="dadosPacientes-card" key={consulta.lookupId}>
                         <div className="card-header-agendamento">
                             <div className="paciente-info">
-                                <h2>{consulta.paciente ? consulta.paciente.nome : 'Paciente não encontrado'}</h2>
+                                <h2>{consulta.pacienteNome || 'Paciente não encontrado'}</h2>
                                 <span className={`status-badge-status-${consulta.status.toLowerCase()}`}>{consulta.status}</span>
                             </div>
                         </div>
