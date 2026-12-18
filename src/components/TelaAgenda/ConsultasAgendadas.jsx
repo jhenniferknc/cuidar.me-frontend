@@ -6,6 +6,7 @@ import { faVideo } from '@fortawesome/free-solid-svg-icons';
 import { faClock } from '@fortawesome/free-regular-svg-icons';
 import { useEffect, useState } from 'react';
 import api from '../../services/api';
+import { consultaEmAberto } from '../../utils/atendimentos';
 import { obterPsicologoLogado } from '../../services/sessao';
 
 const ConsultasAgendadas = () => {
@@ -108,21 +109,23 @@ const ConsultasAgendadas = () => {
                             </div>
                         </div>
 
-                        <div className="card-footer">
-                            <button className="footer-button">Enviar Lembrete</button>
-                            <button
-                                className="footer-button"
-                                onClick={() => setRemarcandoConsultaId(consulta.lookupId)}
-                            >
-                                Remarcar
-                            </button>
-                            <button
-                                className="footer-button"
-                                onClick={() => handleCancelarConsulta(consulta.lookupId)}
-                            >
-                                Cancelar
-                            </button>
-                        </div>
+                        {consultaEmAberto(consulta) && (
+                            <div className="card-footer">
+                                <button className="footer-button">Enviar Lembrete</button>
+                                <button
+                                    className="footer-button"
+                                    onClick={() => setRemarcandoConsultaId(consulta.lookupId)}
+                                >
+                                    Remarcar
+                                </button>
+                                <button
+                                    className="footer-button"
+                                    onClick={() => handleCancelarConsulta(consulta.lookupId)}
+                                >
+                                    Cancelar
+                                </button>
+                            </div>
+                        )}
 
                         {remarcandoConsultaId === consulta.lookupId && (
                             <RemarcarAgendamento

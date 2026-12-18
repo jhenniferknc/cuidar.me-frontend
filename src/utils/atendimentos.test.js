@@ -1,5 +1,6 @@
 import {
     agruparPorPaciente,
+    consultaEmAberto,
     consultasDoDia,
     pacienteEstaAtivo,
     proximasConsultas,
@@ -13,6 +14,15 @@ const consulta = (data, status = 'AGENDADO', pacienteId = 'p1') => ({
     data,
     status,
     pacienteId,
+});
+
+describe('consultaEmAberto', () => {
+    test('considera em aberto apenas consultas agendadas ou remarcadas', () => {
+        expect(consultaEmAberto(consulta('2026-12-20T10:00:00', 'AGENDADO'))).toBe(true);
+        expect(consultaEmAberto(consulta('2026-12-20T10:00:00', 'REMARCADO'))).toBe(true);
+        expect(consultaEmAberto(consulta('2026-12-20T10:00:00', 'CONCLUIDO'))).toBe(false);
+        expect(consultaEmAberto(consulta('2026-12-20T10:00:00', 'CANCELADO'))).toBe(false);
+    });
 });
 
 describe('proximasConsultas', () => {

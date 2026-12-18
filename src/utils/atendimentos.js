@@ -2,9 +2,11 @@ const STATUS_EM_ABERTO = ['AGENDADO', 'REMARCADO'];
 const DIAS_PARA_PACIENTE_ATIVO = 90;
 const UM_DIA_EM_MS = 24 * 60 * 60 * 1000;
 
+export const consultaEmAberto = (atendimento) => STATUS_EM_ABERTO.includes(atendimento.status);
+
 export const proximasConsultas = (atendimentos, agora = new Date()) =>
     atendimentos
-        .filter(atendimento => STATUS_EM_ABERTO.includes(atendimento.status) && new Date(atendimento.data) >= agora)
+        .filter(atendimento => consultaEmAberto(atendimento) && new Date(atendimento.data) >= agora)
         .sort((a, b) => new Date(a.data) - new Date(b.data));
 
 export const ultimaSessao = (atendimentos, agora = new Date()) =>
