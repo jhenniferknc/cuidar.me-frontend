@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react';
 import api from '../../services/api';
+import { useNavigate } from 'react-router-dom';
 import { obterPsicologoLogado } from '../../services/sessao';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronDown, faFileLines } from '@fortawesome/free-solid-svg-icons';
 import './ProntuarioList.css';
 
 const ProntuarioList = ({ busca }) => {
+    const navigate = useNavigate();
     const [pacientes, setPacientes] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -38,6 +40,23 @@ const ProntuarioList = ({ busca }) => {
 
     const toggleDetalhesProntuario = (prontuarioId) => {
         setProntuarioAbertoId(prontuarioAbertoId === prontuarioId ? null : prontuarioId);
+    };
+
+    const excluirProntuario = (prontuarioId) => {
+        if (!window.confirm('Tem certeza que deseja excluir este prontuário?')) return;
+
+        api.delete(`/prontuarios/remover/${prontuarioId}`)
+            .then(() => {
+                setPacientes(pacientesAtuais => pacientesAtuais.map(paciente => ({
+                    ...paciente,
+                    prontuarios: paciente.prontuarios.filter(prontuario => prontuario.lookupId !== prontuarioId)
+                })));
+                alert('Prontuário excluído com sucesso!');
+            })
+            .catch(error => {
+                console.error('Erro ao excluir prontuário:', error);
+                alert('Não foi possível excluir o prontuário.');
+            });
     };
 
     const resumirDescricao = (descricao = '') =>
@@ -82,12 +101,26 @@ const ProntuarioList = ({ busca }) => {
                                                     )}
                                                 </div>
                                             </div>
-                                            <button 
-                                                className="btn-ver-detalhes" 
-                                                onClick={() => toggleDetalhesProntuario(prontuario.lookupId)}
-                                            >
-                                                {prontuarioAbertoId === prontuario.lookupId ? 'Ocultar Detalhes' : 'Ver Detalhes'}
-                                            </button>
+                                            <div className="prontuario-item-acoes">
+                                                <button
+                                                    className="btn-ver-detalhes"
+                                                    onClick={() => toggleDetalhesProntuario(prontuario.lookupId)}
+                                                >
+                                                    {prontuarioAbertoId === prontuario.lookupId ? 'Ocultar Detalhes' : 'Ver Detalhes'}
+                                                </button>
+                                                <button
+                                                    className="btn-ver-detalhes"
+                                                    onClick={() => navigate(`/editarProntuario/${prontuario.lookupId}`)}
+                                                >
+                                                    Editar
+                                                </button>
+                                                <button
+                                                    className="btn-ver-detalhes btn-excluir-prontuario"
+                                                    onClick={() => excluirProntuario(prontuario.lookupId)}
+                                                >
+                                                    Excluir
+                                                </button>
+                                            </div>
                                         </div>
                                     ))
                                 ) : (

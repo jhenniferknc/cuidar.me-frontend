@@ -109,6 +109,21 @@
     background-color: #e9d5ff;
 }
 
+.prontuario-item-acoes {
+    display: flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+.btn-ver-detalhes.btn-excluir-prontuario {
+    background-color: #fde8ea;
+    color: #dc3545;
+}
+
+.btn-ver-detalhes.btn-excluir-prontuario:hover {
+    background-color: #f8d0d5;
+}
+
 .sem-prontuarios {
     padding: 1rem;
     text-align: center;

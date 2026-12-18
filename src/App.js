@@ -51,6 +51,7 @@ function App() {
           <Route path='/addPaciente' element={<AddPaciente/>} />
           <Route path='/editarPaciente/:lookupId' element={<EditarPaciente/>} />
           <Route path='/novoProntuario' element={<NovoProntuario />}/>
+          <Route path='/editarProntuario/:lookupId' element={<NovoProntuario />}/>
           <Route path="/prontuario" element={<Prontuario />} />
           <Route path='/perfil' element={< Perfil />}/>
         </Route>
