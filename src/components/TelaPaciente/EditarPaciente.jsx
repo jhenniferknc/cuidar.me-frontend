@@ -1,5 +1,5 @@
 import { useNavigate, useParams, NavLink } from 'react-router-dom';
-import axios from 'axios';
+import api from '../../services/api';
 import { useState, useEffect } from 'react';
 import { faCalendarDays, faMapMarkedAlt, faPhone, faUserFriends, faIdCard, faUser, faHouse, faLocationArrow, faNoteSticky, faBriefcase } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -45,7 +45,7 @@ const EditarPaciente = () => {
 
   useEffect(() => {
     if (lookupId) {
-      axios.get(`http://localhost:8082/cuidarme/api/pacientes/buscar/${lookupId}`)
+      api.get(`/pacientes/buscar/${lookupId}`)
         .then(response => {
           const paciente = response.data;
           setNome(paciente.nome || '');
@@ -152,7 +152,7 @@ const EditarPaciente = () => {
       contatoEmergencia
     };
 
-    axios.patch(`http://localhost:8082/cuidarme/api/pacientes/atualizar/${lookupId}`, paciente)
+    api.patch(`/pacientes/atualizar/${lookupId}`, paciente)
       .then(() => {
         alert('Informações atualizadas com sucesso!');
         navigate('/paciente');

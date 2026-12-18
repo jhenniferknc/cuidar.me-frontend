@@ -1,5 +1,5 @@
 import './LoginCadastro.css';
-import axios from 'axios';
+import api from '../../services/api';
 import { useNavigate } from 'react-router-dom';
 import logonome from '../../assets/logonome.png';
 import { useState } from 'react';
@@ -12,7 +12,7 @@ const Login = () => {
     const handleLogin = (e) => {
         e.preventDefault();
 
-        axios.post('http://localhost:8082/cuidarme/api/psicologos/login', { email, senha })
+        api.post('/psicologos/login', { email, senha })
             .then((response) => {
                 const psicologoLogado = response.data;
 

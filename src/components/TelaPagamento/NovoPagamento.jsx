@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import './NovoPagamento.css';
-import axios from 'axios';
+import api from '../../services/api';
 import { useNavigate } from 'react-router-dom';
 
 const NovoPagamento = ({onClose, onPagamentoCriado}) => {
@@ -24,8 +24,8 @@ const NovoPagamento = ({onClose, onPagamentoCriado}) => {
             const psicologoId = psicologo.lookupId;
 
             try {
-                const url = `http://localhost:8082/cuidarme/api/psicologo/${psicologoId}/pacientes`;
-                const response = await axios.get(url);
+                const url = `/psicologo/${psicologoId}/pacientes`;
+                const response = await api.get(url);
                 setPacientes(response.data);
             } catch (error) {
                 console.error('Erro ao buscar a lista de pacientes', error);
@@ -61,7 +61,7 @@ const NovoPagamento = ({onClose, onPagamentoCriado}) => {
         } 
 
         try {
-            const response = await axios.post('http://localhost:8082/cuidarme/api/pagamento/cadastrar', novoPagamento);
+            const response = await api.post('/pagamento/cadastrar', novoPagamento);
             alert("Pagamento realizado com sucesso");
 
             if(onPagamentoCriado){

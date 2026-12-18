@@ -5,7 +5,7 @@ import { faCalendar, faMap } from '@fortawesome/free-regular-svg-icons';
 import { faVideo } from '@fortawesome/free-solid-svg-icons';
 import { faClock } from '@fortawesome/free-regular-svg-icons';
 import { useEffect, useState } from 'react';
-import axios from 'axios';
+import api from '../../services/api';
 
 const ConsultasAgendadas = () => {
     const [consultas, setConsultas] = useState([]);
@@ -18,9 +18,9 @@ const ConsultasAgendadas = () => {
             const psicologo = JSON.parse(psicologoSalvo);
             const psicologolookupId = psicologo.lookupId;
 
-            const url = `http://localhost:8082/cuidarme/api/psicologo/${psicologolookupId}/atendimento`;
+            const url = `/psicologo/${psicologolookupId}/atendimento`;
 
-            axios.get(url)
+            api.get(url)
                 .then(response => {
                     setConsultas(response.data);
                 })
@@ -35,9 +35,9 @@ const ConsultasAgendadas = () => {
             return;
         }
 
-        const url = `http://localhost:8082/cuidarme/api/atendimento/cancelar/${lookupId}`;
+        const url = `/atendimento/cancelar/${lookupId}`;
 
-        axios.put(url)
+        api.put(url)
             .then(() => {
                 setConsultas(consultasAtuais =>
                     consultasAtuais.map(consulta =>
@@ -56,9 +56,9 @@ const ConsultasAgendadas = () => {
     };
 
     const handleSalvarRemarcacao = (consultaId, novosDados) => {
-        const url = `http://localhost:8082/cuidarme/api/atendimento/remarcar/${consultaId}`;
+        const url = `/atendimento/remarcar/${consultaId}`;
 
-        axios.patch(url, novosDados)
+        api.patch(url, novosDados)
             .then(response => {
                 const consultaAtualizada = response.data;
                 setConsultas(consultasAtuais =>

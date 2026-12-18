@@ -1,5 +1,5 @@
 import { useState } from 'react'; 
-import axios from 'axios';
+import api from '../../services/api';
 import { useEffect } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import './Pagamento.css'; 
@@ -17,7 +17,7 @@ const Pagamento = () => {
 
     const buscarPagamentos = async ()=> {
         try {
-            const response = await axios.get('http://localhost:8082/cuidarme/api/pagamento/listar');
+            const response = await api.get('/pagamento/listar');
             setPagamentos(response.data);
         }catch (error) {
             console.error('Erro ao buscar a lista de pagamentos', error);
@@ -31,7 +31,7 @@ const Pagamento = () => {
     useEffect(() => {
         const buscarPacientes = async () => {
             try {
-                const response = await axios.get('http://localhost:8082/cuidarme/api/paciente/listar');
+                const response = await api.get('/paciente/listar');
                 setPacientes(response.data);
             } catch (error) {
                 console.error('Erro ao buscar a lista de pacientes', error);

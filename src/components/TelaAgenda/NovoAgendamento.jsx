@@ -1,6 +1,6 @@
 import { faCalendar } from '@fortawesome/free-regular-svg-icons';
 import { faSearch, faBell } from '@fortawesome/free-solid-svg-icons';
-import axios from 'axios';
+import api from '../../services/api';
 import './NovoAgendamento.css';
 import { useState, useEffect } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -28,7 +28,7 @@ const NovoAgendamento = () => {
             const psicologoId = psicologo.lookupId;
 
             if (psicologoId) {
-                axios.get(`http://localhost:8082/cuidarme/api/psicologo/${psicologoId}/pacientes`)
+                api.get(`/psicologo/${psicologoId}/pacientes`)
                     .then(response => {
                         setPacientes(response.data);
                     })
@@ -82,7 +82,7 @@ const NovoAgendamento = () => {
             paciente: { lookupId: pacienteSelecionado.lookupId }
         };
 
-        axios.post("http://localhost:8082/cuidarme/api/atendimento/salvar", atendimento)
+        api.post("/atendimento/salvar", atendimento)
             .then(() => {
                 alert("Atendimento agendado com sucesso!");
                 navigate('/paciente');

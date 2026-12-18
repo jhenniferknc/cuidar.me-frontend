@@ -1,5 +1,5 @@
 import './Paciente.css';
-import axios from 'axios';
+import api from '../../services/api';
 import { useEffect, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faUserFriends, faCalendarDay, faClock, faSearch, faFilter, faPlus } from '@fortawesome/free-solid-svg-icons';
@@ -19,7 +19,7 @@ const Paciente = () => {
             const psicologoLookupId = psicologo.lookupId;
 
             if (psicologoLookupId) {
-                axios.get(`http://localhost:8082/cuidarme/api/psicologos/pacientes/${psicologoLookupId}`)
+                api.get(`/psicologos/pacientes/${psicologoLookupId}`)
                     .then(response => {
                         setPacientes(response.data);
                     })

@@ -1,5 +1,5 @@
 import { useNavigate, useLocation, NavLink } from 'react-router-dom';
-import axios from 'axios';
+import api from '../../services/api';
 import { useState, useEffect } from 'react';
 import { faCalendarDays, faMapMarkedAlt, faPhone, faUserFriends, faIdCard, faUser, faHouse, faLocationArrow, faNoteSticky, faBriefcase } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -136,7 +136,7 @@ const AddPaciente = () => {
       contatoEmergencia
     };
 
-    axios.post(`http://localhost:8082/cuidarme/api/psicologos/cadastrar-pacientes/${psicologoId}`, paciente)
+    api.post(`/psicologos/cadastrar-pacientes/${psicologoId}`, paciente)
       .then(() => {
         alert('Paciente cadastrado com sucesso!');
         navigate('/paciente');

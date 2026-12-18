@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../../services/api';
 import { useNavigate } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronDown, faFileLines } from '@fortawesome/free-solid-svg-icons';
@@ -23,9 +23,9 @@ const ProntuarioList = ({ busca }) => {
 
         const psicologo = JSON.parse(psicologoSalvo);
     
-        const url = `http://localhost:8082/cuidarme/api/psicologo/${psicologo.lookupId}/pacientes-com-prontuarios`;
+        const url = `/psicologo/${psicologo.lookupId}/pacientes-com-prontuarios`;
 
-        axios.get(url)
+        api.get(url)
             .then(response => {
                 const pacientesComProntuariosOrdenados = response.data.map(paciente => ({
                     ...paciente,

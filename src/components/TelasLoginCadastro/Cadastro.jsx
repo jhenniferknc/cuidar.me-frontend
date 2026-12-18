@@ -1,5 +1,5 @@
 import './LoginCadastro.css';
-import axios from 'axios';
+import api from '../../services/api';
 import logonome from '../../assets/logonome.png';
 import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
@@ -21,7 +21,7 @@ const Cadastro = () => {
             senha
         };
 
-        axios.post('http://localhost:8082/cuidarme/api/psicologos/cadastrar', psicologo)
+        api.post('/psicologos/cadastrar', psicologo)
             .then((response) => {
                 const psicologoCadastrado = response.data;
                 localStorage.setItem('psicologo', JSON.stringify(psicologoCadastrado));

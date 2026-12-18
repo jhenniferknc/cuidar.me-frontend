@@ -1,6 +1,6 @@
 import './NovoProntuario.css';
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../../services/api';
 import { useNavigate } from 'react-router-dom';
 
 const NovoProntuario = () => {
@@ -23,9 +23,9 @@ const NovoProntuario = () => {
         }
 
         const psicologo = JSON.parse(psicologoSalvo);
-        const url = `http://localhost:8082/cuidarme/api/psicologo/${psicologo.lookupId}/pacientes`;
+        const url = `/psicologo/${psicologo.lookupId}/pacientes`;
 
-        axios.get(url)
+        api.get(url)
             .then(response => {
                 setPacientes(response.data);
             })
@@ -75,7 +75,7 @@ const NovoProntuario = () => {
         };
 
         try {
-            await axios.post('http://localhost:8082/cuidarme/api/prontuario/adicionar', novoProntuario);
+            await api.post('/prontuario/adicionar', novoProntuario);
             alert('Prontuário criado com sucesso!');
             navigate('/prontuarios');
         } catch (error) {
