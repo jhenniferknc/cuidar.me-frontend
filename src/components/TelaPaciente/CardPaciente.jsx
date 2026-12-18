@@ -1,7 +1,7 @@
 import './Paciente.css';
 import { useNavigate } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faPhone, faCalendarAlt, faClock, faEye, faEdit, faCalendar, faMapMarkerAlt, faHospital, faInfoCircle, faGenderless, faHeart, faBriefcase, faBookOpen, faBook } from '@fortawesome/free-solid-svg-icons';
+import { faPhone, faCalendarAlt, faClock, faEye, faEdit, faCalendar, faMapMarkerAlt, faHospital, faInfoCircle, faGenderless, faHeart, faBriefcase, faBook } from '@fortawesome/free-solid-svg-icons';
 import { useState } from 'react';
 import { pacienteEstaAtivo, proximasConsultas, ultimaSessao } from '../../utils/atendimentos';
 import { formatarData as formatarDataConsulta, formatarHorario } from '../../utils/formatacao';
@@ -10,7 +10,7 @@ const CardPaciente = ({ paciente, atendimentos = [] }) => {
     const navigate = useNavigate();
 
     const [mostrarDetalhes, setMostrarDetalhes] = useState(false);
-    const { nome, dataNascimento, telefone } = paciente;
+    const { nome, dataNascimento } = paciente;
 
     const toggleDetalhes = () => {
         setMostrarDetalhes(prev => !prev);
@@ -28,7 +28,7 @@ const CardPaciente = ({ paciente, atendimentos = [] }) => {
         let idade = hoje.getFullYear() - nascimento.getFullYear();
         const mes = hoje.getMonth() - nascimento.getMonth();
 
-        if (mes < 0 || mes === 0 && hoje.getDate() < nascimento.getDate()) {
+        if (mes < 0 || (mes === 0 && hoje.getDate() < nascimento.getDate())) {
             idade--;
         }
 

@@ -14,7 +14,7 @@ import EditarPaciente from './components/TelaPaciente/EditarPaciente';
 import Agendamento from './components/TelaAgenda/Agendamento'
 import BotoesProntuario from './components/TelaProntuario/BotoesProntuario';
 import NovoProntuario from './components/TelaProntuario/NovoProntuario';
-import ProntuarioCard from './components/TelaProntuario/ProntuarioCard';
+import './components/TelaProntuario/ProntuarioCard.css';
 import Prontuario from './components/TelaProntuario/Prontuario';
 
 const MainLayout = () => {

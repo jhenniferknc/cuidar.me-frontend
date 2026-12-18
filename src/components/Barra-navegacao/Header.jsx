@@ -3,22 +3,9 @@ import './Header.css';
 import logonome from '../../assets/logonome.png';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faUserFriends } from '@fortawesome/free-solid-svg-icons';
-import { useEffect, useState } from 'react';
 
 const Header = () => {
   const navigate = useNavigate();
-
-  const [nomePsicologo, setNomePsicologo] = useState('');
-
-  useEffect(() => {
-    const psicologoSalvo = localStorage.getItem('psicologo');
-    if (psicologoSalvo) {
-      const psicologo = JSON.parse(psicologoSalvo);
-      setNomePsicologo(psicologo.nome);
-    } else {
-      setNomePsicologo('Psicólogo');
-    }
-  }, []);
 
   const handleLogout = () => {
     localStorage.removeItem('psicologo');

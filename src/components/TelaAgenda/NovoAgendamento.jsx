@@ -40,7 +40,7 @@ const NovoAgendamento = ({ onAgendado }) => {
             alert("Sessão expirada. Faça o login novamente.");
             navigate('/');
         }
-    }, []);
+    }, [navigate]);
 
     const selecionarPaciente = (paciente) => {
         setBusca(paciente.nome);
