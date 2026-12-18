@@ -1,5 +1,7 @@
 import './Principal.css';
 import { useEffect, useState } from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faCalendar } from '@fortawesome/free-regular-svg-icons';
 import api from '../../services/api';
 import { obterPsicologoLogado } from '../../services/sessao';
 import { proximasConsultas } from '../../utils/atendimentos';
@@ -51,7 +53,7 @@ const Principal = () => {
                 <div className="consulta" key={consulta.lookupId}>
                   <span>{consulta.pacienteNome} ({consulta.localidade === 'Online' ? 'Online' : 'Presencial'})</span>
                   <div className="data-horario">
-                    📅 {formatarDataPorExtenso(consulta.data)} <strong>{formatarHorario(consulta.data)}</strong>
+                    <FontAwesomeIcon icon={faCalendar} className="icone-data" /> {formatarDataPorExtenso(consulta.data)} <strong>{formatarHorario(consulta.data)}</strong>
                   </div>
                 </div>
               ))

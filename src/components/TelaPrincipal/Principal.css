@@ -136,3 +136,7 @@ body {
 .nota + .nota {
   margin-top: 12px;
 }
+
+.icone-data {
+  color: #5b00d2;
+}

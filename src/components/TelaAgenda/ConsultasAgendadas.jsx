@@ -102,7 +102,7 @@ const ConsultasAgendadas = () => {
                                 <p><FontAwesomeIcon icon={faClock} /> {horario}</p>
                                 <p>
                                     {tipo === 'Online' ? <FontAwesomeIcon icon={faVideo} /> : <FontAwesomeIcon icon={faMap} />}
-                                    {consulta.localidade}
+                                    {tipo === 'Presencial' && consulta.localidade}
                                     <span className="consulta-type-badge">{tipo}</span>
                                 </p>
                             </div>
