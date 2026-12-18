@@ -136,13 +136,13 @@ const AddPaciente = () => {
       contatoEmergencia
     };
 
-    axios.post(`http://localhost:8082/cuidarme/api/psicologos/cadastrar-pacientes/${psicologoId}`, psicologo)
-      .then(response => {
+    axios.post(`http://localhost:8082/cuidarme/api/psicologos/cadastrar-pacientes/${psicologoId}`, paciente)
+      .then(() => {
         alert('Paciente cadastrado com sucesso!');
         navigate('/paciente');
       })
       .catch(error => {
-        console.error('Erro ao cadastrar paciente:', error.response.data.message);
+        console.error('Erro ao cadastrar paciente:', error.response?.data?.message || error.message);
         alert('Erro ao cadastrar paciente.');
       });
   }
