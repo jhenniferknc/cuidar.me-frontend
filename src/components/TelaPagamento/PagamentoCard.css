@@ -77,3 +77,11 @@
 .action-button:hover { 
     background-color: #e5e7eb; 
 }
+
+.action-button-excluir {
+    color: #dc3545;
+}
+
+.action-button-excluir:hover {
+    background-color: #fde8ea;
+}

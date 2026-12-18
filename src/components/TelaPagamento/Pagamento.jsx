@@ -52,6 +52,19 @@ const Pagamento = () => {
         setBusca(paciente.nome);
     };
 
+    const handleExcluirPagamento = async (pagamentoId) => {
+        if (!window.confirm('Tem certeza que deseja excluir este pagamento?')) return;
+
+        try {
+            await api.delete(`/pagamentos/remover/${pagamentoId}`);
+            setPagamentos(pagamentosAtuais => pagamentosAtuais.filter(pagamento => pagamento.lookupId !== pagamentoId));
+            alert('Pagamento excluído com sucesso!');
+        } catch (error) {
+            console.error('Erro ao excluir pagamento', error);
+            alert('Não foi possível excluir o pagamento.');
+        }
+    };
+
     const handlePagamentoCriado = () => {
         buscarPagamentos();
         setIsFormVisible(false);
@@ -102,7 +115,7 @@ const Pagamento = () => {
                 {isFormVisible && <NovoPagamento onClose={() => setIsFormVisible(false)} onPagamentoCriado={handlePagamentoCriado} />}
                 <div className="pagamento-list">
                     {pagamentos.map((pagamento) => (
-                        <PagamentoCard key={pagamento.lookupId} pagamento={pagamento} />
+                        <PagamentoCard key={pagamento.lookupId} pagamento={pagamento} onExcluir={handleExcluirPagamento} />
                     ))}
                 </div>
             </div>

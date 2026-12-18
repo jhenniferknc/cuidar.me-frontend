@@ -1,5 +1,5 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCheckCircle, faClock, faExclamationCircle, faLink, faDownload } from '@fortawesome/free-solid-svg-icons';
+import { faCheckCircle, faClock, faExclamationCircle, faLink, faDownload, faTrash } from '@fortawesome/free-solid-svg-icons';
 import './PagamentoCard.css';
 import { formatarData, formatarValor, metodoPagamentoLabel } from '../../utils/formatacao';
 
@@ -9,7 +9,7 @@ const statusConfig = {
   CANCELADO: { label: 'Cancelado', icon: faExclamationCircle, className: 'status-vencido' },
 };
 
-const PagamentoCard = ({ pagamento }) => {
+const PagamentoCard = ({ pagamento, onExcluir }) => {
   const currentStatus = statusConfig[pagamento.status] || statusConfig.PENDENTE;
   const dataPagamento = formatarData(pagamento.data);
 
@@ -39,6 +39,10 @@ const PagamentoCard = ({ pagamento }) => {
         <button className="action-button">
           <FontAwesomeIcon icon={faDownload} />
           <span>Recibo</span>
+        </button>
+        <button className="action-button action-button-excluir" onClick={() => onExcluir(pagamento.lookupId)}>
+          <FontAwesomeIcon icon={faTrash} />
+          <span>Excluir</span>
         </button>
       </div>
     </div>
