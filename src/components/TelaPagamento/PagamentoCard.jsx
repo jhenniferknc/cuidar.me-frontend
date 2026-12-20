@@ -1,7 +1,11 @@
+import { useRef } from 'react';
+import { useReactToPrint } from 'react-to-print';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCheckCircle, faClock, faExclamationCircle, faLink, faDownload, faTrash, faEdit } from '@fortawesome/free-solid-svg-icons';
 import './PagamentoCard.css';
 import { formatarData, formatarValor, metodoPagamentoLabel } from '../../utils/formatacao';
+import { obterPsicologoLogado } from '../../services/sessao';
+import ReciboPagamento from './ReciboPagamento';
 
 const statusConfig = {
   PAGO: { label: 'Pago', icon: faCheckCircle, className: 'status-quitado' },
@@ -12,9 +16,18 @@ const statusConfig = {
 const PagamentoCard = ({ pagamento, onEditar, onExcluir }) => {
   const currentStatus = statusConfig[pagamento.status] || statusConfig.PENDENTE;
   const dataPagamento = formatarData(pagamento.data);
+  const reciboRef = useRef(null);
+  const imprimirRecibo = useReactToPrint({
+    contentRef: reciboRef,
+    documentTitle: `Recibo ${dataPagamento}`,
+  });
+  const podeEmitirRecibo = pagamento.status === 'PAGO';
 
   return (
     <div className="pagamento-card-item">
+      <div className="recibo-oculto">
+        <ReciboPagamento ref={reciboRef} pagamento={pagamento} psicologo={obterPsicologoLogado()} />
+      </div>
       <div className="info-section">
         <div className="main-info">
           <span className="patient-name">
@@ -36,7 +49,12 @@ const PagamentoCard = ({ pagamento, onEditar, onExcluir }) => {
           <FontAwesomeIcon icon={faLink} />
           <span>Link</span>
         </button>
-        <button className="action-button">
+        <button
+          className="action-button"
+          onClick={() => imprimirRecibo()}
+          disabled={!podeEmitirRecibo}
+          title={podeEmitirRecibo ? 'Imprimir ou salvar o recibo em PDF' : 'O recibo só pode ser emitido para pagamentos pagos'}
+        >
           <FontAwesomeIcon icon={faDownload} />
           <span>Recibo</span>
         </button>

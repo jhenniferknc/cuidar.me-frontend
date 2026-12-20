@@ -1,0 +1,86 @@
+.recibo-oculto {
+    display: none;
+}
+
+.recibo-documento {
+    font-family: 'Poppins', sans-serif;
+    color: #1f2937;
+    padding: 48px;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.recibo-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #a26cfc;
+}
+
+.recibo-marca {
+    font-size: 22px;
+    font-weight: 700;
+    color: #5b00d2;
+}
+
+.recibo-numero {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.recibo-titulo {
+    font-size: 26px;
+    font-weight: 600;
+    text-align: center;
+    margin: 40px 0 8px;
+}
+
+.recibo-valor {
+    font-size: 32px;
+    font-weight: 700;
+    text-align: center;
+    color: #5b00d2;
+    margin: 0 0 40px;
+}
+
+.recibo-texto {
+    font-size: 16px;
+    line-height: 1.8;
+    text-align: left;
+    margin: 0 0 16px;
+}
+
+.recibo-em-branco {
+    display: inline-block;
+    width: 280px;
+    max-width: 100%;
+    border-bottom: 1px solid #1f2937;
+    vertical-align: baseline;
+}
+
+.recibo-data {
+    font-size: 16px;
+    text-align: right;
+    margin: 40px 0 72px;
+}
+
+.recibo-assinatura {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 14px;
+    color: #4b5563;
+}
+
+.recibo-assinatura strong {
+    font-size: 16px;
+    color: #1f2937;
+}
+
+.recibo-linha {
+    width: 320px;
+    border-top: 1px solid #1f2937;
+    margin-bottom: 8px;
+}

@@ -85,3 +85,12 @@
 .action-button-excluir:hover {
     background-color: #fde8ea;
 }
+
+.action-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.action-button:disabled:hover {
+    background-color: #f3f4f6;
+}
