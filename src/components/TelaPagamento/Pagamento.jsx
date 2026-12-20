@@ -1,4 +1,4 @@
-import { useState } from 'react'; 
+import { Fragment, useState } from 'react';
 import api from '../../services/api';
 import { obterPsicologoLogado } from '../../services/sessao';
 import { useEffect } from 'react';
@@ -8,6 +8,7 @@ import { faCreditCard } from '@fortawesome/free-regular-svg-icons';
 import { faSearch, faPlus } from '@fortawesome/free-solid-svg-icons';
 import PagamentoCard from './PagamentoCard';
 import NovoPagamento from './NovoPagamento';
+import EditarPagamento from './EditarPagamento';
 
 const Pagamento = () => {
     const [pagamentos, setPagamentos] = useState([]);
@@ -15,6 +16,7 @@ const Pagamento = () => {
     const [pacienteSelecionado, setPacienteSelecionado] = useState(null);
     const [busca, setBusca] = useState("");
     const [isFormVisible, setIsFormVisible] = useState(false);
+    const [editandoPagamentoId, setEditandoPagamentoId] = useState(null);
 
     const buscarPagamentos = async ()=> {
         try {
@@ -62,6 +64,20 @@ const Pagamento = () => {
         } catch (error) {
             console.error('Erro ao excluir pagamento', error);
             alert('Não foi possível excluir o pagamento.');
+        }
+    };
+
+    const handleSalvarEdicao = async (pagamentoId, dados) => {
+        try {
+            const response = await api.patch(`/pagamentos/atualizar/${pagamentoId}`, dados);
+            setPagamentos(pagamentosAtuais => pagamentosAtuais.map(pagamento =>
+                pagamento.lookupId === pagamentoId ? response.data : pagamento
+            ));
+            setEditandoPagamentoId(null);
+            alert('Pagamento atualizado com sucesso!');
+        } catch (error) {
+            console.error('Erro ao atualizar pagamento', error);
+            alert('Não foi possível atualizar o pagamento.');
         }
     };
 
@@ -115,7 +131,20 @@ const Pagamento = () => {
                 {isFormVisible && <NovoPagamento onClose={() => setIsFormVisible(false)} onPagamentoCriado={handlePagamentoCriado} />}
                 <div className="pagamento-list">
                     {pagamentos.map((pagamento) => (
-                        <PagamentoCard key={pagamento.lookupId} pagamento={pagamento} onExcluir={handleExcluirPagamento} />
+                        <Fragment key={pagamento.lookupId}>
+                            <PagamentoCard
+                                pagamento={pagamento}
+                                onEditar={setEditandoPagamentoId}
+                                onExcluir={handleExcluirPagamento}
+                            />
+                            {editandoPagamentoId === pagamento.lookupId && (
+                                <EditarPagamento
+                                    pagamento={pagamento}
+                                    onSalvar={handleSalvarEdicao}
+                                    onCancelar={() => setEditandoPagamentoId(null)}
+                                />
+                            )}
+                        </Fragment>
                     ))}
                 </div>
             </div>
