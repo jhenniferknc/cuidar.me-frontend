@@ -3,6 +3,7 @@ import {
     consultaEmAberto,
     consultasDoDia,
     pacienteEstaAtivo,
+    podeConcluir,
     proximasConsultas,
     ultimaSessao,
 } from './atendimentos';
@@ -22,6 +23,16 @@ describe('consultaEmAberto', () => {
         expect(consultaEmAberto(consulta('2026-12-20T10:00:00', 'REMARCADO'))).toBe(true);
         expect(consultaEmAberto(consulta('2026-12-20T10:00:00', 'CONCLUIDO'))).toBe(false);
         expect(consultaEmAberto(consulta('2026-12-20T10:00:00', 'CANCELADO'))).toBe(false);
+    });
+});
+
+describe('podeConcluir', () => {
+    test('permite concluir apenas consultas em aberto cujo horário já chegou', () => {
+        expect(podeConcluir(consulta('2026-12-18T12:00:00', 'AGENDADO'), agora)).toBe(true);
+        expect(podeConcluir(consulta('2026-12-17T09:00:00', 'REMARCADO'), agora)).toBe(true);
+        expect(podeConcluir(consulta('2026-12-18T13:00:00', 'AGENDADO'), agora)).toBe(false);
+        expect(podeConcluir(consulta('2026-12-17T09:00:00', 'CANCELADO'), agora)).toBe(false);
+        expect(podeConcluir(consulta('2026-12-17T09:00:00', 'CONCLUIDO'), agora)).toBe(false);
     });
 });
 

@@ -4,6 +4,9 @@ const UM_DIA_EM_MS = 24 * 60 * 60 * 1000;
 
 export const consultaEmAberto = (atendimento) => STATUS_EM_ABERTO.includes(atendimento.status);
 
+export const podeConcluir = (atendimento, agora = new Date()) =>
+    consultaEmAberto(atendimento) && new Date(atendimento.data) <= agora;
+
 export const proximasConsultas = (atendimentos, agora = new Date()) =>
     atendimentos
         .filter(atendimento => consultaEmAberto(atendimento) && new Date(atendimento.data) >= agora)

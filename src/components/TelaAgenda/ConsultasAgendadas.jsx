@@ -6,7 +6,7 @@ import { faVideo } from '@fortawesome/free-solid-svg-icons';
 import { faClock } from '@fortawesome/free-regular-svg-icons';
 import { useEffect, useState } from 'react';
 import api from '../../services/api';
-import { consultaEmAberto } from '../../utils/atendimentos';
+import { consultaEmAberto, podeConcluir } from '../../utils/atendimentos';
 import { obterPsicologoLogado } from '../../services/sessao';
 
 const ConsultasAgendadas = () => {
@@ -47,6 +47,31 @@ const ConsultasAgendadas = () => {
             .catch(error => {
                 console.error("Erro ao cancelar a consulta:", error);
                 alert("Não foi possível cancelar a consulta. Tente novamente.");
+            });
+    };
+
+    const handleConcluirConsulta = (consulta) => {
+        if (!window.confirm("Deseja marcar esta consulta como concluída?")) {
+            return;
+        }
+
+        api.patch(`/atendimentos/atualizar/${consulta.lookupId}`, {
+            data: consulta.data,
+            localidade: consulta.localidade,
+            status: "CONCLUIDO",
+        })
+            .then(response => {
+                setConsultas(consultasAtuais =>
+                    consultasAtuais.map(c =>
+                        c.lookupId === consulta.lookupId ? response.data : c
+                    )
+                );
+                setRemarcandoConsultaId(null);
+                alert("Consulta concluída com sucesso!");
+            })
+            .catch(error => {
+                console.error("Erro ao concluir a consulta:", error);
+                alert("Não foi possível concluir a consulta.");
             });
     };
 
@@ -112,6 +137,14 @@ const ConsultasAgendadas = () => {
                         {consultaEmAberto(consulta) && (
                             <div className="card-footer">
                                 <button className="footer-button">Enviar Lembrete</button>
+                                {podeConcluir(consulta) && (
+                                    <button
+                                        className="footer-button"
+                                        onClick={() => handleConcluirConsulta(consulta)}
+                                    >
+                                        Concluir
+                                    </button>
+                                )}
                                 <button
                                     className="footer-button"
                                     onClick={() => setRemarcandoConsultaId(consulta.lookupId)}
