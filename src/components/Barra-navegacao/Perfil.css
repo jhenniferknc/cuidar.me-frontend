@@ -99,3 +99,46 @@
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(162, 108, 252, 0.3);
 }
+.perfil-form {
+  width: 100%;
+}
+
+.perfil-input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #e2e8f0;
+  font-family: inherit;
+  outline: none;
+}
+
+.perfil-input:focus {
+  border-color: #a26cfc;
+  box-shadow: 0 0 0 3px rgba(162, 108, 252, 0.15);
+}
+
+.perfil-acoes {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.perfil-cancelar-button {
+  flex: 1;
+  padding: 16px;
+  border: 1px solid #a26cfc;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #5b00d2;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.perfil-acoes .edit-profile-button {
+  flex: 2;
+}
+
+.perfil-acoes button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
