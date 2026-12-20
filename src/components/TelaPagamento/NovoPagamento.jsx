@@ -95,8 +95,23 @@ const NovoPagamento = ({onClose, onPagamentoCriado}) => {
             status: 'PAGO'
         };
 
+        const atendimento = atendimentos.find(a => a.lookupId === atendimentoId);
+
         try {
             const response = await api.post(`/atendimentos/cadastrar-pagamento/${atendimentoId}`, novoPagamento);
+
+            if (atendimento && atendimento.status !== 'AGENDADO') {
+                try {
+                    await api.patch(`/atendimentos/atualizar/${atendimentoId}`, {
+                        data: atendimento.data,
+                        localidade: atendimento.localidade,
+                        status: atendimento.status,
+                    });
+                } catch (error) {
+                    console.error("Erro ao restaurar o status da consulta: ", error);
+                }
+            }
+
             alert("Pagamento realizado com sucesso");
 
             if(onPagamentoCriado){
