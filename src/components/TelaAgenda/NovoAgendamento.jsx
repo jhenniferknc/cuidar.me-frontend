@@ -150,6 +150,7 @@ const NovoAgendamento = ({ onAgendado }) => {
                                     <option value="">Selecione o horário</option>
                                     <option value="08:00">08:00</option>
                                     <option value="09:00">09:00</option>
+                                    <option value="10:00">10:00</option>
                                     <option value="11:00">11:00</option>
                                     <option value="14:00">14:00</option>
                                     <option value="15:00">15:00</option>
