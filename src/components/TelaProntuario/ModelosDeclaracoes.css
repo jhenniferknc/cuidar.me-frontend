@@ -110,8 +110,63 @@
   margin-right: 5px;
 }
 
-.documento-impressao {
-    display: none;
+.template-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.template-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.template-campo label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #555;
+}
+
+.template-campo select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background-color: #f8f9fa;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: #333;
+  cursor: pointer;
+}
+
+.template-campo select:focus {
+  outline: none;
+  border-color: #A259FF;
+  box-shadow: 0 0 0 3px rgba(162, 89, 255, 0.15);
+}
+
+.template-form-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.botao-cancelar-template {
+  padding: 12px 20px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background-color: #fff;
+  color: #555;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.botao-cancelar-template:hover {
+  background-color: #f1f1f1;
 }
 
 @media (max-width: 992px) {

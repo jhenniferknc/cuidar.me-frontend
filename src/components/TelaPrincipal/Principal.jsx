@@ -34,7 +34,7 @@ const Principal = () => {
         console.error('Erro ao buscar pacientes:', error);
       });
 
-    api.get('/pagamentos/listar')
+    api.get(`/psicologos/pagamentos/${psicologo.lookupId}`)
       .then(response => {
         const recentes = [...response.data]
           .sort((a, b) => new Date(b.data) - new Date(a.data))

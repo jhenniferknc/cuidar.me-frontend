@@ -20,7 +20,8 @@ const Pagamento = () => {
 
     const buscarPagamentos = async ()=> {
         try {
-            const response = await api.get('/pagamentos/listar');
+            const psicologo = obterPsicologoLogado();
+            const response = await api.get(`/psicologos/pagamentos/${psicologo.lookupId}`);
             setPagamentos(response.data);
         }catch (error) {
             console.error('Erro ao buscar a lista de pagamentos', error);

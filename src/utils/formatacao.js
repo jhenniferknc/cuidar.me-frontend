@@ -26,3 +26,8 @@ export const formatarDataCompleta = (data) => {
     if (!data) return '-';
     return new Date(data).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
 };
+
+export const formatarDataSemHorario = (data) => {
+    if (!data) return '-';
+    return data.split('-').reverse().join('/');
+};

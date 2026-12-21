@@ -5,6 +5,7 @@ import { faCheckCircle, faClock, faExclamationCircle, faLink, faDownload, faTras
 import './PagamentoCard.css';
 import { formatarData, formatarValor, metodoPagamentoLabel } from '../../utils/formatacao';
 import { obterPsicologoLogado } from '../../services/sessao';
+import { estiloImpressao } from '../../utils/impressao';
 import ReciboPagamento from './ReciboPagamento';
 
 const statusConfig = {
@@ -19,6 +20,7 @@ const PagamentoCard = ({ pagamento, onEditar, onExcluir }) => {
   const reciboRef = useRef(null);
   const imprimirRecibo = useReactToPrint({
     contentRef: reciboRef,
+    pageStyle: estiloImpressao,
     documentTitle: `Recibo ${dataPagamento}`,
   });
   const podeEmitirRecibo = pagamento.status === 'PAGO';
