@@ -2,6 +2,7 @@ import { faCalendar } from '@fortawesome/free-regular-svg-icons';
 import { faSearch, faBell } from '@fortawesome/free-solid-svg-icons';
 import api from '../../services/api';
 import { obterPsicologoLogado } from '../../services/sessao';
+import { linkWhatsApp, mensagemConfirmacao } from '../../utils/lembrete';
 import './NovoAgendamento.css';
 import { useState, useEffect } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -20,6 +21,7 @@ const NovoAgendamento = ({ onAgendado }) => {
     const [data, setData] = useState("");
     const [horario, setHorario] = useState("");
     const [localidade, setLocalidade] = useState("");
+    const [enviarConfirmacao, setEnviarConfirmacao] = useState(false);
 
     useEffect(() => {
         const psicologo = obterPsicologoLogado();
@@ -65,8 +67,26 @@ const NovoAgendamento = ({ onAgendado }) => {
             status: "AGENDADO"
         };
 
+        const linkConfirmacao = enviarConfirmacao
+            ? linkWhatsApp(
+                pacienteSelecionado.telefone,
+                mensagemConfirmacao({ ...atendimento, pacienteNome: pacienteSelecionado.nome }, obterPsicologoLogado().nome)
+            )
+            : null;
+
+        if (enviarConfirmacao && !linkConfirmacao) {
+            alert("Este paciente não tem um telefone válido cadastrado. Desmarque a confirmação por WhatsApp ou atualize o cadastro do paciente.");
+            return;
+        }
+
+        const janelaWhatsApp = linkConfirmacao ? window.open('', '_blank') : null;
+
         api.post(`/pacientes/cadastrar-atendimentos/${pacienteSelecionado.lookupId}`, atendimento)
             .then(() => {
+                if (janelaWhatsApp) {
+                    janelaWhatsApp.opener = null;
+                    janelaWhatsApp.location.href = linkConfirmacao;
+                }
                 alert("Atendimento agendado com sucesso!");
                 if (onAgendado) {
                     onAgendado();
@@ -75,6 +95,9 @@ const NovoAgendamento = ({ onAgendado }) => {
                 }
             })
             .catch(err => {
+                if (janelaWhatsApp) {
+                    janelaWhatsApp.close();
+                }
                 console.error("Erro ao salvar atendimento:", err);
                 alert("Erro ao salvar atendimento!");
             });
@@ -198,13 +221,18 @@ const NovoAgendamento = ({ onAgendado }) => {
                     <h2 className="section-title">Notificações</h2>
                     <div className="notification-toggle">
                         <label className="switch">
-                            <input type="checkbox" />
+                            <input
+                                id="enviar-confirmacao"
+                                type="checkbox"
+                                checked={enviarConfirmacao}
+                                onChange={(e) => setEnviarConfirmacao(e.target.checked)}
+                            />
                             <span className="slider round"></span>
                         </label>
-                        <span>Enviar lembrete por WhatsApp</span>
+                        <label htmlFor="enviar-confirmacao">Enviar confirmação por WhatsApp</label>
                     </div>
                     <p className="notification-info">
-                        <FontAwesomeIcon icon={faBell} />Confirmação automática será enviada por WhatsApp</p>
+                        <FontAwesomeIcon icon={faBell} />Ao agendar, o WhatsApp abre com a mensagem pronta para você enviar ao paciente.</p>
                 </section>
                 <button type="submit" className="submit-button">
                     Agendar Consulta
