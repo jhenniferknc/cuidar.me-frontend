@@ -19,7 +19,7 @@ const Sobre = () => {
       <main className="conteudo-sobre">
         <div className="texto-sobre">
           <h1>Sobre</h1>
-          <p>O Cuidar.me é um sistema web que está sendo desenvolvido<br></br>para otimizar a rotina administrativa de psicólogos. Em um<br></br>cenário onde o excesso de tarefas manuais pode comprometer<br></br>a qualidade do atendimento, o sistema surge como uma solução<br></br>completa para organização de prontuários, agendamento<br></br>de consultas, controle financeiro, comunicação com pacientes e<br></br>gestão de documentos, tudo isso com foco em segurança e<br></br>conformidade com a Lei Geral de Proteção de Dados (nº 13.709/2018).</p>
+          <p>O Cuidar.me é um sistema web que está sendo desenvolvido para otimizar a rotina administrativa de psicólogos. Em um cenário onde o excesso de tarefas manuais pode comprometer a qualidade do atendimento, o sistema surge como uma solução completa para organização de prontuários, agendamento de consultas, controle financeiro, comunicação com pacientes e gestão de documentos, tudo isso com foco em segurança e conformidade com a Lei Geral de Proteção de Dados (nº 13.709/2018).</p>
         </div>
         <div className="imagem-sobre">
           <img src={psicologa} alt="Psicologa" />

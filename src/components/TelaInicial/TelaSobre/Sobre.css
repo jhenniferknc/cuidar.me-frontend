@@ -20,6 +20,7 @@
 }
 
 .texto-sobre p {
+    max-width: 610px;
     color: white;
     font-size: 1.2rem;
     margin-bottom: 2rem;
