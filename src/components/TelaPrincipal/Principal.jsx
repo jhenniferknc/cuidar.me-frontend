@@ -7,7 +7,7 @@ import { obterPsicologoLogado } from '../../services/sessao';
 import { agruparPorPaciente, pacienteEstaAtivo, proximasConsultas } from '../../utils/atendimentos';
 import { formatarData, formatarDataPorExtenso, formatarHorario, formatarValor, metodoPagamentoLabel } from '../../utils/formatacao';
 
-const LIMITE_ITENS = 3;
+const LIMITE_ITENS = 5;
 
 const Principal = () => {
   const psicologo = obterPsicologoLogado();

@@ -8,6 +8,46 @@ body {
 
 .principal {
   padding: 0;
+  min-height: calc(100vh - 56px);
+  display: flex;
+  align-items: center;
+}
+
+.principal .main {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.principal .card-container {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.principal .card {
+  width: auto;
+  min-height: 320px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 900px) {
+  .principal .card-container {
+    grid-template-columns: 1fr;
+  }
+
+  .principal .card {
+    min-height: 0;
+  }
+
+  .principal .main {
+    padding: 24px 16px;
+  }
+
+  .principal .main h1 {
+    font-size: 36px;
+  }
 }
 
 .header {
