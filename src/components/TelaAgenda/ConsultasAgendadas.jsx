@@ -8,22 +8,41 @@ import { useEffect, useState } from 'react';
 import api from '../../services/api';
 import { consultaEmAberto, podeConcluir } from '../../utils/atendimentos';
 import { obterPsicologoLogado } from '../../services/sessao';
+import { linkWhatsApp, mensagemLembrete, podeEnviarLembrete } from '../../utils/lembrete';
 
 const ConsultasAgendadas = () => {
     const [consultas, setConsultas] = useState([]);
     const [remarcandoConsultaId, setRemarcandoConsultaId] = useState(null);
+    const [telefones, setTelefones] = useState({});
 
     useEffect(() => {
-        const url = `/psicologos/atendimentos/${obterPsicologoLogado().lookupId}`;
+        const psicologoId = obterPsicologoLogado().lookupId;
 
-        api.get(url)
+        api.get(`/psicologos/atendimentos/${psicologoId}`)
             .then(response => {
                 setConsultas(response.data);
             })
             .catch(error => {
                 console.error("Erro ao buscar agendamentos:", error);
             });
+
+        api.get(`/psicologos/pacientes/${psicologoId}`)
+            .then(response => {
+                setTelefones(Object.fromEntries(response.data.map(paciente => [paciente.lookupId, paciente.telefone])));
+            })
+            .catch(error => {
+                console.error("Erro ao buscar pacientes:", error);
+            });
     }, []);
+
+    const handleEnviarLembrete = (consulta) => {
+        const link = linkWhatsApp(telefones[consulta.pacienteId], mensagemLembrete(consulta, obterPsicologoLogado().nome));
+        if (!link) {
+            alert("Este paciente não tem um telefone válido cadastrado.");
+            return;
+        }
+        window.open(link, '_blank', 'noopener,noreferrer');
+    };
 
     const handleCancelarConsulta = (lookupId) => {
         if (!window.confirm("Tem certeza que deseja cancelar esta consulta?")) {
@@ -136,7 +155,14 @@ const ConsultasAgendadas = () => {
 
                         {consultaEmAberto(consulta) && (
                             <div className="card-footer">
-                                <button className="footer-button">Enviar Lembrete</button>
+                                {podeEnviarLembrete(consulta) && (
+                                    <button
+                                        className="footer-button"
+                                        onClick={() => handleEnviarLembrete(consulta)}
+                                    >
+                                        Enviar Lembrete
+                                    </button>
+                                )}
                                 {podeConcluir(consulta) && (
                                     <button
                                         className="footer-button"
