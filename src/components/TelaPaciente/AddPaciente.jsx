@@ -1,12 +1,14 @@
 import { useNavigate, NavLink } from 'react-router-dom';
 import api from '../../services/api';
 import { obterPsicologoLogado } from '../../services/sessao';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { faCalendarDays, faMapMarkedAlt, faPhone, faUserFriends, faIdCard, faUser, faHouse, faLocationArrow, faNoteSticky, faBriefcase } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import './AddPaciente.css';
+import { useAvisos } from '../Avisos/Avisos';
 
 const AddPaciente = () => {
+  const { avisarSucesso, avisarErro } = useAvisos();
   const navigate = useNavigate();
 
   const [nome, setNome] = useState('');
@@ -58,7 +60,7 @@ const AddPaciente = () => {
       .replace(/(\d{5})(\d{4})$/, '$1-$2');
   };
 
-  const buscarEnderecoPorCep = async (cep, tipoEndereco) => {
+  const buscarEnderecoPorCep = useCallback(async (cep, tipoEndereco) => {
     const cepLimpo = cep.replace(/\D/g, '');
 
     if (cepLimpo.length !== 8) {
@@ -86,26 +88,26 @@ const AddPaciente = () => {
           }));
         }
       } else {
-        alert('CEP não encontrado.');
+        avisarErro('CEP não encontrado.');
       }
     } catch (error) {
-      alert('Erro ao buscar o CEP. Verifique sua conexão ou o formato do CEP.');
+      avisarErro('Erro ao buscar o CEP. Verifique sua conexão ou o formato do CEP.');
     }
-  };
+  }, [avisarErro]);
 
   useEffect(() => {
     const cepLimpo = enderecoPessoal.cep.replace(/\D/g, '');
     if (cepLimpo.length === 8) {
       buscarEnderecoPorCep(enderecoPessoal.cep, 'enderecoPessoal');
     }
-  }, [enderecoPessoal.cep]);
+  }, [enderecoPessoal.cep, buscarEnderecoPorCep]);
 
   useEffect(() => {
     const cepLimpo = enderecoTrabalho.cep.replace(/\D/g, '');
     if (cepLimpo.length === 8) {
       buscarEnderecoPorCep(enderecoTrabalho.cep, 'enderecoTrabalho');
     }
-  }, [enderecoTrabalho.cep]);
+  }, [enderecoTrabalho.cep, buscarEnderecoPorCep]);
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -130,12 +132,12 @@ const AddPaciente = () => {
 
     api.post(`/psicologos/cadastrar-pacientes/${psicologoId}`, paciente)
       .then(() => {
-        alert('Paciente cadastrado com sucesso!');
+        avisarSucesso('Paciente cadastrado com sucesso!');
         navigate('/paciente');
       })
       .catch(error => {
         console.error('Erro ao cadastrar paciente:', error.response?.data?.message || error.message);
-        alert('Erro ao cadastrar paciente.');
+        avisarErro('Erro ao cadastrar paciente.');
       });
   }
 

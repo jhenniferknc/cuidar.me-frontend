@@ -4,8 +4,10 @@ import { iniciarSessao } from '../../services/sessao';
 import { useNavigate } from 'react-router-dom';
 import logonome from '../../assets/logonome.png';
 import { useState } from 'react';
+import { useAvisos } from '../Avisos/Avisos';
 
 const Login = () => {
+    const { avisarErro } = useAvisos();
     const navigate = useNavigate();
     const [email, setEmail] = useState('');
     const [senha, setSenha] = useState('');
@@ -21,7 +23,7 @@ const Login = () => {
             })
             .catch((error) => {
                 console.error('Erro no login:', error);
-                alert('Email ou senha inválidos.');
+                avisarErro('Email ou senha inválidos.');
             });
     };
 

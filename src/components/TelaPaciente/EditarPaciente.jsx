@@ -1,11 +1,13 @@
 import { useNavigate, useParams, NavLink } from 'react-router-dom';
 import api from '../../services/api';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { faCalendarDays, faMapMarkedAlt, faPhone, faUserFriends, faIdCard, faUser, faHouse, faLocationArrow, faNoteSticky, faBriefcase } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import './AddPaciente.css';
+import { useAvisos } from '../Avisos/Avisos';
 
 const EditarPaciente = () => {
+  const { avisarSucesso, avisarErro } = useAvisos();
   const navigate = useNavigate();
   const { lookupId } = useParams();
 
@@ -64,10 +66,10 @@ const EditarPaciente = () => {
         })
         .catch(error => {
           console.error('Erro ao buscar dados do paciente:', error);
-          alert('Não foi possível carregar os dados do paciente.');
+          avisarErro('Não foi possível carregar os dados do paciente.');
         });
     }
-  }, [lookupId]);
+  }, [lookupId, avisarErro]);
 
   const formatarCPF = (valor) => {
     valor = valor.replace(/\D/g, '').slice(0, 11);
@@ -84,7 +86,7 @@ const EditarPaciente = () => {
       .replace(/(\d{5})(\d{4})$/, '$1-$2');
   };
 
-  const buscarEnderecoPorCep = async (cep, tipoEndereco) => {
+  const buscarEnderecoPorCep = useCallback(async (cep, tipoEndereco) => {
     const cepLimpo = cep.replace(/\D/g, '');
 
     if (cepLimpo.length !== 8) {
@@ -112,26 +114,26 @@ const EditarPaciente = () => {
           }));
         }
       } else {
-        alert('CEP não encontrado.');
+        avisarErro('CEP não encontrado.');
       }
     } catch (error) {
-      alert('Erro ao buscar o CEP. Verifique sua conexão ou o formato do CEP.');
+      avisarErro('Erro ao buscar o CEP. Verifique sua conexão ou o formato do CEP.');
     }
-  };
+  }, [avisarErro]);
 
   useEffect(() => {
     const cepLimpo = enderecoPessoal.cep.replace(/\D/g, '');
     if (cepLimpo.length === 8) {
       buscarEnderecoPorCep(enderecoPessoal.cep, 'enderecoPessoal');
     }
-  }, [enderecoPessoal.cep]);
+  }, [enderecoPessoal.cep, buscarEnderecoPorCep]);
 
   useEffect(() => {
     const cepLimpo = enderecoTrabalho.cep.replace(/\D/g, '');
     if (cepLimpo.length === 8) {
       buscarEnderecoPorCep(enderecoTrabalho.cep, 'enderecoTrabalho');
     }
-  }, [enderecoTrabalho.cep]);
+  }, [enderecoTrabalho.cep, buscarEnderecoPorCep]);
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -154,12 +156,12 @@ const EditarPaciente = () => {
 
     api.patch(`/pacientes/atualizar/${lookupId}`, paciente)
       .then(() => {
-        alert('Informações atualizadas com sucesso!');
+        avisarSucesso('Informações atualizadas com sucesso!');
         navigate('/paciente');
       })
       .catch((error) => {
         console.error('Erro ao editar informações do paciente:', error);
-        alert('Erro ao editar informações do paciente.');
+        avisarErro('Erro ao editar informações do paciente.');
       });
   }
 
@@ -171,12 +173,12 @@ const EditarPaciente = () => {
 
     api.delete(`/pacientes/remover/${lookupId}`)
       .then(() => {
-        alert('Paciente excluído com sucesso!');
+        avisarSucesso('Paciente excluído com sucesso!');
         navigate('/paciente');
       })
       .catch((error) => {
         console.error('Erro ao excluir paciente:', error);
-        alert('Não foi possível excluir o paciente.');
+        avisarErro('Não foi possível excluir o paciente.');
       });
   };
 

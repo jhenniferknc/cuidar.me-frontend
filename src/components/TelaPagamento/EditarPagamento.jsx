@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import './NovoPagamento.css';
+import { useAvisos } from '../Avisos/Avisos';
 
 const EditarPagamento = ({ pagamento, onSalvar, onCancelar }) => {
+    const { avisarErro } = useAvisos();
     const [quantia, setQuantia] = useState(String(pagamento.valor ?? '').replace('.', ','));
     const [metodo, setMetodo] = useState(pagamento.metodo || 'PIX');
     const [status, setStatus] = useState(pagamento.status || 'PAGO');
@@ -11,7 +13,7 @@ const EditarPagamento = ({ pagamento, onSalvar, onCancelar }) => {
 
         const valor = parseFloat(quantia.replace(',', '.'));
         if (Number.isNaN(valor) || valor <= 0) {
-            alert("Informe um valor válido");
+            avisarErro("Informe um valor válido");
             return;
         }
 

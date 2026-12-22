@@ -3,8 +3,10 @@ import './NovoPagamento.css';
 import api from '../../services/api';
 import { obterPsicologoLogado } from '../../services/sessao';
 import { useNavigate } from 'react-router-dom';
+import { useAvisos } from '../Avisos/Avisos';
 
 const NovoPagamento = ({onClose, onPagamentoCriado}) => {
+    const { avisarSucesso, avisarErro } = useAvisos();
     const navigate = useNavigate();
 
     const [quantia, setQuantia] = useState('');
@@ -73,18 +75,18 @@ const NovoPagamento = ({onClose, onPagamentoCriado}) => {
     const handleCriarPagamento = async (event) => {
         event.preventDefault();
         if (!pacienteSelecionado) {
-            alert("Por favor, selecione um paciente da lista");
+            avisarErro("Por favor, selecione um paciente da lista");
             return;
         }
 
         if (!atendimentoId) {
-            alert("Por favor, selecione a consulta referente ao pagamento");
+            avisarErro("Por favor, selecione a consulta referente ao pagamento");
             return;
         }
 
         const valor = parseFloat(quantia.replace(',', '.'));
         if (Number.isNaN(valor) || valor <= 0) {
-            alert("Informe um valor válido");
+            avisarErro("Informe um valor válido");
             return;
         }
 
@@ -112,7 +114,7 @@ const NovoPagamento = ({onClose, onPagamentoCriado}) => {
                 }
             }
 
-            alert("Pagamento realizado com sucesso");
+            avisarSucesso("Pagamento realizado com sucesso!");
 
             if(onPagamentoCriado){
                 onPagamentoCriado(response.data);
@@ -125,7 +127,7 @@ const NovoPagamento = ({onClose, onPagamentoCriado}) => {
             }
         } catch (error) {
             console.error("Erro ao registrar pagamento: ", error);
-            alert("Não foi possível realizar o pagamento. Verifique os dados e o console.");
+            avisarErro("Não foi possível realizar o pagamento. Verifique os dados e tente novamente.");
         }
     };
 

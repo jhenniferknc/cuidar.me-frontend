@@ -4,10 +4,12 @@ import { faUser, faEnvelope, faPencilAlt, faLock, faKey } from '@fortawesome/fre
 import './Perfil.css';
 import api from '../../services/api';
 import { obterPsicologoLogado, iniciarSessao } from '../../services/sessao';
+import { useAvisos } from '../Avisos/Avisos';
 
 const SENHA_VALIDA = /^(?=.*[A-Za-z])(?=.*\d).{8,}$/;
 
 const Perfil = () => {
+    const { avisarSucesso, avisarErro } = useAvisos();
     const [psicologo, setPsicologo] = useState(obterPsicologoLogado());
     const [editando, setEditando] = useState(false);
     const [salvando, setSalvando] = useState(false);
@@ -27,15 +29,15 @@ const Perfil = () => {
         e.preventDefault();
 
         if (!form.nome.trim() || !form.email.trim()) {
-            alert('Preencha nome e e-mail.');
+            avisarErro('Preencha nome e e-mail.');
             return;
         }
         if (!form.senhaAtual) {
-            alert('Informe sua senha atual para confirmar as alterações.');
+            avisarErro('Informe sua senha atual para confirmar as alterações.');
             return;
         }
         if (form.novaSenha && !SENHA_VALIDA.test(form.novaSenha)) {
-            alert('A nova senha deve ter no mínimo 8 caracteres, com letras e números.');
+            avisarErro('A nova senha deve ter no mínimo 8 caracteres, com letras e números.');
             return;
         }
 
@@ -44,7 +46,7 @@ const Perfil = () => {
             await api.post('/psicologos/login', { email: psicologo.email, senha: form.senhaAtual });
         } catch (error) {
             setSalvando(false);
-            alert('Senha atual incorreta.');
+            avisarErro('Senha atual incorreta.');
             return;
         }
 
@@ -57,16 +59,16 @@ const Perfil = () => {
             iniciarSessao(response.data);
             setPsicologo(response.data);
             setEditando(false);
-            alert('Perfil atualizado com sucesso!');
+            avisarSucesso('Perfil atualizado com sucesso!');
         } catch (error) {
             console.error('Erro ao atualizar perfil:', error);
             const status = error.response?.status;
             if (status === 409) {
-                alert('Este e-mail já está em uso.');
+                avisarErro('Este e-mail já está em uso.');
             } else if (status === 400) {
-                alert('Dados inválidos. Verifique o e-mail e a senha.');
+                avisarErro('Dados inválidos. Verifique o e-mail e a senha.');
             } else {
-                alert('Não foi possível atualizar o perfil.');
+                avisarErro('Não foi possível atualizar o perfil.');
             }
         } finally {
             setSalvando(false);

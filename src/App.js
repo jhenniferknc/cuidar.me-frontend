@@ -17,6 +17,7 @@ import NovoProntuario from './components/TelaProntuario/NovoProntuario';
 import './components/TelaProntuario/ProntuarioCard.css';
 import Prontuario from './components/TelaProntuario/Prontuario';
 import { estaLogado } from './services/sessao';
+import { AvisosProvider } from './components/Avisos/Avisos';
 
 const MainLayout = () => {
   if (!estaLogado()) {
@@ -34,7 +35,8 @@ const MainLayout = () => {
 }
 function App() {
   return (
-    <BrowserRouter> 
+    <AvisosProvider>
+    <BrowserRouter>
       <Routes>
         <Route path="/" element={<LoginCadastro />} />
         <Route path="/login" element={<Login />} />
@@ -57,6 +59,7 @@ function App() {
         </Route>
       </Routes>
     </BrowserRouter>
+    </AvisosProvider>
   )
 }
 

@@ -5,8 +5,10 @@ import { obterPsicologoLogado } from '../../services/sessao';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronDown, faFileLines } from '@fortawesome/free-solid-svg-icons';
 import './ProntuarioList.css';
+import { useAvisos } from '../Avisos/Avisos';
 
 const ProntuarioList = ({ busca }) => {
+    const { avisarSucesso, avisarErro } = useAvisos();
     const navigate = useNavigate();
     const [pacientes, setPacientes] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -51,11 +53,11 @@ const ProntuarioList = ({ busca }) => {
                     ...paciente,
                     prontuarios: paciente.prontuarios.filter(prontuario => prontuario.lookupId !== prontuarioId)
                 })));
-                alert('Prontuário excluído com sucesso!');
+                avisarSucesso('Prontuário excluído com sucesso!');
             })
             .catch(error => {
                 console.error('Erro ao excluir prontuário:', error);
-                alert('Não foi possível excluir o prontuário.');
+                avisarErro('Não foi possível excluir o prontuário.');
             });
     };
 

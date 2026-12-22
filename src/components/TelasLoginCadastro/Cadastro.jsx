@@ -4,8 +4,10 @@ import { iniciarSessao } from '../../services/sessao';
 import logonome from '../../assets/logonome.png';
 import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
+import { useAvisos } from '../Avisos/Avisos';
 
 const Cadastro = () => {
+    const { avisarSucesso, avisarErro } = useAvisos();
 
     const navigate = useNavigate();
 
@@ -25,12 +27,12 @@ const Cadastro = () => {
         api.post('/psicologos/cadastrar', psicologo)
             .then((response) => {
                 iniciarSessao(response.data);
-                alert('Psicólogo cadastrado com sucesso!');
+                avisarSucesso('Psicólogo cadastrado com sucesso!');
                 navigate('/principal');
             })
             .catch((error) => {
                 console.error('Erro ao cadastrar psicólogo:', error);
-                alert('Erro ao cadastrar psicólogo.');
+                avisarErro('Erro ao cadastrar psicólogo.');
             });
     };
 

@@ -9,8 +9,10 @@ import api from '../../services/api';
 import { consultaEmAberto, podeConcluir } from '../../utils/atendimentos';
 import { obterPsicologoLogado } from '../../services/sessao';
 import { linkWhatsApp, mensagemLembrete, podeEnviarLembrete } from '../../utils/lembrete';
+import { useAvisos } from '../Avisos/Avisos';
 
 const ConsultasAgendadas = () => {
+    const { avisarSucesso, avisarErro } = useAvisos();
     const [consultas, setConsultas] = useState([]);
     const [remarcandoConsultaId, setRemarcandoConsultaId] = useState(null);
     const [telefones, setTelefones] = useState({});
@@ -38,7 +40,7 @@ const ConsultasAgendadas = () => {
     const handleEnviarLembrete = (consulta) => {
         const link = linkWhatsApp(telefones[consulta.pacienteId], mensagemLembrete(consulta, obterPsicologoLogado().nome));
         if (!link) {
-            alert("Este paciente não tem um telefone válido cadastrado.");
+            avisarErro("Este paciente não tem um telefone válido cadastrado.");
             return;
         }
         window.open(link, '_blank', 'noopener,noreferrer');
@@ -61,11 +63,11 @@ const ConsultasAgendadas = () => {
                     )
                 );
 
-                alert("Consulta cancelada com sucesso!");
+                avisarSucesso("Consulta cancelada com sucesso!");
             })
             .catch(error => {
                 console.error("Erro ao cancelar a consulta:", error);
-                alert("Não foi possível cancelar a consulta. Tente novamente.");
+                avisarErro("Não foi possível cancelar a consulta. Tente novamente.");
             });
     };
 
@@ -86,11 +88,11 @@ const ConsultasAgendadas = () => {
                     )
                 );
                 setRemarcandoConsultaId(null);
-                alert("Consulta concluída com sucesso!");
+                avisarSucesso("Consulta concluída com sucesso!");
             })
             .catch(error => {
                 console.error("Erro ao concluir a consulta:", error);
-                alert("Não foi possível concluir a consulta.");
+                avisarErro("Não foi possível concluir a consulta.");
             });
     };
 
@@ -106,11 +108,11 @@ const ConsultasAgendadas = () => {
                     )
                 );
                 setRemarcandoConsultaId(null);
-                alert("Consulta remarcada com sucesso!");
+                avisarSucesso("Consulta remarcada com sucesso!");
             })
             .catch(error => {
                 console.error("Erro ao remarcar a consulta:", error);
-                alert("Não foi possível remarcar a consulta.");
+                avisarErro("Não foi possível remarcar a consulta.");
             });
     };
 

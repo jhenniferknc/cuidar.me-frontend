@@ -7,8 +7,10 @@ import './NovoAgendamento.css';
 import { useState, useEffect } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useNavigate } from 'react-router-dom';
+import { useAvisos } from '../Avisos/Avisos';
 
 const NovoAgendamento = ({ onAgendado }) => {
+    const { avisarSucesso, avisarErro } = useAvisos();
     const [pacientes, setPacientes] = useState([]);
     const [busca, setBusca] = useState("");
 
@@ -45,17 +47,17 @@ const NovoAgendamento = ({ onAgendado }) => {
         e.preventDefault();
 
         if (tipo === "presencial" && !localidade) {
-            alert("Selecione a localidade do atendimento")
+            avisarErro("Selecione a localidade do atendimento")
             return
         }
         
         if (!pacienteSelecionado) {
-            alert("Selecione um paciente!");
+            avisarErro("Selecione um paciente!");
             return;
         }
 
         if (!data || !horario) {
-            alert("Selecione data e horário!");
+            avisarErro("Selecione data e horário!");
             return;
         }
 
@@ -75,7 +77,7 @@ const NovoAgendamento = ({ onAgendado }) => {
             : null;
 
         if (enviarConfirmacao && !linkConfirmacao) {
-            alert("Este paciente não tem um telefone válido cadastrado. Desmarque a confirmação por WhatsApp ou atualize o cadastro do paciente.");
+            avisarErro("Este paciente não tem um telefone válido cadastrado. Desmarque a confirmação por WhatsApp ou atualize o cadastro do paciente.");
             return;
         }
 
@@ -87,7 +89,7 @@ const NovoAgendamento = ({ onAgendado }) => {
                     janelaWhatsApp.opener = null;
                     janelaWhatsApp.location.href = linkConfirmacao;
                 }
-                alert("Atendimento agendado com sucesso!");
+                avisarSucesso("Atendimento agendado com sucesso!");
                 if (onAgendado) {
                     onAgendado();
                 } else {
@@ -99,7 +101,7 @@ const NovoAgendamento = ({ onAgendado }) => {
                     janelaWhatsApp.close();
                 }
                 console.error("Erro ao salvar atendimento:", err);
-                alert("Erro ao salvar atendimento!");
+                avisarErro("Erro ao salvar atendimento!");
             });
     };
 

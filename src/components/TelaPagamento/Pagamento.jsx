@@ -9,8 +9,10 @@ import { faSearch, faPlus } from '@fortawesome/free-solid-svg-icons';
 import PagamentoCard from './PagamentoCard';
 import NovoPagamento from './NovoPagamento';
 import EditarPagamento from './EditarPagamento';
+import { useAvisos } from '../Avisos/Avisos';
 
 const Pagamento = () => {
+    const { avisarSucesso, avisarErro } = useAvisos();
     const [pagamentos, setPagamentos] = useState([]);
     const [pacientes, setPacientes] = useState([]);
     const [pacienteSelecionado, setPacienteSelecionado] = useState(null);
@@ -61,10 +63,10 @@ const Pagamento = () => {
         try {
             await api.delete(`/pagamentos/remover/${pagamentoId}`);
             setPagamentos(pagamentosAtuais => pagamentosAtuais.filter(pagamento => pagamento.lookupId !== pagamentoId));
-            alert('Pagamento excluído com sucesso!');
+            avisarSucesso('Pagamento excluído com sucesso!');
         } catch (error) {
             console.error('Erro ao excluir pagamento', error);
-            alert('Não foi possível excluir o pagamento.');
+            avisarErro('Não foi possível excluir o pagamento.');
         }
     };
 
@@ -75,10 +77,10 @@ const Pagamento = () => {
                 pagamento.lookupId === pagamentoId ? response.data : pagamento
             ));
             setEditandoPagamentoId(null);
-            alert('Pagamento atualizado com sucesso!');
+            avisarSucesso('Pagamento atualizado com sucesso!');
         } catch (error) {
             console.error('Erro ao atualizar pagamento', error);
-            alert('Não foi possível atualizar o pagamento.');
+            avisarErro('Não foi possível atualizar o pagamento.');
         }
     };
 

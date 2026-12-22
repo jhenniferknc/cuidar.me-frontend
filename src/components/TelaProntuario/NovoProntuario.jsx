@@ -3,8 +3,10 @@ import { useState, useEffect } from 'react';
 import api from '../../services/api';
 import { obterPsicologoLogado } from '../../services/sessao';
 import { useNavigate, useParams } from 'react-router-dom';
+import { useAvisos } from '../Avisos/Avisos';
 
 const NovoProntuario = () => {
+    const { avisarSucesso, avisarErro } = useAvisos();
     const navigate = useNavigate();
     const { lookupId } = useParams();
     const emEdicao = Boolean(lookupId);
@@ -27,9 +29,9 @@ const NovoProntuario = () => {
             })
             .catch(error => {
                 console.error('Erro ao buscar pacientes:', error);
-                alert('Não foi possível carregar a lista de pacientes.');
+                avisarErro('Não foi possível carregar a lista de pacientes.');
             });
-    }, []);
+    }, [avisarErro]);
 
     useEffect(() => {
         if (!lookupId) return;
@@ -44,10 +46,10 @@ const NovoProntuario = () => {
             })
             .catch(error => {
                 console.error('Erro ao buscar prontuário:', error);
-                alert('Não foi possível carregar o prontuário.');
+                avisarErro('Não foi possível carregar o prontuário.');
                 navigate('/prontuarios');
             });
-    }, [lookupId, navigate]);
+    }, [lookupId, navigate, avisarErro]);
 
     const pacienteDoProntuario = pacientes.find(paciente => paciente.lookupId === pacienteSelecionadoId);
 
@@ -67,11 +69,11 @@ const NovoProntuario = () => {
         e.preventDefault();
 
         if (!pacienteSelecionadoId) {
-            alert("Por favor, selecione um paciente da lista.");
+            avisarErro("Por favor, selecione um paciente da lista.");
             return;
         }
         if (!dataRegistro || !horario || !anotacoes) {
-            alert("Por favor, preencha todos os campos: data, horário e anotações.");
+            avisarErro("Por favor, preencha todos os campos: data, horário e anotações.");
             return;
         }
 
@@ -86,15 +88,15 @@ const NovoProntuario = () => {
         try {
             if (emEdicao) {
                 await api.patch(`/prontuarios/atualizar/${lookupId}`, novoProntuario);
-                alert('Prontuário atualizado com sucesso!');
+                avisarSucesso('Prontuário atualizado com sucesso!');
             } else {
                 await api.post(`/pacientes/cadastrar-prontuarios/${pacienteSelecionadoId}`, novoProntuario);
-                alert('Prontuário criado com sucesso!');
+                avisarSucesso('Prontuário criado com sucesso!');
             }
             navigate('/prontuarios');
         } catch (error) {
             console.error("Erro ao salvar prontuário:", error.response?.data || error.message);
-            alert("Falha ao salvar o prontuário. Verifique os dados e tente novamente.");
+            avisarErro("Falha ao salvar o prontuário. Verifique os dados e tente novamente.");
         }
     };
 

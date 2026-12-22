@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react';
 import './ConsultasAgendadas.css';
+import { useAvisos } from '../Avisos/Avisos';
 
 const RemarcarAgendamento = ({ consulta, onSalvar, onCancelar }) => {
+    const { avisarErro } = useAvisos();
     const [data, setData] = useState('');
     const [horario, setHorario] = useState('');
     const [localidade, setLocalidade] = useState('');
@@ -20,7 +22,7 @@ const RemarcarAgendamento = ({ consulta, onSalvar, onCancelar }) => {
         e.preventDefault();
 
         if (tipo === 'presencial' && !localidade) {
-            alert("Por favor, selecione a localidade para o atendimento presencial.");
+            avisarErro("Por favor, selecione a localidade para o atendimento presencial.");
             return;
         }
         

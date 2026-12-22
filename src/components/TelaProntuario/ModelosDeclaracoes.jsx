@@ -10,6 +10,7 @@ import { estiloImpressao } from '../../utils/impressao';
 import { DeclaracaoComparecimento, ProntuarioPessoal } from './DocumentosModelos';
 
 import './ModelosDeclaracoes.css';
+import { useAvisos } from '../Avisos/Avisos';
 
 const templatesDisponiveis = [
     {
@@ -36,6 +37,7 @@ const consultasRealizadas = (atendimentos, agora = new Date()) =>
         .sort((a, b) => new Date(b.data) - new Date(a.data));
 
 const ModeloCard = ({ modelo, pacientes, psicologo }) => {
+    const { avisarErro } = useAvisos();
     const { Documento } = modelo;
     const documentoRef = useRef(null);
     const modeloEmBrancoRef = useRef(null);
@@ -56,9 +58,9 @@ const ModeloCard = ({ modelo, pacientes, psicologo }) => {
             .then(response => setAtendimentos(consultasRealizadas(response.data)))
             .catch(error => {
                 console.error('Erro ao buscar as consultas do paciente', error);
-                alert('Não foi possível carregar as consultas do paciente.');
+                avisarErro('Não foi possível carregar as consultas do paciente.');
             });
-    }, [modelo.exigeConsulta, pacienteId]);
+    }, [modelo.exigeConsulta, pacienteId, avisarErro]);
 
     const imprimirDocumento = useReactToPrint({
         contentRef: documentoRef,
@@ -74,11 +76,11 @@ const ModeloCard = ({ modelo, pacientes, psicologo }) => {
 
     const gerarDocumento = () => {
         if (!paciente) {
-            alert('Selecione um paciente.');
+            avisarErro('Selecione um paciente.');
             return;
         }
         if (modelo.exigeConsulta && !atendimento) {
-            alert('Selecione a consulta.');
+            avisarErro('Selecione a consulta.');
             return;
         }
         imprimirDocumento();
