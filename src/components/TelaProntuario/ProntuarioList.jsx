@@ -8,7 +8,7 @@ import './ProntuarioList.css';
 import { useAvisos } from '../Avisos/Avisos';
 
 const ProntuarioList = ({ busca }) => {
-    const { avisarSucesso, avisarErro } = useAvisos();
+    const { avisarSucesso, avisarErro, confirmar } = useAvisos();
     const navigate = useNavigate();
     const [pacientes, setPacientes] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -44,8 +44,13 @@ const ProntuarioList = ({ busca }) => {
         setProntuarioAbertoId(prontuarioAbertoId === prontuarioId ? null : prontuarioId);
     };
 
-    const excluirProntuario = (prontuarioId) => {
-        if (!window.confirm('Tem certeza que deseja excluir este prontuário?')) return;
+    const excluirProntuario = async (prontuarioId) => {
+        const confirmou = await confirmar({
+            mensagem: 'Tem certeza que deseja excluir este prontuário?',
+            textoConfirmar: 'Excluir',
+            perigo: true,
+        });
+        if (!confirmou) return;
 
         api.delete(`/prontuarios/remover/${prontuarioId}`)
             .then(() => {

@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCircleCheck, faCircleExclamation, faXmark } from '@fortawesome/free-solid-svg-icons';
 import './Avisos.css';
@@ -7,9 +7,73 @@ const AvisosContext = createContext(null);
 
 const DURACAO = { sucesso: 4000, erro: 6000 };
 
+const Confirmacao = ({ mensagem, textoConfirmar, perigo, onResponder }) => {
+    const caixaRef = useRef(null);
+    const voltarRef = useRef(null);
+
+    useEffect(() => {
+        const focoAnterior = document.activeElement;
+        voltarRef.current.focus();
+        const aoTeclar = (evento) => {
+            if (evento.key === 'Escape') {
+                onResponder(false);
+                return;
+            }
+            if (evento.key !== 'Tab') return;
+            const botoes = caixaRef.current.querySelectorAll('button');
+            const primeiro = botoes[0];
+            const ultimo = botoes[botoes.length - 1];
+            if (evento.shiftKey && document.activeElement === primeiro) {
+                evento.preventDefault();
+                ultimo.focus();
+            } else if (!evento.shiftKey && document.activeElement === ultimo) {
+                evento.preventDefault();
+                primeiro.focus();
+            } else if (!caixaRef.current.contains(document.activeElement)) {
+                evento.preventDefault();
+                primeiro.focus();
+            }
+        };
+        document.addEventListener('keydown', aoTeclar);
+        return () => {
+            document.removeEventListener('keydown', aoTeclar);
+            if (focoAnterior && focoAnterior.focus) focoAnterior.focus();
+        };
+    }, [onResponder]);
+
+    return (
+        <div className="confirmacao-fundo" onClick={() => onResponder(false)}>
+            <div
+                ref={caixaRef}
+                className="confirmacao-caixa"
+                role="alertdialog"
+                aria-modal="true"
+                aria-describedby="confirmacao-mensagem"
+                onClick={(evento) => evento.stopPropagation()}
+            >
+                <p id="confirmacao-mensagem" className="confirmacao-mensagem">{mensagem}</p>
+                <div className="confirmacao-acoes">
+                    <button ref={voltarRef} type="button" className="confirmacao-voltar" onClick={() => onResponder(false)}>
+                        Voltar
+                    </button>
+                    <button
+                        type="button"
+                        className={`confirmacao-confirmar ${perigo ? 'confirmacao-perigo' : ''}`}
+                        onClick={() => onResponder(true)}
+                    >
+                        {textoConfirmar}
+                    </button>
+                </div>
+            </div>
+        </div>
+    );
+};
+
 export const AvisosProvider = ({ children }) => {
     const [avisos, setAvisos] = useState([]);
+    const [confirmacao, setConfirmacao] = useState(null);
     const proximoId = useRef(0);
+    const resolverConfirmacao = useRef(null);
 
     const fechar = useCallback((id) => {
         setAvisos(atuais => atuais.filter(aviso => aviso.id !== id));
@@ -22,10 +86,25 @@ export const AvisosProvider = ({ children }) => {
         setTimeout(() => fechar(id), DURACAO[tipo]);
     }, [fechar]);
 
+    const responder = useCallback((resposta) => {
+        if (resolverConfirmacao.current) resolverConfirmacao.current(resposta);
+        resolverConfirmacao.current = null;
+        setConfirmacao(null);
+    }, []);
+
+    const confirmar = useCallback(({ mensagem, textoConfirmar = 'Confirmar', perigo = false }) => {
+        if (resolverConfirmacao.current) resolverConfirmacao.current(false);
+        return new Promise(resolve => {
+            resolverConfirmacao.current = resolve;
+            setConfirmacao({ mensagem, textoConfirmar, perigo });
+        });
+    }, []);
+
     const valor = useMemo(() => ({
         avisarSucesso: (mensagem) => mostrar(mensagem, 'sucesso'),
         avisarErro: (mensagem) => mostrar(mensagem, 'erro'),
-    }), [mostrar]);
+        confirmar,
+    }), [mostrar, confirmar]);
 
     return (
         <AvisosContext.Provider value={valor}>
@@ -53,6 +132,14 @@ export const AvisosProvider = ({ children }) => {
                     </div>
                 ))}
             </div>
+            {confirmacao && (
+                <Confirmacao
+                    mensagem={confirmacao.mensagem}
+                    textoConfirmar={confirmacao.textoConfirmar}
+                    perigo={confirmacao.perigo}
+                    onResponder={responder}
+                />
+            )}
         </AvisosContext.Provider>
     );
 };

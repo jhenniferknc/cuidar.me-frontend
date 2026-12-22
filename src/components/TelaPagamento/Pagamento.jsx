@@ -12,7 +12,7 @@ import EditarPagamento from './EditarPagamento';
 import { useAvisos } from '../Avisos/Avisos';
 
 const Pagamento = () => {
-    const { avisarSucesso, avisarErro } = useAvisos();
+    const { avisarSucesso, avisarErro, confirmar } = useAvisos();
     const [pagamentos, setPagamentos] = useState([]);
     const [pacientes, setPacientes] = useState([]);
     const [pacienteSelecionado, setPacienteSelecionado] = useState(null);
@@ -58,7 +58,12 @@ const Pagamento = () => {
     };
 
     const handleExcluirPagamento = async (pagamentoId) => {
-        if (!window.confirm('Tem certeza que deseja excluir este pagamento?')) return;
+        const confirmou = await confirmar({
+            mensagem: 'Tem certeza que deseja excluir este pagamento?',
+            textoConfirmar: 'Excluir',
+            perigo: true,
+        });
+        if (!confirmou) return;
 
         try {
             await api.delete(`/pagamentos/remover/${pagamentoId}`);

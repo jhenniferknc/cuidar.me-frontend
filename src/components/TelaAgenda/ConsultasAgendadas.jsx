@@ -12,7 +12,7 @@ import { linkWhatsApp, mensagemLembrete, podeEnviarLembrete } from '../../utils/
 import { useAvisos } from '../Avisos/Avisos';
 
 const ConsultasAgendadas = () => {
-    const { avisarSucesso, avisarErro } = useAvisos();
+    const { avisarSucesso, avisarErro, confirmar } = useAvisos();
     const [consultas, setConsultas] = useState([]);
     const [remarcandoConsultaId, setRemarcandoConsultaId] = useState(null);
     const [telefones, setTelefones] = useState({});
@@ -46,10 +46,13 @@ const ConsultasAgendadas = () => {
         window.open(link, '_blank', 'noopener,noreferrer');
     };
 
-    const handleCancelarConsulta = (lookupId) => {
-        if (!window.confirm("Tem certeza que deseja cancelar esta consulta?")) {
-            return;
-        }
+    const handleCancelarConsulta = async (lookupId) => {
+        const confirmou = await confirmar({
+            mensagem: "Tem certeza que deseja cancelar esta consulta?",
+            textoConfirmar: "Cancelar consulta",
+            perigo: true,
+        });
+        if (!confirmou) return;
 
         const url = `/atendimentos/cancelar/${lookupId}`;
 
@@ -71,10 +74,12 @@ const ConsultasAgendadas = () => {
             });
     };
 
-    const handleConcluirConsulta = (consulta) => {
-        if (!window.confirm("Deseja marcar esta consulta como concluída?")) {
-            return;
-        }
+    const handleConcluirConsulta = async (consulta) => {
+        const confirmou = await confirmar({
+            mensagem: "Deseja marcar esta consulta como concluída?",
+            textoConfirmar: "Concluir",
+        });
+        if (!confirmou) return;
 
         api.patch(`/atendimentos/atualizar/${consulta.lookupId}`, {
             data: consulta.data,

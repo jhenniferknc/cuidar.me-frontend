@@ -7,7 +7,7 @@ import './AddPaciente.css';
 import { useAvisos } from '../Avisos/Avisos';
 
 const EditarPaciente = () => {
-  const { avisarSucesso, avisarErro } = useAvisos();
+  const { avisarSucesso, avisarErro, confirmar } = useAvisos();
   const navigate = useNavigate();
   const { lookupId } = useParams();
 
@@ -165,10 +165,12 @@ const EditarPaciente = () => {
       });
   }
 
-  const handleExcluir = () => {
-    const confirmou = window.confirm(
-      `Tem certeza que deseja excluir ${nome}? As consultas, prontuários e pagamentos deste paciente também serão excluídos.`
-    );
+  const handleExcluir = async () => {
+    const confirmou = await confirmar({
+      mensagem: `Tem certeza que deseja excluir ${nome || 'este paciente'}? As consultas, prontuários e pagamentos deste paciente também serão excluídos.`,
+      textoConfirmar: 'Excluir',
+      perigo: true,
+    });
     if (!confirmou) return;
 
     api.delete(`/pacientes/remover/${lookupId}`)
