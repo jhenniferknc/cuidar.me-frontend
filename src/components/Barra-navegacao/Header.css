@@ -6,6 +6,8 @@
   background-color: white;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
   width: 100%;
+  position: relative;
+  box-sizing: border-box;
 }
 
 .logo-principal img {
@@ -53,4 +55,58 @@
 
 .nav-principal a.active::after {
   width: 100%;
+}
+
+.perfil-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  padding: 4px 8px;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: #5b00d2;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .cabecalho-principal {
+    padding: 0.5rem 1rem;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-principal {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 0.5rem 1.5rem 1rem;
+    background-color: white;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+  }
+
+  .nav-principal.aberto {
+    display: flex;
+  }
+
+  .nav-principal a {
+    align-self: flex-start;
+    padding: 0.75rem 0;
+  }
+
+  .nav-principal a::after {
+    bottom: 6px;
+  }
 }
