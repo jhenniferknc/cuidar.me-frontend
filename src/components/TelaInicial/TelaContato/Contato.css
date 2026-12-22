@@ -1,8 +1,14 @@
 .conteudo-contato {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 2rem 4rem;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4rem;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 4rem;
+  box-sizing: border-box;
 }
 
 .texto-contato h1 {
@@ -28,7 +34,7 @@
 }
 
 .imagem-contato img {
-    width: 330px;
+    width: clamp(280px, 28vw, 440px);
     max-width: 100%;
     filter: drop-shadow(0 0 5px #A259FF) drop-shadow(0 0 5px #F76FFF);
     animation: brilho 2s ease-in-out infinite alternate;
@@ -42,4 +48,14 @@
     to {
         filter: drop-shadow(0 0 5px #FF8A00) drop-shadow(0 0 5px #FFC837);
     }
+}
+
+@media (max-width: 768px) {
+  .conteudo-contato {
+    flex-direction: column-reverse;
+    justify-content: center;
+    gap: 2rem;
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
 }
