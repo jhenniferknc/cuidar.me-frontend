@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { useReactToPrint } from 'react-to-print';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCheckCircle, faClock, faExclamationCircle, faLink, faDownload, faTrash, faEdit } from '@fortawesome/free-solid-svg-icons';
+import { faCheckCircle, faClock, faExclamationCircle, faDownload, faTrash, faEdit } from '@fortawesome/free-solid-svg-icons';
 import './PagamentoCard.css';
 import { formatarData, formatarValor, metodoPagamentoLabel } from '../../utils/formatacao';
 import { obterPsicologoLogado } from '../../services/sessao';
@@ -47,10 +47,6 @@ const PagamentoCard = ({ pagamento, onEditar, onExcluir }) => {
         </div>
       </div>
       <div className="actions-section">
-        <button className="action-button">
-          <FontAwesomeIcon icon={faLink} />
-          <span>Link</span>
-        </button>
         <button
           className="action-button"
           onClick={() => imprimirRecibo()}

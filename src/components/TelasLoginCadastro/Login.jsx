@@ -46,7 +46,6 @@ const Login = () => {
                         required
                     />
                     <div className="form-options">
-                        <a href="#">Esqueceu a senha?</a>
                         <button type="submit" className="btn-submit">Entrar</button>
                     </div>
                 </form>
