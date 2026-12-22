@@ -2,6 +2,6 @@
     display: flex;
     flex-direction: column;
     align-items: center; 
-    min-height: 100vh;
+    min-height: calc(100vh - var(--altura-barra));
     padding: 2rem 1rem;
 }

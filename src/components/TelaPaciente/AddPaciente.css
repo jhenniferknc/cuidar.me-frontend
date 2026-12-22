@@ -2,7 +2,7 @@
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  min-height: 100vh;
+  min-height: calc(100vh - var(--altura-barra));
   padding: 40px 20px;
   background: linear-gradient(135deg, #A259FF, #F76FFF, #FF8A00);
   font-family: 'Poppins', sans-serif;

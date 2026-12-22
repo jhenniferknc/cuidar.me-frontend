@@ -1,6 +1,6 @@
 .pagamento-container {
     font-family: 'Poppins', sans-serif;
-    min-height: 100vh;
+    min-height: calc(100vh - var(--altura-barra));
     padding: 2rem;
     display: flex;
     justify-content: center;

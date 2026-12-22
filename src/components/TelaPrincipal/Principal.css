@@ -8,7 +8,7 @@ body {
 
 .principal {
   padding: 0;
-  min-height: calc(100vh - 56px);
+  min-height: calc(100vh - var(--altura-barra));
   display: flex;
   align-items: center;
 }
