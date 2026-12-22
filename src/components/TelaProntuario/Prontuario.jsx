@@ -17,16 +17,18 @@ const Prontuario = () => {
                 <p className="prontuario-subtitulo">Gerencie prontuários de pacientes e gere declarações profissionais</p>
             </div>
             <div className="action-bar">
-                <div className="search-wrapper">
-                    <FontAwesomeIcon icon={faSearch} className="search-icon" />
-                    <input
-                        type="text"
-                        className="search-input"
-                        placeholder="Buscar por nome do paciente"
-                        value={busca}
-                        onChange={(e) => setBusca(e.target.value)}
-                    />
-                </div> 
+                {abaAtiva === 'prontuarios' && (
+                    <div className="search-wrapper">
+                        <FontAwesomeIcon icon={faSearch} className="search-icon" />
+                        <input
+                            type="text"
+                            className="search-input"
+                            placeholder="Buscar por nome do paciente"
+                            value={busca}
+                            onChange={(e) => setBusca(e.target.value)}
+                        />
+                    </div>
+                )}
                 <NavLink to='/novoProntuario' className="btn-novo-prontuario">
                     <FontAwesomeIcon icon={faPlus} /> Novo prontuário
                 </NavLink>
