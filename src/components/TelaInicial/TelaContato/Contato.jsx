@@ -1,7 +1,7 @@
 import './Contato.css';
 import { useNavigate } from 'react-router-dom';
-import { MdEmail } from 'react-icons/md';
-import { MdPhone } from 'react-icons/md';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faEnvelope, faPhone } from '@fortawesome/free-solid-svg-icons';
 import logonome from '../../../assets/logonome.png';
 import psicologa from '../../../assets/psicologa-contato.png';
 
@@ -23,13 +23,13 @@ const Contato = () => {
           <h1>Contato</h1>
           <p>
             Jhennifer Kelly Nicolau da Cunha<br></br>
-            <MdEmail className="icone" />jhenniferkelly@gmail.com<br></br>
-            <MdPhone className="icone" />(83) 91234-5678
+            <FontAwesomeIcon icon={faEnvelope} className="icone" />jhenniferkelly@gmail.com<br></br>
+            <FontAwesomeIcon icon={faPhone} className="icone" />(83) 91234-5678
           </p>
           <p>
             Joyce Gregório da Silva<br></br>
-            <MdEmail className="icone" />joycegregorio@gmail.com<br></br>
-            <MdPhone className="icone" />(83) 98765-4321
+            <FontAwesomeIcon icon={faEnvelope} className="icone" />joycegregorio@gmail.com<br></br>
+            <FontAwesomeIcon icon={faPhone} className="icone" />(83) 98765-4321
           </p>
         </div>
         <div className="imagem-contato">
