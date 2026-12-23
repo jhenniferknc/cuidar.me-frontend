@@ -3,7 +3,7 @@ import './NovoPagamento.css';
 import api from '../../services/api';
 import { obterPsicologoLogado } from '../../services/sessao';
 import { useNavigate } from 'react-router-dom';
-import { useAvisos } from '../Avisos/Avisos';
+import { ERRO_CARREGAR, useAvisos } from '../Avisos/Avisos';
 
 const NovoPagamento = ({onClose, onPagamentoCriado}) => {
     const { avisarSucesso, avisarErro } = useAvisos();
@@ -27,10 +27,11 @@ const NovoPagamento = ({onClose, onPagamentoCriado}) => {
                 setPacientes(response.data);
             } catch (error) {
                 console.error('Erro ao buscar a lista de pacientes', error);
+                avisarErro(ERRO_CARREGAR);
             }
         };
         buscarPacientes();
-    }, []);
+    }, [avisarErro]);
 
     const pacientesFiltrados = busca.length > 0 ? pacientes
         .filter(paciente => paciente.nome.toLowerCase().includes(busca.toLowerCase()))
@@ -50,8 +51,9 @@ const NovoPagamento = ({onClose, onPagamentoCriado}) => {
             })
             .catch(error => {
                 console.error('Erro ao buscar as consultas do paciente', error);
+                avisarErro('Não foi possível carregar as consultas do paciente.');
             });
-    }, [pacienteSelecionado]);
+    }, [pacienteSelecionado, avisarErro]);
 
     const handleSelecionarPaciente = (paciente) => {
         setPacienteSelecionado(paciente);

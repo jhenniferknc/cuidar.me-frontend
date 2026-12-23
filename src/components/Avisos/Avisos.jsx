@@ -7,6 +7,8 @@ const AvisosContext = createContext(null);
 
 const DURACAO = { sucesso: 4000, erro: 6000 };
 
+export const ERRO_CARREGAR = 'Não foi possível carregar os dados. Verifique sua conexão e tente novamente.';
+
 const Confirmacao = ({ mensagem, textoConfirmar, perigo, onResponder }) => {
     const caixaRef = useRef(null);
     const voltarRef = useRef(null);
@@ -82,7 +84,11 @@ export const AvisosProvider = ({ children }) => {
     const mostrar = useCallback((mensagem, tipo) => {
         proximoId.current += 1;
         const id = proximoId.current;
-        setAvisos(atuais => [...atuais, { id, mensagem, tipo }]);
+        setAvisos(atuais => (
+            atuais.some(aviso => aviso.mensagem === mensagem && aviso.tipo === tipo)
+                ? atuais
+                : [...atuais, { id, mensagem, tipo }]
+        ));
         setTimeout(() => fechar(id), DURACAO[tipo]);
     }, [fechar]);
 

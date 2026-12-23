@@ -7,7 +7,7 @@ import './NovoAgendamento.css';
 import { useState, useEffect } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useNavigate } from 'react-router-dom';
-import { useAvisos } from '../Avisos/Avisos';
+import { ERRO_CARREGAR, useAvisos } from '../Avisos/Avisos';
 
 const NovoAgendamento = ({ onAgendado }) => {
     const { avisarSucesso, avisarErro } = useAvisos();
@@ -34,8 +34,9 @@ const NovoAgendamento = ({ onAgendado }) => {
             })
             .catch(error => {
                 console.error('Erro ao buscar pacientes do psicólogo:', error);
+                avisarErro(ERRO_CARREGAR);
             });
-    }, []);
+    }, [avisarErro]);
 
     const selecionarPaciente = (paciente) => {
         setBusca(paciente.nome);

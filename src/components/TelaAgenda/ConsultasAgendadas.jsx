@@ -9,7 +9,7 @@ import api from '../../services/api';
 import { consultaEmAberto, podeConcluir } from '../../utils/atendimentos';
 import { obterPsicologoLogado } from '../../services/sessao';
 import { linkWhatsApp, mensagemLembrete, podeEnviarLembrete } from '../../utils/lembrete';
-import { useAvisos } from '../Avisos/Avisos';
+import { ERRO_CARREGAR, useAvisos } from '../Avisos/Avisos';
 
 const ConsultasAgendadas = () => {
     const { avisarSucesso, avisarErro, confirmar } = useAvisos();
@@ -26,6 +26,7 @@ const ConsultasAgendadas = () => {
             })
             .catch(error => {
                 console.error("Erro ao buscar agendamentos:", error);
+                avisarErro(ERRO_CARREGAR);
             });
 
         api.get(`/psicologos/pacientes/${psicologoId}`)
@@ -34,8 +35,9 @@ const ConsultasAgendadas = () => {
             })
             .catch(error => {
                 console.error("Erro ao buscar pacientes:", error);
+                avisarErro(ERRO_CARREGAR);
             });
-    }, []);
+    }, [avisarErro]);
 
     const handleEnviarLembrete = (consulta) => {
         const link = linkWhatsApp(telefones[consulta.pacienteId], mensagemLembrete(consulta, obterPsicologoLogado().nome));

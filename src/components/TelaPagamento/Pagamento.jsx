@@ -1,4 +1,4 @@
-import { Fragment, useState } from 'react';
+import { Fragment, useCallback, useState } from 'react';
 import api from '../../services/api';
 import { obterPsicologoLogado } from '../../services/sessao';
 import { useEffect } from 'react';
@@ -9,7 +9,7 @@ import { faSearch, faPlus } from '@fortawesome/free-solid-svg-icons';
 import PagamentoCard from './PagamentoCard';
 import NovoPagamento from './NovoPagamento';
 import EditarPagamento from './EditarPagamento';
-import { useAvisos } from '../Avisos/Avisos';
+import { ERRO_CARREGAR, useAvisos } from '../Avisos/Avisos';
 
 const Pagamento = () => {
     const { avisarSucesso, avisarErro, confirmar } = useAvisos();
@@ -20,19 +20,20 @@ const Pagamento = () => {
     const [isFormVisible, setIsFormVisible] = useState(false);
     const [editandoPagamentoId, setEditandoPagamentoId] = useState(null);
 
-    const buscarPagamentos = async ()=> {
+    const buscarPagamentos = useCallback(async () => {
         try {
             const psicologo = obterPsicologoLogado();
             const response = await api.get(`/psicologos/pagamentos/${psicologo.lookupId}`);
             setPagamentos(response.data);
-        }catch (error) {
+        } catch (error) {
             console.error('Erro ao buscar a lista de pagamentos', error);
+            avisarErro(ERRO_CARREGAR);
         }
-    }
+    }, [avisarErro]);
 
-     useEffect(() => {
+    useEffect(() => {
         buscarPagamentos();
-    }, []);
+    }, [buscarPagamentos]);
 
     useEffect(() => {
         const buscarPacientes = async () => {
@@ -43,10 +44,11 @@ const Pagamento = () => {
                 setPacientes(response.data);
             } catch (error) {
                 console.error('Erro ao buscar a lista de pacientes', error);
+                avisarErro(ERRO_CARREGAR);
             }
         };
         buscarPacientes();
-    }, []);
+    }, [avisarErro]);
 
     const pacientesFiltrados = busca.length > 0 ? pacientes
         .filter(paciente => paciente.nome.toLowerCase().includes(busca.toLowerCase()))

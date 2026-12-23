@@ -6,11 +6,13 @@ import api from '../../services/api';
 import { obterPsicologoLogado } from '../../services/sessao';
 import { agruparPorPaciente, pacienteEstaAtivo, proximasConsultas } from '../../utils/atendimentos';
 import { formatarData, formatarDataPorExtenso, formatarHorario, formatarValor, metodoPagamentoLabel } from '../../utils/formatacao';
+import { ERRO_CARREGAR, useAvisos } from '../Avisos/Avisos';
 
 const LIMITE_ITENS = 5;
 
 const Principal = () => {
   const psicologo = obterPsicologoLogado();
+  const { avisarErro } = useAvisos();
   const [consultas, setConsultas] = useState([]);
   const [pacientes, setPacientes] = useState([]);
   const [atendimentos, setAtendimentos] = useState([]);
@@ -24,6 +26,7 @@ const Principal = () => {
       })
       .catch(error => {
         console.error('Erro ao buscar próximas consultas:', error);
+        avisarErro(ERRO_CARREGAR);
       });
 
     api.get(`/psicologos/pacientes/${psicologo.lookupId}`)
@@ -32,6 +35,7 @@ const Principal = () => {
       })
       .catch(error => {
         console.error('Erro ao buscar pacientes:', error);
+        avisarErro(ERRO_CARREGAR);
       });
 
     api.get(`/psicologos/pagamentos/${psicologo.lookupId}`)
@@ -43,8 +47,9 @@ const Principal = () => {
       })
       .catch(error => {
         console.error('Erro ao buscar pagamentos:', error);
+        avisarErro(ERRO_CARREGAR);
       });
-  }, [psicologo.lookupId]);
+  }, [psicologo.lookupId, avisarErro]);
 
   const atendimentosPorPaciente = agruparPorPaciente(atendimentos);
   const totalAtivos = pacientes

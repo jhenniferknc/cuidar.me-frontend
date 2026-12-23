@@ -89,3 +89,13 @@ test('confirmação resolve falso ao voltar, ao apertar Esc ou ao clicar fora', 
     expect(aoVoltar).toHaveBeenCalledTimes(3);
     expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
 });
+
+test('não repete o mesmo aviso enquanto ele está na tela', () => {
+    renderizar();
+
+    fireEvent.click(screen.getByText('erro'));
+    fireEvent.click(screen.getByText('erro'));
+    fireEvent.click(screen.getByText('erro'));
+
+    expect(screen.getAllByRole('alert')).toHaveLength(1);
+});

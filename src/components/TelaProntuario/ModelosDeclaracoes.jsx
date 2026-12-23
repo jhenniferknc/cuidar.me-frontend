@@ -10,7 +10,7 @@ import { estiloImpressao } from '../../utils/impressao';
 import { DeclaracaoComparecimento, ProntuarioPessoal } from './DocumentosModelos';
 
 import './ModelosDeclaracoes.css';
-import { useAvisos } from '../Avisos/Avisos';
+import { ERRO_CARREGAR, useAvisos } from '../Avisos/Avisos';
 
 const templatesDisponiveis = [
     {
@@ -178,6 +178,7 @@ const ModeloCard = ({ modelo, pacientes, psicologo }) => {
 function ModelosDeclaracoes() {
     const [pacientes, setPacientes] = useState([]);
     const psicologo = obterPsicologoLogado();
+    const { avisarErro } = useAvisos();
 
     useEffect(() => {
         api.get(`/psicologos/pacientes/${obterPsicologoLogado().lookupId}`)
@@ -185,8 +186,11 @@ function ModelosDeclaracoes() {
                 const ordenados = [...response.data].sort((a, b) => a.nome.localeCompare(b.nome));
                 setPacientes(ordenados);
             })
-            .catch(error => console.error('Erro ao buscar a lista de pacientes', error));
-    }, []);
+            .catch(error => {
+                console.error('Erro ao buscar a lista de pacientes', error);
+                avisarErro(ERRO_CARREGAR);
+            });
+    }, [avisarErro]);
 
     return (
         <div className="tela-container">

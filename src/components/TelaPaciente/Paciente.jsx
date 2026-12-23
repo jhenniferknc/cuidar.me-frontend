@@ -7,9 +7,10 @@ import { faUserFriends, faCalendarDay, faClock, faSearch, faFilter, faPlus } fro
 import CardPaciente from './CardPaciente';
 import { NavLink } from 'react-router-dom';
 import { agruparPorPaciente, consultasDoDia, pacienteEstaAtivo } from '../../utils/atendimentos';
+import { ERRO_CARREGAR, useAvisos } from '../Avisos/Avisos';
 
 const Paciente = () => {
-
+    const { avisarErro } = useAvisos();
     const [pacientes, setPacientes] = useState([]);
     const [busca, setBusca] = useState("");
     const [atendimentos, setAtendimentos] = useState([]);
@@ -24,6 +25,7 @@ const Paciente = () => {
             })
             .catch(error => {
                 console.error('Erro ao buscar pacientes do psicólogo:', error);
+                avisarErro(ERRO_CARREGAR);
             });
 
         api.get(`/psicologos/atendimentos/${psicologoLookupId}`)
@@ -32,8 +34,9 @@ const Paciente = () => {
             })
             .catch(error => {
                 console.error('Erro ao buscar consultas do psicólogo:', error);
+                avisarErro(ERRO_CARREGAR);
             });
-    }, []);
+    }, [avisarErro]);
 
     const atendimentosPorPaciente = agruparPorPaciente(atendimentos);
     const atendimentosDoPaciente = (paciente) => atendimentosPorPaciente[paciente.lookupId] || [];
