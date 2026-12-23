@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import './Pagamento.css'; 
 import { faCreditCard } from '@fortawesome/free-regular-svg-icons';
-import { faSearch, faPlus } from '@fortawesome/free-solid-svg-icons';
+import { faPlus } from '@fortawesome/free-solid-svg-icons';
 import PagamentoCard from './PagamentoCard';
 import NovoPagamento from './NovoPagamento';
 import EditarPagamento from './EditarPagamento';
@@ -15,9 +15,6 @@ import MensagemLista from '../MensagemLista/MensagemLista';
 const Pagamento = () => {
     const { avisarSucesso, avisarErro, confirmar } = useAvisos();
     const [pagamentos, setPagamentos] = useState([]);
-    const [pacientes, setPacientes] = useState([]);
-    const [pacienteSelecionado, setPacienteSelecionado] = useState(null);
-    const [busca, setBusca] = useState("");
     const [isFormVisible, setIsFormVisible] = useState(false);
     const [editandoPagamentoId, setEditandoPagamentoId] = useState(null);
     const [carregando, setCarregando] = useState(true);
@@ -41,30 +38,6 @@ const Pagamento = () => {
     useEffect(() => {
         buscarPagamentos();
     }, [buscarPagamentos]);
-
-    useEffect(() => {
-        const buscarPacientes = async () => {
-            const psicologo = obterPsicologoLogado();
-
-            try {
-                const response = await api.get(`/psicologos/pacientes/${psicologo.lookupId}`);
-                setPacientes(response.data);
-            } catch (error) {
-                console.error('Erro ao buscar a lista de pacientes', error);
-                avisarErro(ERRO_CARREGAR);
-            }
-        };
-        buscarPacientes();
-    }, [avisarErro]);
-
-    const pacientesFiltrados = busca.length > 0 ? pacientes
-        .filter(paciente => paciente.nome.toLowerCase().includes(busca.toLowerCase()))
-        : [];
-
-    const handleSelecionarPaciente = (paciente) => {
-        setPacienteSelecionado(paciente);
-        setBusca(paciente.nome);
-    };
 
     const handleExcluirPagamento = async (pagamentoId) => {
         const confirmou = await confirmar({
@@ -110,37 +83,7 @@ const Pagamento = () => {
                     <FontAwesomeIcon icon={faCreditCard} /> Controle de Pagamentos
                 </h1>
                 <div className="action-bar">
-                    <div className="search-wrapper">
-                        <FontAwesomeIcon icon={faSearch} className="search-icon" />
-                        <input
-                            type="text"
-                            className="search-input"
-                            placeholder="Buscar paciente"
-                            value={busca}
-                            onChange={(e) => {
-                            setBusca(e.target.value);
-                                if (pacienteSelecionado) {
-                                    setPacienteSelecionado(null);
-                                }
-                            }}
-                            required
-                        />
-                    </div>
-
-                    {pacientesFiltrados.length > 0 && !pacienteSelecionado && (
-                        <div className="resultados-busca">
-                            {pacientesFiltrados.map(paciente => (
-                                <div
-                                    key={paciente.lookupId}
-                                     className="resultado-item"
-                                    onClick={() => handleSelecionarPaciente(paciente)}
-                                >
-                                    {paciente.nome}
-                                </div>
-                            ))}
-                        </div>
-                    )}
-                     <button className="btn-novo-pagamento" onClick={() => setIsFormVisible(true)}>
+                    <button className="btn-novo-pagamento" onClick={() => setIsFormVisible(true)}>
                         <FontAwesomeIcon icon={faPlus} /> Novo pagamento
                     </button>
                 </div>
