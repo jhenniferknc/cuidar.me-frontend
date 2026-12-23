@@ -1,0 +1,96 @@
+# Cuidar.me — Front-end
+
+Interface web do Cuidar.me, sistema de gestão para consultórios de psicologia. O psicólogo cadastra pacientes, agenda e acompanha consultas, registra prontuários e pagamentos, emite recibos e gera declarações.
+
+Este front consome a API do [cuidarme-springboot](https://github.com/jhenniferknc/cuidarme-springboot).
+
+## Tecnologias
+
+- React 19 com Create React App
+- React Router 7
+- Axios
+- Font Awesome
+- react-to-print (recibos, declarações e prontuários em PDF)
+- Jest e Testing Library
+
+## Como rodar
+
+1. Suba o backend seguindo o README do [cuidarme-springboot](https://github.com/jhenniferknc/cuidarme-springboot). Por padrão ele responde em `http://localhost:8082/cuidarme/api`.
+
+2. Instale as dependências:
+
+   ```bash
+   npm install
+   ```
+
+3. Se o backend estiver em outro endereço, crie um `.env.local` a partir do exemplo e ajuste a URL:
+
+   ```bash
+   cp .env.example .env.local
+   ```
+
+   O `.env.local` está no `.gitignore`.
+
+4. Suba o front:
+
+   ```bash
+   npm start
+   ```
+
+   Ele abre em `http://localhost:3000`. Se a porta estiver ocupada, use outra: `PORT=3001 npm start`.
+
+### Variáveis de ambiente
+
+| Variável | Obrigatória | Para que serve |
+|---|---|---|
+| `REACT_APP_API_URL` | Não | Endereço base da API. Padrão: `http://localhost:8082/cuidarme/api` |
+
+O CRA lê as variáveis na hora do `npm start` ou do `npm run build`: depois de mudar o `.env.local`, reinicie o servidor.
+
+## Scripts
+
+| Comando | O que faz |
+|---|---|
+| `npm start` | Servidor de desenvolvimento com recarga automática |
+| `npm test` | Testes em modo interativo |
+| `CI=true npm test` | Testes uma vez só, como na integração contínua |
+| `npm run build` | Gera a versão de produção em `build/` |
+
+## Funcionalidades
+
+- **Conta:** cadastro, login e edição do perfil (nome, e-mail e senha).
+- **Pacientes:** cadastro com preenchimento do endereço pelo CEP, edição, exclusão, busca e filtro por ativos e inativos.
+- **Agenda:** novo agendamento (online ou presencial), remarcação, cancelamento e conclusão de consultas; lembrete e confirmação pelo WhatsApp.
+- **Prontuários:** registro, edição e exclusão das anotações de cada paciente; modelos de declaração de comparecimento e de prontuário pessoal, em branco ou preenchidos.
+- **Pagamentos:** registro por consulta, edição, exclusão e recibo para impressão ou PDF.
+- **Início:** resumo de pacientes, próximas consultas e últimos pagamentos.
+
+## Estrutura
+
+```
+src/
+├── components/
+│   ├── Avisos/              avisos e janela de confirmação usados em todo o app
+│   ├── Barra-navegacao/     barra superior e perfil
+│   ├── MensagemLista/       mensagem de carregando e de lista vazia
+│   ├── TelaAgenda/
+│   ├── TelaInicial/         páginas públicas (início, sobre e contato)
+│   ├── TelaPaciente/
+│   ├── TelaPagamento/
+│   ├── TelaPrincipal/       tela de início do psicólogo
+│   ├── TelaProntuario/
+│   └── TelasLoginCadastro/
+├── services/
+│   ├── api.js               cliente Axios apontando para a API
+│   └── sessao.js            psicólogo logado (guardado no localStorage)
+└── utils/                   formatação, regras de consultas, lembretes e impressão
+```
+
+## Limitações conhecidas
+
+Dependem de mudanças no backend:
+
+- O login não gera token: a sessão fica só no navegador e a API não exige autenticação.
+- O pagamento não informa o paciente nem a consulta, por isso a lista de pagamentos não mostra o nome do paciente nem filtra por paciente.
+- O valor do pagamento é guardado como inteiro: centavos são descartados.
+- A data do pagamento é sempre a do momento do registro.
