@@ -39,6 +39,13 @@
   margin-top: 1.5rem;
 }
 
+.pagamento-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
 .search-wrapper {
   flex-grow: 1;
   position: relative; 
@@ -86,4 +93,18 @@
 
 .btn-novo-pagamento:hover {
   background-color: #7c3aed; 
+}
+@media (max-width: 600px) {
+  .pagamento-container {
+    padding: 2rem 1rem;
+  }
+
+  .pagamento-card {
+    padding: 1.5rem 1rem;
+  }
+
+  .btn-novo-pagamento {
+    width: 100%;
+    justify-content: center;
+  }
 }

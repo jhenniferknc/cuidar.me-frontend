@@ -6,12 +6,18 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
     gap: 1rem;
 }
 
 .info-section { 
     display: flex; flex-direction: column; 
     gap: 0.5rem; 
+}
+.pagamento-card-item .info-section {
+    width: auto;
+    flex: 1 1 260px;
+    margin-bottom: 0;
 }
 .main-info { 
     display: flex; 
@@ -58,6 +64,7 @@
 }
 .actions-section { 
     display: flex; 
+    flex-wrap: wrap;
     gap: 0.75rem; 
 }
 .action-button { 
@@ -93,4 +100,26 @@
 
 .action-button:disabled:hover {
     background-color: #f3f4f6;
+}
+
+@media (max-width: 600px) {
+    .pagamento-card-item {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1.25rem;
+    }
+
+    .pagamento-card-item .info-section {
+        flex-basis: auto;
+    }
+
+    .main-info {
+        flex-wrap: wrap;
+    }
+
+    .action-button {
+        flex: 1;
+        justify-content: center;
+        padding: 10px 12px;
+    }
 }

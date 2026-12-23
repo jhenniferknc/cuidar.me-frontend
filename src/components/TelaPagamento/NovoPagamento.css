@@ -141,3 +141,13 @@
   box-shadow: none;
   background: #e5e7eb;
 }
+
+@media (max-width: 600px) {
+    .pagamento-form-card {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .form-row {
+        flex-direction: column;
+    }
+}
