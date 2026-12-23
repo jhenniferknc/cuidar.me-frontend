@@ -10,12 +10,15 @@ import { consultaEmAberto, podeConcluir } from '../../utils/atendimentos';
 import { obterPsicologoLogado } from '../../services/sessao';
 import { linkWhatsApp, mensagemLembrete, podeEnviarLembrete } from '../../utils/lembrete';
 import { ERRO_CARREGAR, useAvisos } from '../Avisos/Avisos';
+import MensagemLista from '../MensagemLista/MensagemLista';
 
 const ConsultasAgendadas = () => {
     const { avisarSucesso, avisarErro, confirmar } = useAvisos();
     const [consultas, setConsultas] = useState([]);
     const [remarcandoConsultaId, setRemarcandoConsultaId] = useState(null);
     const [telefones, setTelefones] = useState({});
+    const [carregando, setCarregando] = useState(true);
+    const [falhou, setFalhou] = useState(false);
 
     useEffect(() => {
         const psicologoId = obterPsicologoLogado().lookupId;
@@ -26,8 +29,10 @@ const ConsultasAgendadas = () => {
             })
             .catch(error => {
                 console.error("Erro ao buscar agendamentos:", error);
+                setFalhou(true);
                 avisarErro(ERRO_CARREGAR);
-            });
+            })
+            .finally(() => setCarregando(false));
 
         api.get(`/psicologos/pacientes/${psicologoId}`)
             .then(response => {
@@ -136,6 +141,12 @@ const ConsultasAgendadas = () => {
             <h1 className="main-titulo">
                 <FontAwesomeIcon icon={faCalendar} /> Consultas Agendadas
             </h1>
+
+            {carregando && <MensagemLista>Carregando consultas...</MensagemLista>}
+            {!carregando && falhou && <MensagemLista>Não foi possível carregar as consultas.</MensagemLista>}
+            {!carregando && !falhou && consultas.length === 0 && (
+                <MensagemLista>Nenhuma consulta agendada. Use a aba "Novo Agendamento" para marcar a primeira.</MensagemLista>
+            )}
 
             {consultas.map((consulta) => {
                 const { data, horario } = formatarDataHora(consulta.data);

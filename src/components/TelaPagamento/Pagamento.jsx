@@ -10,6 +10,7 @@ import PagamentoCard from './PagamentoCard';
 import NovoPagamento from './NovoPagamento';
 import EditarPagamento from './EditarPagamento';
 import { ERRO_CARREGAR, useAvisos } from '../Avisos/Avisos';
+import MensagemLista from '../MensagemLista/MensagemLista';
 
 const Pagamento = () => {
     const { avisarSucesso, avisarErro, confirmar } = useAvisos();
@@ -19,15 +20,21 @@ const Pagamento = () => {
     const [busca, setBusca] = useState("");
     const [isFormVisible, setIsFormVisible] = useState(false);
     const [editandoPagamentoId, setEditandoPagamentoId] = useState(null);
+    const [carregando, setCarregando] = useState(true);
+    const [falhou, setFalhou] = useState(false);
 
     const buscarPagamentos = useCallback(async () => {
         try {
             const psicologo = obterPsicologoLogado();
             const response = await api.get(`/psicologos/pagamentos/${psicologo.lookupId}`);
             setPagamentos(response.data);
+            setFalhou(false);
         } catch (error) {
             console.error('Erro ao buscar a lista de pagamentos', error);
+            setFalhou(true);
             avisarErro(ERRO_CARREGAR);
+        } finally {
+            setCarregando(false);
         }
     }, [avisarErro]);
 
@@ -139,6 +146,11 @@ const Pagamento = () => {
                 </div>
 
                 {isFormVisible && <NovoPagamento onClose={() => setIsFormVisible(false)} onPagamentoCriado={handlePagamentoCriado} />}
+                {carregando && <MensagemLista>Carregando pagamentos...</MensagemLista>}
+                {!carregando && falhou && <MensagemLista>Não foi possível carregar os pagamentos.</MensagemLista>}
+                {!carregando && !falhou && pagamentos.length === 0 && (
+                    <MensagemLista>Nenhum pagamento registrado. Use o botão "Novo pagamento" para registrar o primeiro.</MensagemLista>
+                )}
                 <div className="pagamento-list">
                     {pagamentos.map((pagamento) => (
                         <Fragment key={pagamento.lookupId}>

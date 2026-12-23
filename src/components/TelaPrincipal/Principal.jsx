@@ -17,8 +17,11 @@ const Principal = () => {
   const [pacientes, setPacientes] = useState([]);
   const [atendimentos, setAtendimentos] = useState([]);
   const [pagamentos, setPagamentos] = useState([]);
+  const [carregando, setCarregando] = useState({ atendimentos: true, pacientes: true, pagamentos: true });
 
   useEffect(() => {
+    const concluir = (chave) => setCarregando(atual => ({ ...atual, [chave]: false }));
+
     api.get(`/psicologos/atendimentos/${psicologo.lookupId}`)
       .then(response => {
         setAtendimentos(response.data);
@@ -27,7 +30,8 @@ const Principal = () => {
       .catch(error => {
         console.error('Erro ao buscar próximas consultas:', error);
         avisarErro(ERRO_CARREGAR);
-      });
+      })
+      .finally(() => concluir('atendimentos'));
 
     api.get(`/psicologos/pacientes/${psicologo.lookupId}`)
       .then(response => {
@@ -36,7 +40,8 @@ const Principal = () => {
       .catch(error => {
         console.error('Erro ao buscar pacientes:', error);
         avisarErro(ERRO_CARREGAR);
-      });
+      })
+      .finally(() => concluir('pacientes'));
 
     api.get(`/psicologos/pagamentos/${psicologo.lookupId}`)
       .then(response => {
@@ -48,7 +53,8 @@ const Principal = () => {
       .catch(error => {
         console.error('Erro ao buscar pagamentos:', error);
         avisarErro(ERRO_CARREGAR);
-      });
+      })
+      .finally(() => concluir('pagamentos'));
   }, [psicologo.lookupId, avisarErro]);
 
   const atendimentosPorPaciente = agruparPorPaciente(atendimentos);
@@ -66,10 +72,10 @@ const Principal = () => {
           <div className="card pacientes">
             <h2>Pacientes</h2>
             <div className="resumo-pacientes">
-              <strong>{pacientes.length}</strong> {pacientes.length === 1 ? 'paciente cadastrado' : 'pacientes cadastrados'}
+              <strong>{carregando.pacientes ? '…' : pacientes.length}</strong> {pacientes.length === 1 ? 'paciente cadastrado' : 'pacientes cadastrados'}
             </div>
             <div className="resumo-pacientes">
-              <strong>{totalAtivos}</strong> {totalAtivos === 1 ? 'paciente ativo' : 'pacientes ativos'}
+              <strong>{carregando.pacientes || carregando.atendimentos ? '…' : totalAtivos}</strong> {totalAtivos === 1 ? 'paciente ativo' : 'pacientes ativos'}
             </div>
           </div>
 
@@ -85,7 +91,7 @@ const Principal = () => {
                 </div>
               ))
             ) : (
-              <div className="consulta">Nenhuma consulta agendada.</div>
+              <div className="consulta">{carregando.atendimentos ? 'Carregando consultas...' : 'Nenhuma consulta agendada.'}</div>
             )}
           </div>
 
@@ -98,7 +104,7 @@ const Principal = () => {
                 </div>
               ))
             ) : (
-              <div className="nota">Nenhum pagamento registrado.</div>
+              <div className="nota">{carregando.pagamentos ? 'Carregando pagamentos...' : 'Nenhum pagamento registrado.'}</div>
             )}
           </div>
         </div>

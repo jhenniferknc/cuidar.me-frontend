@@ -8,6 +8,7 @@ import CardPaciente from './CardPaciente';
 import { NavLink } from 'react-router-dom';
 import { agruparPorPaciente, consultasDoDia, pacienteEstaAtivo } from '../../utils/atendimentos';
 import { ERRO_CARREGAR, useAvisos } from '../Avisos/Avisos';
+import MensagemLista from '../MensagemLista/MensagemLista';
 
 const Paciente = () => {
     const { avisarErro } = useAvisos();
@@ -15,6 +16,8 @@ const Paciente = () => {
     const [busca, setBusca] = useState("");
     const [atendimentos, setAtendimentos] = useState([]);
     const [statusFiltro, setStatusFiltro] = useState("todos");
+    const [carregando, setCarregando] = useState(true);
+    const [falhou, setFalhou] = useState(false);
 
     useEffect(() => {
         const psicologoLookupId = obterPsicologoLogado().lookupId;
@@ -25,8 +28,10 @@ const Paciente = () => {
             })
             .catch(error => {
                 console.error('Erro ao buscar pacientes do psicólogo:', error);
+                setFalhou(true);
                 avisarErro(ERRO_CARREGAR);
-            });
+            })
+            .finally(() => setCarregando(false));
 
         api.get(`/psicologos/atendimentos/${psicologoLookupId}`)
             .then(response => {
@@ -53,6 +58,13 @@ const Paciente = () => {
             return true;
         });
 
+    const mensagemLista = carregando ? 'Carregando pacientes...'
+        : falhou ? 'Não foi possível carregar os pacientes.'
+        : pacientes.length === 0 ? 'Nenhum paciente cadastrado ainda. Use o botão "Novo Paciente" para começar.'
+        : pacientesFiltrados.length === 0 ? 'Nenhum paciente encontrado com essa busca ou filtro.'
+        : null;
+    const contagem = (valor) => (carregando ? '…' : valor);
+
     return (
         <div className="pagina-pacientes">
             <header className="header-pacientes-gradiente">
@@ -70,7 +82,7 @@ const Paciente = () => {
                     <div className="stat-card">
                         <div className="stat-info">
                             <p>Total de Pacientes</p>
-                            <span>{pacientes.length}</span>
+                            <span>{contagem(pacientes.length)}</span>
                         </div>
                         <FontAwesomeIcon icon={faUserFriends} className="stat-icon" />
                     </div>
@@ -78,7 +90,7 @@ const Paciente = () => {
                     <div className="stat-card">
                         <div className="stat-info">
                             <p>Pacientes Ativos</p>
-                            <span>{totalAtivos}</span>
+                            <span>{contagem(totalAtivos)}</span>
                         </div>
                         <FontAwesomeIcon icon={faCalendarDay} className="stat-icon" />
                     </div>
@@ -86,7 +98,7 @@ const Paciente = () => {
                     <div className="stat-card">
                         <div className="stat-info">
                             <p>Consultas Hoje</p>
-                            <span>{totalConsultasHoje}</span>
+                            <span>{contagem(totalConsultasHoje)}</span>
                         </div>
                         <FontAwesomeIcon icon={faClock} className="stat-icon" />
                     </div>
@@ -112,6 +124,8 @@ const Paciente = () => {
                         </select>
                     </div>
                 </section>
+
+                {mensagemLista && <MensagemLista>{mensagemLista}</MensagemLista>}
 
                 <section className="lista-pacientes">
                     {pacientesFiltrados.map(paciente => (

@@ -1,0 +1,10 @@
+.mensagem-lista {
+    background-color: #f8f0ff;
+    border: 1px dashed #e9d5ff;
+    border-radius: 12px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    color: #6b7280;
+    font-size: 1rem;
+    line-height: 1.5;
+}

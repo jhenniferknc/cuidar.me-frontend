@@ -34,6 +34,10 @@
   gap: 1rem; 
 }
 
+.pagamento-card .mensagem-lista {
+  margin-top: 1.5rem;
+}
+
 .search-wrapper {
   flex-grow: 1;
   position: relative; 
