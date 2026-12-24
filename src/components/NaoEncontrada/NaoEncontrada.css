@@ -1,0 +1,59 @@
+.nao-encontrada {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.nao-encontrada-cartao {
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    padding: 3rem 2.5rem;
+    max-width: 460px;
+    width: 100%;
+    text-align: center;
+}
+
+.nao-encontrada-logo {
+    width: 88px;
+    margin-bottom: 1.5rem;
+}
+
+.nao-encontrada-cartao h1 {
+    background: linear-gradient(135deg, #5b00d2, #A259FF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+    font-size: 1.9rem;
+    margin-bottom: 0.75rem;
+}
+
+.nao-encontrada-cartao p {
+    color: #4b5563;
+    line-height: 1.5;
+    margin-bottom: 2rem;
+}
+
+.nao-encontrada-botao {
+    display: inline-block;
+    padding: 12px 32px;
+    background: linear-gradient(135deg, #1f1f8b, #5b00d2, #A259FF);
+    color: #fff;
+    border-radius: 20px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.nao-encontrada-botao:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(162, 89, 255, 0.6);
+}
+
+.nao-encontrada-botao:focus-visible {
+    outline: 3px solid #e9d5ff;
+    outline-offset: 3px;
+}
