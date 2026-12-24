@@ -34,14 +34,18 @@ const MainLayout = () => {
     </>
   )
 }
+const RotaPublica = ({ children }) => (
+  estaLogado() ? <Navigate to="/principal" replace /> : children
+);
+
 function App() {
   return (
     <AvisosProvider>
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<LoginCadastro />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/cadastro" element={<Cadastro />} />
+        <Route path="/login" element={<RotaPublica><Login /></RotaPublica>} />
+        <Route path="/cadastro" element={<RotaPublica><Cadastro /></RotaPublica>} />
         <Route path="/sobre" element={<Sobre />} />
         <Route path="/contato" element={<Contato />} />
 

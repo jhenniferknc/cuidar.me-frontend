@@ -1,6 +1,11 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
+jest.mock('./services/api', () => ({
+  __esModule: true,
+  default: { get: () => Promise.resolve({ data: [] }) },
+}));
+
 afterEach(() => {
   localStorage.clear();
   window.history.pushState({}, '', '/');
@@ -39,4 +44,15 @@ test('na página não encontrada, quem está logado volta para o início', () =>
   render(<App />);
 
   expect(screen.getByRole('link', { name: 'Voltar para o início' })).toHaveAttribute('href', '/principal');
+});
+
+test.each(['/login', '/cadastro'])('quem está logado e abre %s vai para o início', async (rota) => {
+  localStorage.setItem('psicologo', JSON.stringify({ lookupId: '1', nome: 'Ana Teste', email: 'ana@exemplo.com' }));
+  window.history.pushState({}, '', rota);
+
+  render(<App />);
+
+  expect(window.location.pathname).toBe('/principal');
+  expect(screen.getByRole('heading', { name: 'Bem-vindo(a), Ana!' })).toBeInTheDocument();
+  expect(await screen.findByText('Nenhuma consulta agendada.')).toBeInTheDocument();
 });
