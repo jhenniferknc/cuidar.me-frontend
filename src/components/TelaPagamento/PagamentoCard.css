@@ -10,14 +10,11 @@
     gap: 1rem;
 }
 
-.info-section { 
-    display: flex; flex-direction: column; 
-    gap: 0.5rem; 
-}
 .pagamento-card-item .info-section {
-    width: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
     flex: 1 1 260px;
-    margin-bottom: 0;
 }
 .main-info { 
     display: flex; 
@@ -29,7 +26,7 @@
     font-weight: 600; 
     color: #333; 
 }
-.status-badge { 
+.pagamento-card-item .status-badge { 
     display: flex; 
     align-items: center; 
     gap: 6px; 

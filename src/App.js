@@ -14,7 +14,6 @@ import EditarPaciente from './components/TelaPaciente/EditarPaciente';
 import Agendamento from './components/TelaAgenda/Agendamento'
 import BotoesProntuario from './components/TelaProntuario/BotoesProntuario';
 import NovoProntuario from './components/TelaProntuario/NovoProntuario';
-import './components/TelaProntuario/ProntuarioCard.css';
 import Prontuario from './components/TelaProntuario/Prontuario';
 import { estaLogado } from './services/sessao';
 import { AvisosProvider } from './components/Avisos/Avisos';

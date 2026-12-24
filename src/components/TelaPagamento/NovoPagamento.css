@@ -31,7 +31,7 @@
     animation: fadeInScale 0.3s ease-out;
 }
 
-.card-titulo{
+.pagamento-form-card .card-titulo{
     display: flex;
     align-items: center;
     gap: 12px;
@@ -41,19 +41,19 @@
     margin: 0;
 }
 
-.form-group {
+.pagamento-form-card .form-group {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
 }
 
-.form-group label {
+.pagamento-form-card .form-group label {
     font-weight: 500;
     color: #4b5563;
 }
 
-.form-group input,
-.select-wrapper select {
+.pagamento-form-card .form-group input,
+.pagamento-form-card .select-wrapper select {
     width: 100%;
     padding: 14px;
     border-radius: 12px;
@@ -63,32 +63,32 @@
     font-family: 'Poppins', sans-serif;
 }
 
-.form-group input:focus,
-.select-wrapper select:focus {
+.pagamento-form-card .form-group input:focus,
+.pagamento-form-card .select-wrapper select:focus {
     outline: 2px solid #a855f7;
     border-color: transparent;
 }
 
 
-.form-row {
+.pagamento-form-card .form-row {
     display: flex;
     gap: 1.5rem;
 }
 
-.form-row .form-group {
+.pagamento-form-card .form-row .form-group {
     flex: 1; 
 }
 
-.select-wrapper {
+.pagamento-form-card .select-wrapper {
     position: relative;
 }
 
-.select-wrapper select {
+.pagamento-form-card .select-wrapper select {
     appearance: none; 
     -webkit-appearance: none;
 }
 
-.select-wrapper::after {
+.pagamento-form-card .select-wrapper::after {
     content: '▼';
     font-size: 0.8rem;
     color: #9ca3af;
@@ -99,11 +99,11 @@
     pointer-events: none; 
 }
 
-.submit-button {
+.pagamento-form-card .submit-button {
   width: 100%;
   padding: 16px;
   margin-top: 1rem;
-  background: linear-gradient(to right, #8b5cf6, #6d28d9);
+  background: linear-gradient(135deg, #1f1f8b, #5b00d2, #A259FF);
   color: white;
   border: none;
   border-radius: 12px;
@@ -113,7 +113,7 @@
   transition: all 0.2s;
 }
 
-.submit-button:hover {
+.pagamento-form-card .submit-button:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
 }
@@ -124,20 +124,16 @@
   gap: 1rem;
 }
 
-.pagamento-form-card .form-group {
-  max-width: none;
-}
-
 .pagamento-form-card .submit-button {
   margin-top: 0;
 }
 
-.submit-button.botao-cancelar-edicao {
+.pagamento-form-card .submit-button.botao-cancelar-edicao {
   background: #f3f4f6;
   color: #4b5563;
 }
 
-.submit-button.botao-cancelar-edicao:hover {
+.pagamento-form-card .submit-button.botao-cancelar-edicao:hover {
   box-shadow: none;
   background: #e5e7eb;
 }
@@ -147,7 +143,7 @@
         padding: 1.5rem 1.25rem;
     }
 
-    .form-row {
+    .pagamento-form-card .form-row {
         flex-direction: column;
     }
 }

@@ -38,7 +38,7 @@
     padding-bottom: 1rem;
 }
 
-.paciente-info h2 {
+.consultas-container .paciente-info h2 {
     margin: 0 0 0.5rem 0;
     font-size: 1.25rem;
     font-weight: 600;
@@ -94,7 +94,7 @@
     color: #444;
 }
 
-.card-footer {
+.consultas-container .card-footer {
     margin-top: 1.5rem;
     padding-top: 1.5rem;
     border-top: 1px solid #eee;
@@ -113,6 +113,16 @@
     font-weight: 500;
     font-family: 'Poppins', sans-serif;
     transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.consultas-container .card-footer .footer-button {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.6rem;
+    font-size: 0.9rem;
 }
 
 .footer-button:hover {
@@ -135,6 +145,7 @@
 }
 
 .remarcar-form .form-field label {
+    font-size: 14px;
     font-weight: 500;
     color: #555;
     margin-bottom: 0.5rem;
@@ -147,6 +158,7 @@
     padding: 0.7rem 1rem;
     border: 1px solid #ddd;
     border-radius: 8px;
+    background-color: #f9fafb;
     font-size: 0.95rem;
     font-family: 'Poppins', sans-serif;
 }

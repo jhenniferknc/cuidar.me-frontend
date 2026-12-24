@@ -10,6 +10,11 @@
   box-sizing: border-box;
 }
 
+.logo-principal {
+  display: flex;
+  align-items: center;
+}
+
 .logo-principal img {
   height: 40px;
 }

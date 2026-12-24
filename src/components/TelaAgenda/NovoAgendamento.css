@@ -16,7 +16,7 @@
     margin-bottom: 2rem;
 }
 
-.resultado-busca {
+.form-container .resultado-busca {
     margin-top: 0.5rem;
     padding: 0;
     list-style: none;
@@ -31,7 +31,7 @@
     z-index: 1000;
 }
 
-.resultado-busca li {
+.form-container .resultado-busca li {
     padding: 0.75rem 1rem;
     border-bottom: 1px solid #eee;
     cursor: pointer;
@@ -39,23 +39,48 @@
     color: #333;
 }
 
-.resultado-busca li:last-child {
+.form-container .resultado-busca li:last-child {
     border-bottom: none;
 }
 
-.resultado-busca li:hover {
+.form-container .resultado-busca li:hover {
     background-color: #f3f0fb;
 }
 
-.input-busca-container {
+.form-container .input-busca-container {
     position: relative;
 }
 
-.form-section {
+.form-container .input-busca {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f9fafb;
+    color: #94a3b8;
+}
+
+.form-container .input-busca input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+}
+
+.form-container .input-busca:focus-within {
+    border-color: #a755f7;
+    box-shadow: 0 0 0 3px rgba(167, 85, 247, 0.2);
+}
+
+.form-container .form-section {
     margin-bottom: 2rem;
 }
 
-.section-title {
+.form-container .section-title {
     font-size: 1.1rem;
     color: #a755f7;
     margin-bottom: 1.5rem;
@@ -63,26 +88,27 @@
     border-bottom: 1px solid #eee;
 }
 
-.input-group {
+.form-container .input-group {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1.5rem;
 }
 
-.form-field {
+.form-container .form-field {
     margin-bottom: 1rem;
 }
 
-.form-field label {
+.form-container .form-field label {
     display: block;
+    font-size: 14px;
     font-weight: 500;
     color: #555;
     margin-bottom: 0.5rem;
 }
 
-.form-field input,
-.form-field select,
-.form-field textarea {
+.form-container .form-field input,
+.form-container .form-field select,
+.form-container .form-field textarea {
     width: 100%;
     padding: 0.8rem 1rem;
     border: 1px solid #ddd;
@@ -92,13 +118,26 @@
     background-color: #f9fafb;
 }
 
-.input-with-icon {
+.form-container .input-with-icon {
     position: relative;
     display: flex;
     align-items: center;
 }
 
-.input-with-icon select {
+.form-container .input-with-icon .input-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    pointer-events: none;
+}
+
+.form-container .input-with-icon .input-icon + input {
+    padding-left: 48px;
+}
+
+.form-container .input-with-icon select {
     appearance: none;
     -webkit-appearance: none;
 }
@@ -118,7 +157,7 @@
     font-size: 0.9rem;
 }
 
-.submit-button {
+.form-container .submit-button {
     width: 100%;
     padding: 1rem;
     background: linear-gradient(135deg, #1f1f8b, #5b00d2, #A259FF);
@@ -132,6 +171,6 @@
     margin-top: 10px;
 }
 
-.submit-button:hover {
+.form-container .submit-button:hover {
     background-color: #a755f7;
 }

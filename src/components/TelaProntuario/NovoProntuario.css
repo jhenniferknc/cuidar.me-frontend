@@ -40,12 +40,12 @@
 }
 
 /* Container para o campo de busca e a lista de sugestões */
-.input-busca-container {
+.novoProntuario-container .input-busca-container {
   position: relative;
 }
 
 /* Estilo para a lista de resultados/sugestões da busca */
-.resultado-busca {
+.novoProntuario-container .resultado-busca {
   list-style: none;
   padding: 0;
   margin: 8px 0 0 0;
@@ -60,42 +60,42 @@
   overflow-y: auto;
 }
 
-.resultado-busca li {
+.novoProntuario-container .resultado-busca li {
   padding: 12px 16px;
   cursor: pointer;
   transition: background-color 0.2s;
   color: #334155;
 }
 
-.resultado-busca li:hover {
+.novoProntuario-container .resultado-busca li:hover {
   background-color: #f1f5f9;
 }
 
-.resultado-busca li.sem-resultados {
+.novoProntuario-container .resultado-busca li.sem-resultados {
   cursor: default;
   color: #94a3b8;
   padding: 16px;
   text-align: center;
 }
 
-.resultado-busca li.sem-resultados:hover {
+.novoProntuario-container .resultado-busca li.sem-resultados:hover {
   background-color: transparent;
 }
 
 
 /* Agrupador para múltiplos campos na mesma linha (ex: data e hora) */
-.input-group {
+.novoProntuario-container .input-group {
   display: flex;
   gap: 20px;
 }
 
 /* Container para um campo de formulário individual (label + input/textarea) */
-.form-field {
+.novoProntuario-container .form-field {
   flex: 1;
   margin-bottom: 24px;
 }
 
-.form-field label {
+.novoProntuario-container .form-field label {
   display: block;
   font-size: 14px;
   font-weight: 500;
@@ -104,38 +104,39 @@
 }
 
 /* Estilo geral para inputs e textareas */
-.form-field input,
-.form-field textarea {
+.novoProntuario-container .form-field input,
+.novoProntuario-container .form-field textarea {
   width: 100%;
   padding: 12px 16px;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   background-color: #f8fafc;
   font-size: 16px;
+  font-family: 'Poppins', sans-serif;
   color: #334155;
   transition: border-color 0.2s, box-shadow 0.2s;
   box-sizing: border-box;
 }
 
-.form-field textarea {
+.novoProntuario-container .form-field textarea {
     resize: vertical; /* Permite que o usuário redimensione a altura */
     min-height: 120px;
 }
 
-.form-field input::placeholder,
-.form-field textarea::placeholder {
+.novoProntuario-container .form-field input::placeholder,
+.novoProntuario-container .form-field textarea::placeholder {
   color: #94a3b8;
 }
 
-.form-field input:focus,
-.form-field textarea:focus {
+.novoProntuario-container .form-field input:focus,
+.novoProntuario-container .form-field textarea:focus {
   outline: none;
   border-color: #a755f7;
   box-shadow: 0 0 0 3px rgba(167, 85, 247, 0.2);
 }
 
 /* Estilo para o botão de submissão */
-.submit-button {
+.novoProntuario-container .submit-button {
   display: block;
   width: 100%;
   padding: 14px 24px;
@@ -145,11 +146,11 @@
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
-  background-color: #a755f7;
+  background: linear-gradient(135deg, #1f1f8b, #5b00d2, #A259FF);
   color: white;
   margin-top: 10px;
 }
 
-.submit-button:hover {
-  background-color: #864bd2;
+.novoProntuario-container .submit-button:hover {
+  box-shadow: 0 4px 15px rgba(91, 0, 210, 0.3);
 }

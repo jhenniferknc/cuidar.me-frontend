@@ -28,7 +28,7 @@
     gap: 12px;
 }
 
-.action-bar {
+.pagamento-container .action-bar {
   display: flex;
   align-items: center; 
   justify-content: flex-end;
@@ -46,34 +46,6 @@
   margin-top: 1.5rem;
 }
 
-.search-wrapper {
-  flex-grow: 1;
-  position: relative; 
-}
-
-.search-icon {
-  position: absolute;
-  left: 18px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #aaa;
-}
-
-.search-input {
-  width: 100%;
-  padding: 16px 20px 16px 50px;
-  border-radius: 14px;
-  border: 1px solid #e5e7eb;
-  background-color: white;
-  font-size: 1rem;
-  box-sizing: border-box;
-}
-
-.search-input:focus {
-  outline: 2px solid #a855f7;
-  border-color: transparent;
-  background-color: white;
-}
 .btn-novo-pagamento {
   display: flex;
   align-items: center;

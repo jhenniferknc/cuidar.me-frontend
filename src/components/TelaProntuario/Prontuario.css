@@ -29,7 +29,7 @@
     opacity: 0.9;
 }
 
-.action-bar {
+.prontuario-container .action-bar {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -41,7 +41,7 @@
     padding: 0 1.5rem; 
 }
 
-.search-wrapper {
+.prontuario-container .search-wrapper {
     position: relative;
     flex-grow: 1; 
     max-width: 600px;
@@ -52,7 +52,7 @@
   margin: 2rem auto 0 auto; 
 }
 
-.search-icon {
+.prontuario-container .search-icon {
     position: absolute;
     left: 20px;
     top: 50%;
@@ -60,7 +60,7 @@
     color: #aaa;
 }
 
-.search-input {
+.prontuario-container .search-input {
     width: 100%;
     padding: 16px 20px 16px 50px;
     border-radius: 14px;
@@ -71,7 +71,7 @@
     box-sizing: border-box;
 }
 
-.search-input:focus {
+.prontuario-container .search-input:focus {
     outline: 2px solid #a855f7;
 }
 
@@ -96,7 +96,7 @@
     transform: translateY(-2px);
 }
 
-.header-button-group {
+.prontuario-container .header-button-group {
     display: flex; 
     background-color: #a855f7;
     border-radius: 12px; 
@@ -111,7 +111,9 @@
     margin-right: auto;
 }
 
-.header-button {
+.prontuario-container .header-button {
+    background-color: transparent;
+    color: white;
     border: none; 
     border-radius: 9px; 
     padding: 0.7rem 1.5rem; 
@@ -125,7 +127,12 @@
     gap: 0.5rem;
 }
 
-.header-button.active {
+.prontuario-container .header-button:not(.active):hover {
+    background-color: rgba(158, 37, 195, 0.775);
+}
+
+.prontuario-container .header-button.active {
     background-color: white;
     color: #8b5cf6; 
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
 }   

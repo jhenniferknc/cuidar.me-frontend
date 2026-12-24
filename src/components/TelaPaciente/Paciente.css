@@ -100,7 +100,7 @@
   border: 1px solid #eee;
 }
 
-.input-busca, .input-filtro {
+.pagina-pacientes .input-busca, .pagina-pacientes .input-filtro {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -108,7 +108,7 @@
   width: 100%;
 }
 
-.input-busca input, .input-filtro select {
+.pagina-pacientes .input-busca input, .pagina-pacientes .input-filtro select {
   border: none;
   outline: none;
   font-size: 1rem;
@@ -133,7 +133,7 @@
   flex-direction: column;
 }
 
-.card-header {
+.card-paciente .card-header {
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -171,7 +171,7 @@
   color: #6c757d;
 }
 
-.status-badge {
+.card-paciente .status-badge {
   padding: 0.2rem 0.6rem;
   border-radius: 12px;
   font-size: 0.8rem;
@@ -180,11 +180,11 @@
   text-transform: capitalize;
 }
 
-.status-badge.ativo {
+.card-paciente .status-badge.ativo {
   background-color: #28a745;
 }
 
-.status-badge.inativo {
+.card-paciente .status-badge.inativo {
   background-color: #6c757d;
 }
 
@@ -205,14 +205,14 @@
   color: #343a40;
 }
 
-.card-footer {
+.card-paciente .card-footer {
   display: flex;
   gap: 1rem;
   border-top: 1px solid #f0f0f0;
   padding-top: 1rem;
 }
 
-.card-footer button {
+.card-paciente .card-footer button {
   flex: 1;
   padding: 0.6rem;
   border-radius: 8px;

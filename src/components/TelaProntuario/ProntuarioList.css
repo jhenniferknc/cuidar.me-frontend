@@ -24,14 +24,14 @@
     background-color: #f9fafb;
 }
 
-.paciente-info h3 {
+.lista-pacientes-container .paciente-info h3 {
     margin: 0;
     font-size: 1.2rem;
     font-weight: 600;
     color: #4c1d95; /* Roxo escuro */
 }
 
-.paciente-info span {
+.lista-pacientes-container .paciente-info span {
     font-size: 0.9rem;
     color: #7c3aed; /* Roxo médio */
     font-weight: 500;

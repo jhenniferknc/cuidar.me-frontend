@@ -1,3 +1,4 @@
+import '../TelaInicial.css';
 import './Sobre.css';
 import { useNavigate } from 'react-router-dom'
 import logonome from '../../../assets/logonome.webp';
