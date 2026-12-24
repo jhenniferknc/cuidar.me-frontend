@@ -69,6 +69,10 @@
   margin-bottom: 8px;
 }
 
+.grupo-form .input-with-icon + .input-with-icon {
+  margin-top: 8px;
+}
+
 .grupo-form input,
 .grupo-form select {
   width: 100%;

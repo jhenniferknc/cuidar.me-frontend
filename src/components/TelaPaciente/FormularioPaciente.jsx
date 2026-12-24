@@ -163,7 +163,7 @@ const FormularioPaciente = ({ titulo, subtitulo, inicial = pacienteVazio(), text
             </div>
 
             <div className="grupo-form">
-              <label htmlFor="dataNascimento">Data de Nascimento*</label>
+              <label htmlFor="data-nascimento">Data de Nascimento*</label>
               <div className="input-with-icon">
                 <FontAwesomeIcon icon={faCalendarDays} className="input-icon" />
                 <input
@@ -285,7 +285,7 @@ const FormularioPaciente = ({ titulo, subtitulo, inicial = pacienteVazio(), text
             </div>
 
             <div className="grupo-form">
-              <label htmlFor="telefone-emergencia">Contato de Emergência</label>
+              <label htmlFor="nome-emergencia">Contato de Emergência</label>
               <div className="input-with-icon">
                 <FontAwesomeIcon icon={faUser} className="input-icon" />
                 <input
@@ -300,12 +300,12 @@ const FormularioPaciente = ({ titulo, subtitulo, inicial = pacienteVazio(), text
                 />
               </div>
 
-              <label htmlFor="telefone-emergencia"></label>
               <div className="input-with-icon">
                 <FontAwesomeIcon icon={faPhone} className="input-icon" />
                 <input
                   type="text"
                   id="telefone-emergencia"
+                  aria-label="Telefone do contato de emergência"
                   placeholder="Apenas números"
                   value={contatoEmergencia.telefone}
                   onChange={(e) => setContatoEmergencia({
@@ -315,10 +315,10 @@ const FormularioPaciente = ({ titulo, subtitulo, inicial = pacienteVazio(), text
                 />
               </div>
 
-              <label htmlFor="parentesco-emergencia"></label>
               <div className="input-with-icon">
                 <select
                   id="parentesco"
+                  aria-label="Parentesco do contato de emergência"
                   value={contatoEmergencia.parentesco}
                   onChange={(e) => setContatoEmergencia({
                     ...contatoEmergencia,
