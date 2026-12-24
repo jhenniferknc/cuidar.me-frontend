@@ -44,3 +44,43 @@ export const pacienteParaFormulario = (paciente) => ({
     enderecoPessoal: paciente.enderecoPessoal || enderecoVazio(),
     enderecoTrabalho: paciente.enderecoTrabalho || enderecoVazio(),
 });
+
+export const cpfValido = (valor) => {
+    const digitos = valor.replace(/\D/g, '');
+    if (digitos.length !== 11 || /^(\d)\1{10}$/.test(digitos)) return false;
+
+    const verificador = (quantidade) => {
+        const soma = digitos
+            .slice(0, quantidade)
+            .split('')
+            .reduce((total, digito, indice) => total + Number(digito) * (quantidade + 1 - indice), 0);
+        const resto = (soma * 10) % 11;
+        return resto === 10 ? 0 : resto;
+    };
+
+    return verificador(9) === Number(digitos[9]) && verificador(10) === Number(digitos[10]);
+};
+
+export const telefoneValido = (valor) => {
+    const digitos = valor.replace(/\D/g, '');
+    if (!/^[1-9]{2}/.test(digitos)) return false;
+    if (digitos.length === 11) return digitos[2] === '9';
+    return digitos.length === 10;
+};
+
+export const validarPaciente = (paciente) => {
+    if (!cpfValido(paciente.cpf)) {
+        return { campo: 'cpf', mensagem: 'CPF inválido. Confira os números digitados.' };
+    }
+    if (!telefoneValido(paciente.telefone)) {
+        return { campo: 'telefone', mensagem: 'Telefone inválido. Informe o DDD e o número, com 10 ou 11 dígitos.' };
+    }
+    if (paciente.contatoEmergencia.telefone && !telefoneValido(paciente.contatoEmergencia.telefone)) {
+        return { campo: 'telefone-emergencia', mensagem: 'Telefone do contato de emergência inválido. Informe o DDD e o número.' };
+    }
+    return null;
+};
+
+export const mensagemErroPaciente = (error, padrao) => (
+    error.response?.status === 409 ? 'Já existe um paciente cadastrado com este CPF.' : padrao
+);

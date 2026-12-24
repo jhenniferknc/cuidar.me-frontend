@@ -4,7 +4,7 @@ import { faCalendarDays, faMapMarkedAlt, faPhone, faUserFriends, faIdCard, faUse
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import './AddPaciente.css';
 import { useAvisos } from '../Avisos/Avisos';
-import { formatarCPF, formatarTelefone, pacienteVazio } from '../../utils/paciente';
+import { formatarCPF, formatarTelefone, pacienteVazio, validarPaciente } from '../../utils/paciente';
 
 const OPCOES_SEXO = ['Feminino', 'Masculino'];
 
@@ -69,8 +69,21 @@ const FormularioPaciente = ({ titulo, subtitulo, inicial = pacienteVazio(), text
 
   const sexoPersonalizado = sexo !== '' && !OPCOES_SEXO.includes(sexo);
 
+  const hoje = () => {
+    const agora = new Date();
+    const doisDigitos = (n) => String(n).padStart(2, '0');
+    return `${agora.getFullYear()}-${doisDigitos(agora.getMonth() + 1)}-${doisDigitos(agora.getDate())}`;
+  };
+
   const handleSubmit = (event) => {
     event.preventDefault();
+
+    const problema = validarPaciente({ cpf, telefone, contatoEmergencia });
+    if (problema) {
+      avisarErro(problema.mensagem);
+      document.getElementById(problema.campo)?.focus();
+      return;
+    }
 
     onEnviar({
       nome,
@@ -156,6 +169,7 @@ const FormularioPaciente = ({ titulo, subtitulo, inicial = pacienteVazio(), text
                 <input
                   type="date"
                   id="data-nascimento"
+                  max={hoje()}
                   value={dataNascimento}
                   onChange={(e) => setDataNascimento(e.target.value)}
                   required

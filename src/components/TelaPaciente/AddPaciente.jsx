@@ -3,6 +3,7 @@ import api from '../../services/api';
 import { obterPsicologoLogado } from '../../services/sessao';
 import { useAvisos } from '../Avisos/Avisos';
 import FormularioPaciente from './FormularioPaciente';
+import { mensagemErroPaciente } from '../../utils/paciente';
 
 const AddPaciente = () => {
   const { avisarSucesso, avisarErro } = useAvisos();
@@ -18,7 +19,7 @@ const AddPaciente = () => {
       })
       .catch(error => {
         console.error('Erro ao cadastrar paciente:', error.response?.data?.message || error.message);
-        avisarErro('Erro ao cadastrar paciente.');
+        avisarErro(mensagemErroPaciente(error, 'Erro ao cadastrar paciente.'));
       });
   };
 

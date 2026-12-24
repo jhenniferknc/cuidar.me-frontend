@@ -5,7 +5,7 @@ import './AddPaciente.css';
 import { useAvisos } from '../Avisos/Avisos';
 import MensagemLista from '../MensagemLista/MensagemLista';
 import FormularioPaciente from './FormularioPaciente';
-import { pacienteParaFormulario } from '../../utils/paciente';
+import { mensagemErroPaciente, pacienteParaFormulario } from '../../utils/paciente';
 
 const EditarPaciente = () => {
   const { avisarSucesso, avisarErro, confirmar } = useAvisos();
@@ -35,7 +35,7 @@ const EditarPaciente = () => {
       })
       .catch((error) => {
         console.error('Erro ao editar informações do paciente:', error);
-        avisarErro('Erro ao editar informações do paciente.');
+        avisarErro(mensagemErroPaciente(error, 'Erro ao editar informações do paciente.'));
       });
   };
 

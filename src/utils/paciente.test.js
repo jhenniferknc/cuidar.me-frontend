@@ -1,4 +1,4 @@
-import { formatarCPF, formatarTelefone, pacienteParaFormulario, pacienteVazio } from './paciente';
+import { cpfValido, formatarCPF, formatarTelefone, mensagemErroPaciente, pacienteParaFormulario, pacienteVazio, telefoneValido, validarPaciente } from './paciente';
 
 test('formata o CPF enquanto é digitado', () => {
     expect(formatarCPF('529')).toBe('529');
@@ -27,4 +27,35 @@ test('converte o paciente da API para o formulário', () => {
     expect(formulario.telefone).toBe('(83) 99999-0000');
     expect(formulario.rg).toBe('');
     expect(formulario.enderecoPessoal).toEqual(pacienteVazio().enderecoPessoal);
+});
+
+test('valida o CPF pelos dígitos verificadores', () => {
+    expect(cpfValido('529.982.247-25')).toBe(true);
+    expect(cpfValido('111.444.777-35')).toBe(true);
+    expect(cpfValido('529.982.247-26')).toBe(false);
+    expect(cpfValido('111.111.111-11')).toBe(false);
+    expect(cpfValido('529.982.247')).toBe(false);
+});
+
+test('valida telefone fixo e celular com DDD', () => {
+    expect(telefoneValido('(83) 99999-0000')).toBe(true);
+    expect(telefoneValido('(83) 3333-0000')).toBe(true);
+    expect(telefoneValido('(83) 89999-0000')).toBe(false);
+    expect(telefoneValido('(03) 99999-0000')).toBe(false);
+    expect(telefoneValido('(83) 9999')).toBe(false);
+});
+
+test('aponta o primeiro campo inválido do paciente', () => {
+    const valido = { cpf: '529.982.247-25', telefone: '(83) 99999-0000', contatoEmergencia: { telefone: '' } };
+
+    expect(validarPaciente(valido)).toBeNull();
+    expect(validarPaciente({ ...valido, cpf: '123' }).campo).toBe('cpf');
+    expect(validarPaciente({ ...valido, telefone: '123' }).campo).toBe('telefone');
+    expect(validarPaciente({ ...valido, contatoEmergencia: { telefone: '123' } }).campo).toBe('telefone-emergencia');
+});
+
+test('explica o conflito de CPF repetido', () => {
+    expect(mensagemErroPaciente({ response: { status: 409 } }, 'Erro.')).toBe('Já existe um paciente cadastrado com este CPF.');
+    expect(mensagemErroPaciente({ response: { status: 500 } }, 'Erro.')).toBe('Erro.');
+    expect(mensagemErroPaciente({}, 'Erro.')).toBe('Erro.');
 });
