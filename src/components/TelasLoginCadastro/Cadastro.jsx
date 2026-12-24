@@ -5,6 +5,7 @@ import logonome from '../../assets/logonome.webp';
 import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { useAvisos } from '../Avisos/Avisos';
+import { REGRA_SENHA, SENHA_VALIDA } from '../../utils/senha';
 
 const Cadastro = () => {
     const { avisarSucesso, avisarErro } = useAvisos();
@@ -17,6 +18,12 @@ const Cadastro = () => {
 
     const handleSubmit = (event) => {
         event.preventDefault();
+
+        if (!SENHA_VALIDA.test(senha)) {
+            avisarErro(`A senha não atende à regra: ${REGRA_SENHA.toLowerCase()}`);
+            document.getElementById('senha')?.focus();
+            return;
+        }
 
         const psicologo = {
             nome,
@@ -32,7 +39,9 @@ const Cadastro = () => {
             })
             .catch((error) => {
                 console.error('Erro ao cadastrar psicólogo:', error);
-                avisarErro('Erro ao cadastrar psicólogo.');
+                avisarErro(error.response?.status === 409
+                    ? 'Este e-mail já está cadastrado. Faça login ou use outro e-mail.'
+                    : 'Não foi possível concluir o cadastro. Verifique os dados e tente novamente.');
             });
     };
 
@@ -50,7 +59,7 @@ const Cadastro = () => {
                         onChange={(e) => setNome(e.target.value)}
                         required />
                     <input
-                        type="text"
+                        type="email"
                         id="email"
                         placeholder="E-mail"
                         value={email}
@@ -62,7 +71,10 @@ const Cadastro = () => {
                         placeholder="Senha"
                         value={senha}
                         onChange={(e) => setSenha(e.target.value)}
+                        aria-describedby="regra-senha"
+                        autoComplete="new-password"
                         required />
+                    <small id="regra-senha" className="regra-senha">{REGRA_SENHA}</small>
 
                     <div className="form-options">
                         <button type="submit" className="btn-submit">Cadastrar</button>

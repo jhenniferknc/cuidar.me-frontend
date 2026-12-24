@@ -4,9 +4,9 @@ import { faUser, faEnvelope, faPencilAlt, faLock, faKey } from '@fortawesome/fre
 import './Perfil.css';
 import api from '../../services/api';
 import { obterPsicologoLogado, iniciarSessao } from '../../services/sessao';
+import { SENHA_VALIDA } from '../../utils/senha';
 import { useAvisos } from '../Avisos/Avisos';
 
-const SENHA_VALIDA = /^(?=.*[A-Za-z])(?=.*\d).{8,}$/;
 
 const Perfil = () => {
     const { avisarSucesso, avisarErro } = useAvisos();
