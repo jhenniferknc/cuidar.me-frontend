@@ -59,7 +59,7 @@ O CRA lê as variáveis na hora do `npm start` ou do `npm run build`: depois de 
 ## Funcionalidades
 
 - **Conta:** cadastro, login e edição do perfil (nome, e-mail e senha).
-- **Pacientes:** cadastro com preenchimento do endereço pelo CEP, edição, exclusão, busca e filtro por ativos e inativos.
+- **Pacientes:** cadastro com preenchimento do endereço pelo CEP e validação de CPF e telefones, edição, exclusão, busca e filtro por ativos e inativos.
 - **Agenda:** novo agendamento (online ou presencial), remarcação, cancelamento e conclusão de consultas; lembrete e confirmação pelo WhatsApp.
 - **Prontuários:** registro, edição e exclusão das anotações de cada paciente; modelos de declaração de comparecimento e de prontuário pessoal, em branco ou preenchidos.
 - **Pagamentos:** registro por consulta, edição, exclusão e recibo para impressão ou PDF.
@@ -73,6 +73,7 @@ src/
 │   ├── Avisos/              avisos e janela de confirmação usados em todo o app
 │   ├── Barra-navegacao/     barra superior e perfil
 │   ├── MensagemLista/       mensagem de carregando e de lista vazia
+│   ├── NaoEncontrada/       página para endereço inexistente
 │   ├── TelaAgenda/
 │   ├── TelaInicial/         páginas públicas (início, sobre e contato)
 │   ├── TelaPaciente/
