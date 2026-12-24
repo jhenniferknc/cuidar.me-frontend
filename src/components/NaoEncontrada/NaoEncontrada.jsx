@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { estaLogado } from '../../services/sessao';
-import logo from '../../assets/logo-cuidarme.png';
+import logo from '../../assets/logo-cuidarme.webp';
 import './NaoEncontrada.css';
 
 const NaoEncontrada = () => {

@@ -2,8 +2,8 @@ import './Contato.css';
 import { useNavigate } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEnvelope, faPhone } from '@fortawesome/free-solid-svg-icons';
-import logonome from '../../../assets/logonome.png';
-import psicologa from '../../../assets/psicologa-contato.png';
+import logonome from '../../../assets/logonome.webp';
+import psicologa from '../../../assets/psicologa-contato.webp';
 
 const Contato = () => {
   const navigate = useNavigate();

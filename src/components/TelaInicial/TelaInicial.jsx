@@ -1,7 +1,7 @@
 import './TelaInicial.css';
 import { NavLink, useNavigate } from 'react-router-dom';
-import logonome from '../../assets/logonome.png';
-import psicologa from '../../assets/psicologa.png';
+import logonome from '../../assets/logonome.webp';
+import psicologa from '../../assets/psicologa.webp';
 
 const TelaInicial = () => {
   const navigate = useNavigate();

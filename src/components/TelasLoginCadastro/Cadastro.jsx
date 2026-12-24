@@ -1,7 +1,7 @@
 import './LoginCadastro.css';
 import api from '../../services/api';
 import { iniciarSessao } from '../../services/sessao';
-import logonome from '../../assets/logonome.png';
+import logonome from '../../assets/logonome.webp';
 import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { useAvisos } from '../Avisos/Avisos';

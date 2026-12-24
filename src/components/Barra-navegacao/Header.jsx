@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import './Header.css';
 import { encerrarSessao } from '../../services/sessao';
-import logonome from '../../assets/logonome.png';
+import logonome from '../../assets/logonome.webp';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBars, faTimes, faUserFriends } from '@fortawesome/free-solid-svg-icons';
 
