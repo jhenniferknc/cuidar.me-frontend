@@ -1,4 +1,4 @@
-import { cpfValido, formatarCPF, formatarTelefone, mensagemErroPaciente, pacienteParaFormulario, pacienteVazio, telefoneValido, validarPaciente } from './paciente';
+import { cpfValido, filtrarPacientes, formatarCPF, formatarTelefone, mensagemErroPaciente, pacienteParaFormulario, pacienteVazio, telefoneValido, validarPaciente } from './paciente';
 
 test('formata o CPF enquanto é digitado', () => {
     expect(formatarCPF('529')).toBe('529');
@@ -58,4 +58,20 @@ test('explica o conflito de CPF repetido', () => {
     expect(mensagemErroPaciente({ response: { status: 409 } }, 'Erro.')).toBe('Já existe um paciente cadastrado com este CPF.');
     expect(mensagemErroPaciente({ response: { status: 500 } }, 'Erro.')).toBe('Erro.');
     expect(mensagemErroPaciente({}, 'Erro.')).toBe('Erro.');
+});
+
+test('filtra pacientes pelo nome sem diferenciar acentos e maiúsculas, ou pelo CPF', () => {
+    const pacientes = [
+        { lookupId: '1', nome: 'João Araújo', cpf: '529.982.247-25' },
+        { lookupId: '2', nome: 'Maria Souza', cpf: '111.444.777-35' },
+    ];
+    expect(filtrarPacientes(pacientes, '')).toEqual([]);
+    expect(filtrarPacientes(pacientes, '   ')).toEqual([]);
+    expect(filtrarPacientes(pacientes, 'joao').map(p => p.lookupId)).toEqual(['1']);
+    expect(filtrarPacientes(pacientes, 'ARAUJO').map(p => p.lookupId)).toEqual(['1']);
+    expect(filtrarPacientes(pacientes, 'souza').map(p => p.lookupId)).toEqual(['2']);
+    expect(filtrarPacientes(pacientes, '111.444').map(p => p.lookupId)).toEqual(['2']);
+    expect(filtrarPacientes(pacientes, '52998').map(p => p.lookupId)).toEqual(['1']);
+    expect(filtrarPacientes(pacientes, '12')).toEqual([]);
+    expect(filtrarPacientes(pacientes, 'pedro')).toEqual([]);
 });

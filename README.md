@@ -72,6 +72,7 @@ src/
 ├── components/
 │   ├── Avisos/              avisos e janela de confirmação usados em todo o app
 │   ├── Barra-navegacao/     barra superior e perfil
+│   ├── BuscaPaciente/       busca de paciente por nome ou CPF, usada na agenda, nos prontuários e nos pagamentos
 │   ├── MensagemLista/       mensagem de carregando e de lista vazia
 │   ├── NaoEncontrada/       página para endereço inexistente
 │   ├── TelaAgenda/

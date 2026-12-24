@@ -1,0 +1,118 @@
+.busca-paciente {
+    position: relative;
+}
+
+.busca-paciente label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: #475569;
+    margin-bottom: 8px;
+}
+
+.busca-paciente-campo {
+    position: relative;
+}
+
+.busca-paciente-icone {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    pointer-events: none;
+}
+
+.busca-paciente-campo input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 16px 12px 44px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background-color: #f8fafc;
+    font-size: 16px;
+    font-family: 'Poppins', sans-serif;
+    color: #334155;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.busca-paciente-campo input::placeholder {
+    color: #94a3b8;
+}
+
+.busca-paciente-campo input:focus {
+    outline: none;
+    border-color: #a755f7;
+    box-shadow: 0 0 0 3px rgba(167, 85, 247, 0.2);
+}
+
+.busca-paciente-campo input[readonly] {
+    background-color: #f1f5f9;
+    cursor: default;
+}
+
+.busca-paciente-lista,
+.busca-paciente-vazio {
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    margin: 6px 0 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.busca-paciente-lista {
+    list-style: none;
+    padding: 4px;
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.busca-paciente-lista[hidden] {
+    display: none;
+}
+
+.busca-paciente-lista li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #334155;
+}
+
+.busca-paciente-lista li.ativo {
+    background-color: #f3e8ff;
+    color: #5b00d2;
+}
+
+.busca-paciente-nome {
+    font-weight: 500;
+}
+
+.busca-paciente-cpf {
+    font-size: 13px;
+    color: #64748b;
+    white-space: nowrap;
+}
+
+.busca-paciente-vazio {
+    padding: 14px 16px;
+    font-size: 14px;
+    color: #94a3b8;
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    .busca-paciente-lista li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+    }
+}

@@ -84,3 +84,13 @@ export const validarPaciente = (paciente) => {
 export const mensagemErroPaciente = (error, padrao) => (
     error.response?.status === 409 ? 'Já existe um paciente cadastrado com este CPF.' : padrao
 );
+
+const normalizar = (texto) => (texto || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+export const filtrarPacientes = (pacientes, busca) => {
+    const termo = normalizar(busca);
+    if (!termo) return [];
+    const digitos = termo.replace(/\D/g, '');
+    return pacientes.filter(paciente => normalizar(paciente.nome).includes(termo)
+        || (digitos.length >= 3 && digitos === termo.replace(/[.\-\s]/g, '') && (paciente.cpf || '').replace(/\D/g, '').includes(digitos)));
+};

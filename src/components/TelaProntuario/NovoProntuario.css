@@ -39,50 +39,6 @@
   margin: 0;
 }
 
-/* Container para o campo de busca e a lista de sugestões */
-.novoProntuario-container .input-busca-container {
-  position: relative;
-}
-
-/* Estilo para a lista de resultados/sugestões da busca */
-.novoProntuario-container .resultado-busca {
-  list-style: none;
-  padding: 0;
-  margin: 8px 0 0 0;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  background-color: #ffffff;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  position: absolute;
-  width: 100%;
-  z-index: 10;
-  max-height: 200px;
-  overflow-y: auto;
-}
-
-.novoProntuario-container .resultado-busca li {
-  padding: 12px 16px;
-  cursor: pointer;
-  transition: background-color 0.2s;
-  color: #334155;
-}
-
-.novoProntuario-container .resultado-busca li:hover {
-  background-color: #f1f5f9;
-}
-
-.novoProntuario-container .resultado-busca li.sem-resultados {
-  cursor: default;
-  color: #94a3b8;
-  padding: 16px;
-  text-align: center;
-}
-
-.novoProntuario-container .resultado-busca li.sem-resultados:hover {
-  background-color: transparent;
-}
-
-
 /* Agrupador para múltiplos campos na mesma linha (ex: data e hora) */
 .novoProntuario-container .input-group {
   display: flex;
@@ -153,4 +109,7 @@
 
 .novoProntuario-container .submit-button:hover {
   box-shadow: 0 4px 15px rgba(91, 0, 210, 0.3);
+}
+.novoProntuario-container .busca-paciente {
+  margin-bottom: 24px;
 }

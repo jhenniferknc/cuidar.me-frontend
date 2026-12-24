@@ -147,3 +147,9 @@
         flex-direction: column;
     }
 }
+
+.pagamento-form-card .busca-paciente label {
+    font-size: 1rem;
+    color: #4b5563;
+    margin-bottom: 0.5rem;
+}

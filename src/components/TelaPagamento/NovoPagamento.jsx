@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import './NovoPagamento.css';
 import api from '../../services/api';
-import { obterPsicologoLogado } from '../../services/sessao';
 import { useNavigate } from 'react-router-dom';
-import { ERRO_CARREGAR, useAvisos } from '../Avisos/Avisos';
+import { useAvisos } from '../Avisos/Avisos';
+import BuscaPaciente from '../BuscaPaciente/BuscaPaciente';
 
 const NovoPagamento = ({onClose, onPagamentoCriado}) => {
     const { avisarSucesso, avisarErro } = useAvisos();
@@ -11,31 +11,9 @@ const NovoPagamento = ({onClose, onPagamentoCriado}) => {
 
     const [quantia, setQuantia] = useState('');
     const [metodo, setMetodo] = useState('PIX');
-    const [busca, setBusca] = useState("");
-    const [pacientes, setPacientes] = useState([]);
     const [pacienteSelecionado, setPacienteSelecionado] = useState(null);
     const [atendimentos, setAtendimentos] = useState([]);
     const [atendimentoId, setAtendimentoId] = useState('');
-
-    useEffect(() => {
-        const buscarPacientes = async () => {
-            const psicologoId = obterPsicologoLogado().lookupId;
-
-            try {
-                const url = `/psicologos/pacientes/${psicologoId}`;
-                const response = await api.get(url);
-                setPacientes(response.data);
-            } catch (error) {
-                console.error('Erro ao buscar a lista de pacientes', error);
-                avisarErro(ERRO_CARREGAR);
-            }
-        };
-        buscarPacientes();
-    }, [avisarErro]);
-
-    const pacientesFiltrados = busca.length > 0 ? pacientes
-        .filter(paciente => paciente.nome.toLowerCase().includes(busca.toLowerCase()))
-        : [];
 
     useEffect(() => {
         setAtendimentoId('');
@@ -54,11 +32,6 @@ const NovoPagamento = ({onClose, onPagamentoCriado}) => {
                 avisarErro('Não foi possível carregar as consultas do paciente.');
             });
     }, [pacienteSelecionado, avisarErro]);
-
-    const handleSelecionarPaciente = (paciente) => {
-        setPacienteSelecionado(paciente);
-        setBusca(paciente.nome);
-    };
 
     const formatarConsulta = (atendimento) => {
         const dataObj = new Date(atendimento.data);
@@ -138,34 +111,12 @@ const NovoPagamento = ({onClose, onPagamentoCriado}) => {
             <div className="pagamento-form-card">
                 <h2 className="card-titulo">Novo Pagamento</h2>
                 <form onSubmit={handleCriarPagamento}>
-                    <div className="form-group">
-                        <label htmlFor="paciente-nome">Paciente</label>
-                        <input
-                            id="paciente-nome"
-                            type="text"
-                            placeholder="Digite para buscar um paciente..."
-                            value={busca}
-                            autoComplete="off"
-                            onChange={(e) => {
-                                setBusca(e.target.value);
-                                setPacienteSelecionado(null);
-                            }}
-                            required
-                        />
-                        {pacientesFiltrados.length > 0 && !pacienteSelecionado && (
-                            <div className="resultados-busca">
-                                {pacientesFiltrados.map(paciente => (
-                                    <div
-                                        key={paciente.lookupId}
-                                        className="resultado-item"
-                                        onClick={() => handleSelecionarPaciente(paciente)}
-                                    >
-                                        {paciente.nome}
-                                    </div>
-                                ))}
-                            </div>
-                        )}
-                    </div>
+                    <BuscaPaciente
+                        id="paciente-nome"
+                        rotulo="Paciente"
+                        selecionadoId={pacienteSelecionado?.lookupId ?? null}
+                        onSelecionar={setPacienteSelecionado}
+                    />
 
                     {pacienteSelecionado && (
                         <div className="form-group">

@@ -1,22 +1,20 @@
 import { faCalendar } from '@fortawesome/free-regular-svg-icons';
-import { faSearch, faBell } from '@fortawesome/free-solid-svg-icons';
+import { faBell } from '@fortawesome/free-solid-svg-icons';
 import api from '../../services/api';
 import { obterPsicologoLogado } from '../../services/sessao';
 import { linkWhatsApp, mensagemConfirmacao } from '../../utils/lembrete';
 import './NovoAgendamento.css';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useNavigate } from 'react-router-dom';
-import { ERRO_CARREGAR, useAvisos } from '../Avisos/Avisos';
+import { useAvisos } from '../Avisos/Avisos';
+import BuscaPaciente from '../BuscaPaciente/BuscaPaciente';
 
 const NovoAgendamento = ({ onAgendado }) => {
     const { avisarSucesso, avisarErro } = useAvisos();
-    const [pacientes, setPacientes] = useState([]);
-    const [busca, setBusca] = useState("");
 
     const navigate = useNavigate();
 
-    const [mostrarSugestoes, setMostrarSugestoes] = useState(false);
     const [pacienteSelecionado, setPacienteSelecionado] = useState(null);
 
     const [tipo, setTipo] = useState(""); 
@@ -24,25 +22,6 @@ const NovoAgendamento = ({ onAgendado }) => {
     const [horario, setHorario] = useState("");
     const [localidade, setLocalidade] = useState("");
     const [enviarConfirmacao, setEnviarConfirmacao] = useState(false);
-
-    useEffect(() => {
-        const psicologo = obterPsicologoLogado();
-
-        api.get(`/psicologos/pacientes/${psicologo.lookupId}`)
-            .then(response => {
-                setPacientes(response.data);
-            })
-            .catch(error => {
-                console.error('Erro ao buscar pacientes do psicólogo:', error);
-                avisarErro(ERRO_CARREGAR);
-            });
-    }, [avisarErro]);
-
-    const selecionarPaciente = (paciente) => {
-        setBusca(paciente.nome);
-        setPacienteSelecionado(paciente);
-        setMostrarSugestoes(false);
-    };
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -116,36 +95,12 @@ const NovoAgendamento = ({ onAgendado }) => {
             <form onSubmit={handleSubmit}>
                 <section className="form-section">
                     <h2 className="section-title">Paciente</h2>
-                    <div className="input-busca-container">
-                        <div className="input-busca">
-                            <FontAwesomeIcon icon={faSearch} />
-                            <input
-                                type="text"
-                                placeholder="Buscar paciente"
-                                value={busca}
-                                onChange={(e) => { 
-                                    setBusca(e.target.value); 
-                                    setMostrarSugestoes(true); 
-                                }}
-                                required
-                            />
-                        </div>
-
-                        {mostrarSugestoes && busca.length > 0 && (
-                            <ul className="resultado-busca">
-                                {pacientes
-                                    .filter(paciente =>
-                                        paciente.nome.toLowerCase().includes(busca.toLowerCase())
-                                    )
-                                    .map(paciente => (
-                                        <li key={paciente.lookupId} onClick={() => selecionarPaciente(paciente)}>
-                                            {paciente.nome} - CPF: {paciente.cpf}
-                                        </li>
-                                    ))
-                                }
-                            </ul>
-                        )}
-                    </div>
+                    <BuscaPaciente
+                        id="busca-paciente-agendamento"
+                        rotulo="Nome ou CPF do paciente"
+                        selecionadoId={pacienteSelecionado?.lookupId ?? null}
+                        onSelecionar={setPacienteSelecionado}
+                    />
                 </section>
 
                 <section className="form-section">
