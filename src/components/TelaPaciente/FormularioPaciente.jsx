@@ -1,10 +1,12 @@
 import { NavLink } from 'react-router-dom';
-import { useState, useEffect, useCallback } from 'react';
+import { useState } from 'react';
 import { faCalendarDays, faMapMarkedAlt, faPhone, faUserFriends, faIdCard, faUser, faHouse, faLocationArrow, faNoteSticky, faBriefcase } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import './AddPaciente.css';
 import { useAvisos } from '../Avisos/Avisos';
 import { formatarCPF, formatarTelefone, pacienteVazio } from '../../utils/paciente';
+
+const OPCOES_SEXO = ['Feminino', 'Masculino'];
 
 const FormularioPaciente = ({ titulo, subtitulo, inicial = pacienteVazio(), textoEnviar, onEnviar, acaoExtra }) => {
   const { avisarErro } = useAvisos();
@@ -23,7 +25,7 @@ const FormularioPaciente = ({ titulo, subtitulo, inicial = pacienteVazio(), text
   const [enderecoPessoal, setEnderecoPessoal] = useState(inicial.enderecoPessoal);
   const [enderecoTrabalho, setEnderecoTrabalho] = useState(inicial.enderecoTrabalho);
 
-  const buscarEnderecoPorCep = useCallback(async (cep, tipoEndereco) => {
+  const buscarEnderecoPorCep = async (cep, tipoEndereco) => {
     const cepLimpo = cep.replace(/\D/g, '');
 
     if (cepLimpo.length !== 8) {
@@ -56,21 +58,16 @@ const FormularioPaciente = ({ titulo, subtitulo, inicial = pacienteVazio(), text
     } catch (error) {
       avisarErro('Erro ao buscar o CEP. Verifique sua conexão ou o formato do CEP.');
     }
-  }, [avisarErro]);
+  };
 
-  useEffect(() => {
-    const cepLimpo = enderecoPessoal.cep.replace(/\D/g, '');
-    if (cepLimpo.length === 8) {
-      buscarEnderecoPorCep(enderecoPessoal.cep, 'enderecoPessoal');
+  const alterarCep = (valor, endereco, setEndereco, tipoEndereco) => {
+    setEndereco({ ...endereco, cep: valor });
+    if (valor.replace(/\D/g, '').length === 8) {
+      buscarEnderecoPorCep(valor, tipoEndereco);
     }
-  }, [enderecoPessoal.cep, buscarEnderecoPorCep]);
+  };
 
-  useEffect(() => {
-    const cepLimpo = enderecoTrabalho.cep.replace(/\D/g, '');
-    if (cepLimpo.length === 8) {
-      buscarEnderecoPorCep(enderecoTrabalho.cep, 'enderecoTrabalho');
-    }
-  }, [enderecoTrabalho.cep, buscarEnderecoPorCep]);
+  const sexoPersonalizado = sexo !== '' && !OPCOES_SEXO.includes(sexo);
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -171,7 +168,7 @@ const FormularioPaciente = ({ titulo, subtitulo, inicial = pacienteVazio(), text
               <div className="input-with-icon">
                 <select
                   id="sexo"
-                  value={sexo}
+                  value={sexoPersonalizado ? 'Outro' : sexo}
                   onChange={(e) => setSexo(e.target.value)}
                   required
                 >
@@ -183,7 +180,7 @@ const FormularioPaciente = ({ titulo, subtitulo, inicial = pacienteVazio(), text
               </div>
             </div>
 
-            {sexo === "Outro" && (
+            {sexoPersonalizado && (
               <div className="grupo-form">
                 <label htmlFor="sexo-outro">Especifique</label>
                 <div className="input-with-icon">
@@ -191,7 +188,8 @@ const FormularioPaciente = ({ titulo, subtitulo, inicial = pacienteVazio(), text
                     type="text"
                     id="sexo-outro"
                     placeholder="Digite o gênero"
-                    onChange={(e) => setSexo(e.target.value)}
+                    value={sexo === 'Outro' ? '' : sexo}
+                    onChange={(e) => setSexo(e.target.value || 'Outro')}
                     required
                   />
                 </div>
@@ -365,7 +363,7 @@ const FormularioPaciente = ({ titulo, subtitulo, inicial = pacienteVazio(), text
                   placeholder="12345678"
                   name="cep"
                   value={enderecoPessoal.cep}
-                  onChange={(e) => setEnderecoPessoal({ ...enderecoPessoal, cep: e.target.value })}
+                  onChange={(e) => alterarCep(e.target.value, enderecoPessoal, setEnderecoPessoal, 'enderecoPessoal')}
                   required
                 />
               </div>
@@ -442,7 +440,7 @@ const FormularioPaciente = ({ titulo, subtitulo, inicial = pacienteVazio(), text
                   placeholder="12345678"
                   name="cep"
                   value={enderecoTrabalho.cep}
-                  onChange={(e) => setEnderecoTrabalho({ ...enderecoTrabalho, cep: e.target.value })}
+                  onChange={(e) => alterarCep(e.target.value, enderecoTrabalho, setEnderecoTrabalho, 'enderecoTrabalho')}
                 />
               </div>
             </div>
