@@ -5,7 +5,7 @@
   align-items: flex-start;
   min-height: calc(100vh - var(--altura-barra));
   padding: 40px 20px;
-  background: linear-gradient(135deg, #a259ff, #f76fff, #ff8a00);
+  background: var(--gradiente-fundo);
   font-family: 'Poppins', sans-serif;
 }
 
@@ -23,11 +23,11 @@
 .novoProntuario-header {
   margin-bottom: 30px;
   padding-bottom: 20px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--ardosia-200);
 }
 
 .novoProntuario-header h1 {
-  color: #a755f7;
+  color: var(--roxo-400);
   font-size: 1.8rem;
   font-weight: 600;
   margin: 0 0 8px 0;
@@ -55,7 +55,7 @@
   display: block;
   font-size: 14px;
   font-weight: 500;
-  color: #475569;
+  color: var(--ardosia-600);
   margin-bottom: 8px;
 }
 
@@ -64,12 +64,12 @@
 .novoProntuario-container .form-field textarea {
   width: 100%;
   padding: 12px 16px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--ardosia-300);
   border-radius: 8px;
-  background-color: #f8fafc;
+  background-color: var(--ardosia-50);
   font-size: 16px;
   font-family: 'Poppins', sans-serif;
-  color: #334155;
+  color: var(--ardosia-700);
   transition: border-color 0.2s, box-shadow 0.2s;
   box-sizing: border-box;
 }
@@ -81,13 +81,13 @@
 
 .novoProntuario-container .form-field input::placeholder,
 .novoProntuario-container .form-field textarea::placeholder {
-  color: #94a3b8;
+  color: var(--ardosia-400);
 }
 
 .novoProntuario-container .form-field input:focus,
 .novoProntuario-container .form-field textarea:focus {
   outline: none;
-  border-color: #a755f7;
+  border-color: var(--roxo-400);
   box-shadow: 0 0 0 3px rgba(167, 85, 247, 0.2);
 }
 
@@ -102,7 +102,7 @@
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
-  background: linear-gradient(135deg, #1f1f8b, #5b00d2, #A259FF);
+  background: var(--gradiente-botao);
   color: white;
   margin-top: 10px;
 }

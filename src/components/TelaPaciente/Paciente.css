@@ -5,7 +5,7 @@
 }
 
 .header-pacientes-gradiente {
-  background: linear-gradient(90deg, #6a11cb 0%, #a259ff 50%, #f76fff 100%);
+  background: linear-gradient(90deg, #6a11cb 0%, var(--cor-violeta) 50%, var(--cor-rosa) 100%);
   color: white;
   padding: 2rem 3rem 8rem 3rem; 
 }
@@ -34,7 +34,7 @@
 }
 
 .btn-novo-paciente {
-  background: linear-gradient(135deg, #450ee9 0%, #450ee9 100%);
+  background: linear-gradient(135deg, var(--cor-acao) 0%, var(--cor-acao) 100%);
   color: white;
   border: none;
   border-radius: 10px;
@@ -63,7 +63,7 @@
 
 .stat-card {
   background-color: #fdfdff;
-  border: 1px solid #f0f0f0;
+  border: 1px solid var(--neutro-150);
   border-radius: 15px;
   padding: 1.5rem;
   display: flex;
@@ -73,7 +73,7 @@
 
 .stat-info p {
   margin: 0;
-  color: #6c757d;
+  color: var(--cinza-secundario);
   font-size: 1rem;
 }
 
@@ -87,7 +87,7 @@
 
 .stat-icon {
   font-size: 1.8rem;
-  color: #a259ff;
+  color: var(--cor-violeta);
 }
 
 .filtro-container {
@@ -97,14 +97,14 @@
   padding: 1rem;
   border-radius: 12px;
   margin-bottom: 2rem;
-  border: 1px solid #eee;
+  border: 1px solid var(--neutro-200);
 }
 
 .pagina-pacientes .input-busca, .pagina-pacientes .input-filtro {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: #6c757d;
+  color: var(--cinza-secundario);
   width: 100%;
 }
 
@@ -128,7 +128,7 @@
   border-radius: 15px;
   padding: 1.5rem;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-  border: 1px solid #f0f0f0;
+  border: 1px solid var(--neutro-150);
   display: flex;
   flex-direction: column;
 }
@@ -138,7 +138,7 @@
   align-items: center;
   gap: 1rem;
   margin-bottom: 1rem;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid var(--neutro-150);
   padding-bottom: 1rem;
 }
 
@@ -146,7 +146,7 @@
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #a259ff, #f76fff);
+  background: linear-gradient(135deg, var(--cor-violeta), var(--cor-rosa));
   color: white;
   display: flex;
   align-items: center;
@@ -163,12 +163,12 @@
 .info-pessoal h3 {
   margin: 0;
   font-size: 1.3rem;
-  color: #343a40;
+  color: var(--cinza-grafite);
 }
 
 .info-pessoal p {
   margin: 0;
-  color: #6c757d;
+  color: var(--cinza-secundario);
 }
 
 .card-paciente .status-badge {
@@ -181,11 +181,11 @@
 }
 
 .card-paciente .status-badge.ativo {
-  background-color: #28a745;
+  background-color: var(--cor-sucesso);
 }
 
 .card-paciente .status-badge.inativo {
-  background-color: #6c757d;
+  background-color: var(--cinza-secundario);
 }
 
 .card-body-paciente {
@@ -202,13 +202,13 @@
 }
 
 .card-body-paciente p strong {
-  color: #343a40;
+  color: var(--cinza-grafite);
 }
 
 .card-paciente .card-footer {
   display: flex;
   gap: 1rem;
-  border-top: 1px solid #f0f0f0;
+  border-top: 1px solid var(--neutro-150);
   padding-top: 1rem;
 }
 
@@ -227,9 +227,9 @@
 }
 
 .btn-detalhes {
-  background-color: #f0f0f0;
+  background-color: var(--neutro-150);
   border: 1px solid #e0e0e0;
-  color: #343a40;
+  color: var(--cinza-grafite);
 }
 
 .btn-editar {
@@ -264,4 +264,10 @@
   .lista-pacientes {
     grid-template-columns: 1fr;
   }
+}
+
+.card-paciente .detalhes-paciente {
+  margin-top: 20px;
+  color: var(--cinza-grafite);
+  line-height: 2;
 }

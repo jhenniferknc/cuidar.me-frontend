@@ -71,7 +71,7 @@ const CardPaciente = ({ paciente, atendimentos = [] }) => {
             </div>
 
             {mostrarDetalhes && (
-                <div style={{ marginTop: '20px', color: '#343a40', lineHeight: 2 }}>
+                <div className="detalhes-paciente">
 
                     <p><FontAwesomeIcon icon={faCalendar} /> <strong> Data de Nascimento: </strong>{formatarData(paciente.dataNascimento)}</p>
 

@@ -15,7 +15,7 @@
     align-items: flex-start;
     gap: 0.75rem;
     background-color: white;
-    border-left: 5px solid #a755f7;
+    border-left: 5px solid var(--roxo-400);
     border-radius: 12px;
     padding: 1rem 1rem 1rem 1.1rem;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
@@ -24,11 +24,11 @@
 }
 
 .aviso-sucesso {
-    border-left-color: #28a745;
+    border-left-color: var(--cor-sucesso);
 }
 
 .aviso-erro {
-    border-left-color: #dc3545;
+    border-left-color: var(--cor-perigo);
 }
 
 .aviso-icone {
@@ -37,16 +37,16 @@
 }
 
 .aviso-sucesso .aviso-icone {
-    color: #28a745;
+    color: var(--cor-sucesso);
 }
 
 .aviso-erro .aviso-icone {
-    color: #dc3545;
+    color: var(--cor-perigo);
 }
 
 .aviso-mensagem {
     flex: 1;
-    color: #1f1f8b;
+    color: var(--cor-azul-noite);
     font-size: 0.95rem;
     line-height: 1.4;
 }
@@ -62,7 +62,7 @@
 }
 
 .aviso-fechar:hover {
-    color: #5b00d2;
+    color: var(--cor-roxo);
 }
 
 @keyframes aviso-entrada {
@@ -103,7 +103,7 @@
 }
 
 .confirmacao-mensagem {
-    color: #1f1f8b;
+    color: var(--cor-azul-noite);
     font-size: 1.05rem;
     line-height: 1.5;
     margin-bottom: 1.5rem;
@@ -128,38 +128,38 @@
 
 .confirmacao-voltar {
     background-color: #fff;
-    color: #777;
-    border: 1px solid #ddd;
+    color: var(--neutro-500);
+    border: 1px solid var(--neutro-300);
 }
 
 .confirmacao-voltar:hover {
-    background-color: #f1f1f1;
+    background-color: var(--neutro-100);
 }
 
 .confirmacao-confirmar {
-    background-color: #a755f7;
+    background-color: var(--roxo-400);
     color: white;
-    border: 1px solid #a755f7;
+    border: 1px solid var(--roxo-400);
 }
 
 .confirmacao-confirmar:hover {
-    background-color: #5b00d2;
-    border-color: #5b00d2;
+    background-color: var(--cor-roxo);
+    border-color: var(--cor-roxo);
 }
 
 .confirmacao-perigo {
-    background-color: #dc3545;
-    border-color: #dc3545;
+    background-color: var(--cor-perigo);
+    border-color: var(--cor-perigo);
 }
 
 .confirmacao-perigo:hover {
-    background-color: #b02a37;
-    border-color: #b02a37;
+    background-color: var(--cor-perigo-escuro);
+    border-color: var(--cor-perigo-escuro);
 }
 
 .confirmacao-voltar:focus-visible,
 .confirmacao-confirmar:focus-visible {
-    outline: 3px solid #e9d5ff;
+    outline: 3px solid var(--roxo-200);
     outline-offset: 2px;
 }
 

@@ -4,7 +4,7 @@
   align-items: flex-start;
   min-height: calc(100vh - var(--altura-barra));
   padding: 40px 20px;
-  background: linear-gradient(135deg, #A259FF, #F76FFF, #FF8A00);
+  background: var(--gradiente-fundo);
   font-family: 'Poppins', sans-serif;
 }
 
@@ -20,11 +20,11 @@
 .form-header {
   margin-bottom: 30px;
   padding-bottom: 20px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--ardosia-200);
 }
 
 .form-header h1 {
-  color: #a755f7;
+  color: var(--roxo-400);
   font-size: 1.5rem;
   gap: 0.8rem;
   font-weight: 600;
@@ -47,16 +47,16 @@
   gap: 12px;
   font-size: 1.1rem;
   font-weight: 600;
-  color: #a755f7;
+  color: var(--roxo-400);
   margin: 0 0 24px 0;
   padding-bottom: 0.5rem;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--neutro-200);
 }
 
 .cadastro-paciente .section-title span {
   font-size: 14px;
   font-weight: 400;
-  color: #94a3b8;
+  color: var(--ardosia-400);
 }
 
 .grupo-form {
@@ -67,7 +67,7 @@
   display: block;
   font-size: 14px;
   font-weight: 500;
-  color: #475569;
+  color: var(--ardosia-600);
   margin-bottom: 8px;
 }
 
@@ -80,16 +80,16 @@
   display: block;
   width: 100%;
   padding: 12px 16px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--ardosia-300);
   border-radius: 8px;
-  background-color: #f8fafc;
+  background-color: var(--ardosia-50);
   font-size: 16px;
-  color: #334155;
+  color: var(--ardosia-700);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .grupo-form input::placeholder {
-  color: #94a3b8;
+  color: var(--ardosia-400);
 }
 
 .grupo-form input:focus {
@@ -107,7 +107,7 @@
   left: 16px;
   top: 50%;
   transform: translateY(-50%);
-  color: #94a3b8;
+  color: var(--ardosia-400);
   pointer-events: none;
 }
 
@@ -121,7 +121,7 @@
   gap: 16px;
   margin-top: 30px;
   padding-top: 20px;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--ardosia-200);
 }
 
 .btn-cadastrar-paciente {
@@ -132,7 +132,7 @@
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
-  background-color: #450ee9;
+  background-color: var(--cor-acao);
   color: white;
 }
 
@@ -149,12 +149,12 @@
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
-  background-color: #dc3545;
+  background-color: var(--cor-perigo);
   color: white;
 }
 
 .btn-excluir-paciente:hover {
-  background-color: #b02a37;
+  background-color: var(--cor-perigo-escuro);
 }
 
 .btn-voltar {
@@ -165,11 +165,11 @@
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
-  background-color: #450ee9;
+  background-color: var(--cor-acao);
   color: white;
 }
 
 .btn-voltar:hover {
   background-color: #0284c7;
-  border-color: #94a3b8;
+  border-color: var(--ardosia-400);
 }

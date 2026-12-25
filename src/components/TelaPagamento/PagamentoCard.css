@@ -24,7 +24,7 @@
 .patient-name { 
     font-size: 1.1rem; 
     font-weight: 600; 
-    color: #333; 
+    color: var(--neutro-800); 
 }
 .pagamento-card-item .status-badge { 
     display: flex; 
@@ -57,7 +57,7 @@
 }
 .payment-method { 
     font-size: 1rem; 
-    color: #6b7280; 
+    color: var(--cinza-500); 
 }
 .actions-section { 
     display: flex; 
@@ -69,9 +69,9 @@
     align-items: center; 
     gap: 8px; 
     padding: 10px 18px; 
-    background-color: #f3f4f6; 
-    border: 1px solid #e5e7eb; 
-    color: #4b5563; 
+    background-color: var(--cinza-100); 
+    border: 1px solid var(--cinza-200); 
+    color: var(--cinza-600); 
     font-size: 0.9rem; 
     font-weight: 500; 
     border-radius: 10px; 
@@ -79,11 +79,11 @@
     transition: background-color 0.2s; 
 }
 .action-button:hover { 
-    background-color: #e5e7eb; 
+    background-color: var(--cinza-200); 
 }
 
 .action-button-excluir {
-    color: #dc3545;
+    color: var(--cor-perigo);
 }
 
 .action-button-excluir:hover {
@@ -96,7 +96,7 @@
 }
 
 .action-button:disabled:hover {
-    background-color: #f3f4f6;
+    background-color: var(--cinza-100);
 }
 
 @media (max-width: 600px) {

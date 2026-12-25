@@ -4,7 +4,7 @@
 
 .recibo-documento {
     font-family: 'Poppins', sans-serif;
-    color: #1f2937;
+    color: var(--cinza-800);
     padding: 48px;
     max-width: 720px;
     margin: 0 auto;
@@ -15,18 +15,18 @@
     justify-content: space-between;
     align-items: center;
     padding-bottom: 16px;
-    border-bottom: 2px solid #a26cfc;
+    border-bottom: 2px solid var(--cor-lavanda);
 }
 
 .recibo-marca {
     font-size: 22px;
     font-weight: 700;
-    color: #5b00d2;
+    color: var(--cor-roxo);
 }
 
 .recibo-numero {
     font-size: 14px;
-    color: #6b7280;
+    color: var(--cinza-500);
 }
 
 .recibo-titulo {
@@ -40,7 +40,7 @@
     font-size: 32px;
     font-weight: 700;
     text-align: center;
-    color: #5b00d2;
+    color: var(--cor-roxo);
     margin: 0 0 40px;
 }
 
@@ -55,7 +55,7 @@
     display: inline-block;
     width: 280px;
     max-width: 100%;
-    border-bottom: 1px solid #1f2937;
+    border-bottom: 1px solid var(--cinza-800);
     vertical-align: baseline;
 }
 
@@ -71,16 +71,16 @@
     align-items: center;
     gap: 4px;
     font-size: 14px;
-    color: #4b5563;
+    color: var(--cinza-600);
 }
 
 .recibo-assinatura strong {
     font-size: 16px;
-    color: #1f2937;
+    color: var(--cinza-800);
 }
 
 .recibo-linha {
     width: 320px;
-    border-top: 1px solid #1f2937;
+    border-top: 1px solid var(--cinza-800);
     margin-bottom: 8px;
 }

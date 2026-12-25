@@ -23,7 +23,7 @@
 }
 
 .conteudo h1 {
-    background: linear-gradient(135deg, #5b00d2, #A259FF);
+    background: var(--gradiente-roxo);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -51,13 +51,13 @@
 }
 
 .pagina-logincadastro-container .form-group input:focus {
-    border-bottom: 2px solid #5b00d2;
+    border-bottom: 2px solid var(--cor-roxo);
 }
 
 .regra-senha {
     margin-top: -8px;
     font-size: 12px;
-    color: #6b7280;
+    color: var(--cinza-500);
 }
 
 .form-options {
@@ -69,7 +69,7 @@
 }
 
 .form-options a {
-    background: linear-gradient(135deg, #1f1f8b, #5b00d2, #A259FF);
+    background: var(--gradiente-botao);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -80,7 +80,7 @@
 
 .btn-submit {
     padding: 10px 40px;
-    background: linear-gradient(135deg, #1f1f8b, #5b00d2, #A259FF);
+    background: var(--gradiente-botao);
     color: #fff;
     border: none;
     border-radius: 20px;
@@ -97,7 +97,7 @@
 
 .right {
     flex: 1;
-    background: linear-gradient(135deg, #A259FF, #F76FFF, #FF8A00);
+    background: var(--gradiente-fundo);
     display: flex;
     justify-content: center;
     align-items: center;

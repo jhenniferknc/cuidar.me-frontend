@@ -91,6 +91,10 @@ src/
 
 Os testes ficam ao lado de cada tela (`*.test.jsx`) e simulam a API, então rodam sem o backend. Eles cobrem os fluxos de cadastrar e editar paciente, agendar consulta (com a confirmação por WhatsApp), registrar pagamento e criar e editar prontuário.
 
+## Cores
+
+As cores do app ficam como variáveis no `:root` de `src/index.css`: as da marca (`--cor-roxo`, `--cor-violeta`, `--cor-rosa`, `--cor-laranja`…), os tons de roxo, as cores de estado (`--cor-sucesso`, `--cor-perigo`…), os cinzas e os gradientes (`--gradiente-botao`, `--gradiente-fundo`, `--gradiente-roxo`). Nos CSS das telas, use `var(--nome)` em vez de escrever o código da cor.
+
 ## Limitações conhecidas
 
 Dependem de mudanças no backend:

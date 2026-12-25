@@ -4,7 +4,7 @@
   align-items: center;
   min-height: calc(100vh - var(--altura-barra));
   padding: 20px;
-  background: linear-gradient(135deg, #A259FF, #F76FFF, #FF8A00);
+  background: var(--gradiente-fundo);
   font-family: 'Poppins', sans-serif;
 }
 
@@ -25,7 +25,7 @@
   width: 100px;
   height: 100px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #e892d8 0%, #a26cfc 100%);
+  background: linear-gradient(135deg, #e892d8 0%, var(--cor-lavanda) 100%);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -39,7 +39,7 @@
 .perfil-title {
   font-size: 28px;
   font-weight: 600;
-  color: #5b00d2;
+  color: var(--cor-roxo);
   margin: 0;
 }
 
@@ -75,7 +75,7 @@
   border-radius: 12px;
   padding: 14px 18px;
   font-size: 16px;
-  color: #334155;
+  color: var(--ardosia-700);
 }
 
 .edit-profile-button {
@@ -106,13 +106,13 @@
 .perfil-input {
   width: 100%;
   box-sizing: border-box;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--ardosia-200);
   font-family: inherit;
   outline: none;
 }
 
 .perfil-input:focus {
-  border-color: #a26cfc;
+  border-color: var(--cor-lavanda);
   box-shadow: 0 0 0 3px rgba(162, 108, 252, 0.15);
 }
 
@@ -125,10 +125,10 @@
 .perfil-cancelar-button {
   flex: 1;
   padding: 16px;
-  border: 1px solid #a26cfc;
+  border: 1px solid var(--cor-lavanda);
   border-radius: 12px;
   background: #ffffff;
-  color: #5b00d2;
+  color: var(--cor-roxo);
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;

@@ -71,7 +71,7 @@
   padding: 12px 25px;
   border: none;
   border-radius: 10px;
-  background: linear-gradient(135deg, #1f1f8b, #5b00d2, #A259FF);
+  background: var(--gradiente-botao);
   color: white;
   font-size: 1rem;
   font-weight: 500;
@@ -89,11 +89,11 @@
   align-items: center;
   justify-content: center;
   padding: 12px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--neutro-300);
   border-radius: 10px;
   background-color: #f8f9fa;
   cursor: pointer;
-  color: #555;
+  color: var(--neutro-600);
   transition: all 0.3s ease;
 }
 
@@ -125,24 +125,24 @@
 .template-campo label {
   font-size: 0.9rem;
   font-weight: 600;
-  color: #555;
+  color: var(--neutro-600);
 }
 
 .template-campo select {
   width: 100%;
   padding: 12px 14px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--neutro-300);
   border-radius: 10px;
   background-color: #f8f9fa;
   font-size: 0.95rem;
   font-family: inherit;
-  color: #333;
+  color: var(--neutro-800);
   cursor: pointer;
 }
 
 .template-campo select:focus {
   outline: none;
-  border-color: #A259FF;
+  border-color: var(--cor-violeta);
   box-shadow: 0 0 0 3px rgba(162, 89, 255, 0.15);
 }
 
@@ -155,10 +155,10 @@
 
 .botao-cancelar-template {
   padding: 12px 20px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--neutro-300);
   border-radius: 10px;
   background-color: #fff;
-  color: #555;
+  color: var(--neutro-600);
   font-size: 1rem;
   font-weight: 500;
   cursor: pointer;
@@ -166,7 +166,7 @@
 }
 
 .botao-cancelar-template:hover {
-  background-color: #f1f1f1;
+  background-color: var(--neutro-100);
 }
 
 @media (max-width: 992px) {

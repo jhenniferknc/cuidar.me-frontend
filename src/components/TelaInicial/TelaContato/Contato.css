@@ -16,14 +16,14 @@
     margin-top: 1px;
     font-size: 3rem;
     margin-bottom: 1rem;
-    text-shadow: #333 1px 1px 1px;
+    text-shadow: var(--neutro-800) 1px 1px 1px;
 }
 
 .texto-contato p {
     color: white;
     font-size: 1.2rem;
     margin-bottom: 2rem;
-    text-shadow: #333 0.5px 0.5px 0.5px;
+    text-shadow: var(--neutro-800) 0.5px 0.5px 0.5px;
 }
 
 .icone {
@@ -36,17 +36,17 @@
 .imagem-contato img {
     width: clamp(280px, 28vw, 440px);
     max-width: 100%;
-    filter: drop-shadow(0 0 5px #A259FF) drop-shadow(0 0 5px #F76FFF);
+    filter: drop-shadow(0 0 5px var(--cor-violeta)) drop-shadow(0 0 5px var(--cor-rosa));
     animation: brilho 2s ease-in-out infinite alternate;
 }
 
 @keyframes brilho {
     from {
-        filter: drop-shadow(0 0 5px #A259FF) drop-shadow(0 0 5px #F76FFF);
+        filter: drop-shadow(0 0 5px var(--cor-violeta)) drop-shadow(0 0 5px var(--cor-rosa));
     }
 
     to {
-        filter: drop-shadow(0 0 5px #FF8A00) drop-shadow(0 0 5px #FFC837);
+        filter: drop-shadow(0 0 5px var(--cor-laranja)) drop-shadow(0 0 5px var(--cor-destaque));
     }
 }
 
