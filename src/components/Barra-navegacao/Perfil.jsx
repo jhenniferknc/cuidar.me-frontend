@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faUser, faEnvelope, faPencilAlt, faLock, faKey } from '@fortawesome/free-solid-svg-icons';
 import './Perfil.css';
 import api from '../../services/api';
-import { obterPsicologoLogado, iniciarSessao } from '../../services/sessao';
+import { obterPsicologoLogado, atualizarSessao } from '../../services/sessao';
 import { SENHA_VALIDA } from '../../utils/senha';
 import { useAvisos } from '../Avisos/Avisos';
 
@@ -56,7 +56,7 @@ const Perfil = () => {
                 email: form.email.trim(),
                 senha: form.novaSenha || form.senhaAtual,
             });
-            iniciarSessao(response.data);
+            atualizarSessao(response.data);
             setPsicologo(response.data);
             setEditando(false);
             avisarSucesso('Perfil atualizado com sucesso!');

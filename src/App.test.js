@@ -6,6 +6,10 @@ jest.mock('./services/api', () => ({
   default: { get: () => Promise.resolve({ data: [] }) },
 }));
 
+const entrarComoAna = () => {
+  localStorage.setItem('psicologo', JSON.stringify({ lookupId: '1', nome: 'Ana Teste', email: 'ana@exemplo.com', token: 'token-da-ana' }));
+};
+
 afterEach(() => {
   localStorage.clear();
   window.history.pushState({}, '', '/');
@@ -38,7 +42,7 @@ test('mostra a página não encontrada em endereço inexistente', () => {
 });
 
 test('na página não encontrada, quem está logado volta para o início', () => {
-  localStorage.setItem('psicologo', JSON.stringify({ lookupId: '1', nome: 'Ana Teste', email: 'ana@exemplo.com' }));
+  entrarComoAna();
   window.history.pushState({}, '', '/pacientes');
 
   render(<App />);
@@ -47,7 +51,7 @@ test('na página não encontrada, quem está logado volta para o início', () =>
 });
 
 test.each(['/login', '/cadastro'])('quem está logado e abre %s vai para o início', async (rota) => {
-  localStorage.setItem('psicologo', JSON.stringify({ lookupId: '1', nome: 'Ana Teste', email: 'ana@exemplo.com' }));
+  entrarComoAna();
   window.history.pushState({}, '', rota);
 
   render(<App />);
@@ -55,4 +59,29 @@ test.each(['/login', '/cadastro'])('quem está logado e abre %s vai para o iníc
   expect(window.location.pathname).toBe('/principal');
   expect(screen.getByRole('heading', { name: 'Bem-vindo(a), Ana!' })).toBeInTheDocument();
   expect(await screen.findByText('Nenhuma consulta agendada.')).toBeInTheDocument();
+});
+
+test('sessão antiga, sem token, precisa entrar de novo', () => {
+  localStorage.setItem('psicologo', JSON.stringify({ lookupId: '1', nome: 'Ana Teste', email: 'ana@exemplo.com' }));
+  window.history.pushState({}, '', '/principal');
+
+  render(<App />);
+
+  expect(window.location.pathname).toBe('/login');
+});
+
+test('avisa no login quando a sessão expirou', () => {
+  window.history.pushState({}, '', '/login?sessao=expirada');
+
+  render(<App />);
+
+  expect(screen.getByRole('status')).toHaveTextContent('Sua sessão expirou. Entre de novo para continuar.');
+});
+
+test('o login comum não mostra o aviso de sessão expirada', () => {
+  window.history.pushState({}, '', '/login');
+
+  render(<App />);
+
+  expect(screen.queryByText(/sua sessão expirou/i)).not.toBeInTheDocument();
 });

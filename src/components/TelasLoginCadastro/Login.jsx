@@ -1,7 +1,7 @@
 import './LoginCadastro.css';
 import api from '../../services/api';
 import { iniciarSessao } from '../../services/sessao';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import logonome from '../../assets/logonome.webp';
 import { useState } from 'react';
 import { useAvisos } from '../Avisos/Avisos';
@@ -9,6 +9,8 @@ import { useAvisos } from '../Avisos/Avisos';
 const Login = () => {
     const { avisarErro } = useAvisos();
     const navigate = useNavigate();
+    const [parametros] = useSearchParams();
+    const sessaoExpirada = parametros.get('sessao') === 'expirada';
     const [email, setEmail] = useState('');
     const [senha, setSenha] = useState('');
 
@@ -33,6 +35,11 @@ const Login = () => {
                 <h1>Login</h1>
 
                 <form className="form-group" onSubmit={handleLogin}>
+                    {sessaoExpirada && (
+                        <p className="aviso-sessao" role="status">
+                            Sua sessão expirou. Entre de novo para continuar.
+                        </p>
+                    )}
                     <input
                         type="text"
                         placeholder="E-mail"

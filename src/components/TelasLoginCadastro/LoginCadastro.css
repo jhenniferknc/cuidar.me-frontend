@@ -54,6 +54,16 @@
     border-bottom: 2px solid var(--cor-roxo);
 }
 
+.pagina-logincadastro-container .aviso-sessao {
+    margin: 0;
+    padding: 10px 12px;
+    border-left: 4px solid var(--cor-roxo);
+    border-radius: 6px;
+    background-color: var(--roxo-50);
+    color: var(--cor-azul-noite);
+    font-size: 14px;
+}
+
 .regra-senha {
     margin-top: -8px;
     font-size: 12px;
