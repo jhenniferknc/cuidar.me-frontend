@@ -81,19 +81,28 @@ const ProntuarioList = ({ busca }) => {
             {pacientesFiltrados.length > 0 ? (
                 pacientesFiltrados.map((paciente) => (
                     <div key={paciente.lookupId} className="paciente-card">
-                        <div className="paciente-card-header" onClick={() => toggleProntuarios(paciente.lookupId)}>
-                            <div className="paciente-info">
-                                <h3>{paciente.nome}</h3>
-                                <span>{paciente.prontuarios.length} registro(s)</span>
-                            </div>
-                            <FontAwesomeIcon 
-                                icon={faChevronDown} 
-                                className={`toggle-icon ${pacienteAbertoId === paciente.lookupId ? 'aberto' : ''}`} 
-                            />
-                        </div>
+                        <h3 className="paciente-card-titulo">
+                            <button
+                                type="button"
+                                className="paciente-card-header"
+                                aria-expanded={pacienteAbertoId === paciente.lookupId}
+                                aria-controls={`prontuarios-${paciente.lookupId}`}
+                                onClick={() => toggleProntuarios(paciente.lookupId)}
+                            >
+                                <span className="paciente-info">
+                                    <span className="paciente-nome">{paciente.nome}</span>
+                                    <span className="paciente-registros">{paciente.prontuarios.length} registro(s)</span>
+                                </span>
+                                <FontAwesomeIcon
+                                    icon={faChevronDown}
+                                    aria-hidden="true"
+                                    className={`toggle-icon ${pacienteAbertoId === paciente.lookupId ? 'aberto' : ''}`}
+                                />
+                            </button>
+                        </h3>
 
                         {pacienteAbertoId === paciente.lookupId && (
-                            <div className="prontuarios-lista">
+                            <div className="prontuarios-lista" id={`prontuarios-${paciente.lookupId}`}>
                                 {paciente.prontuarios.length > 0 ? (
                                     paciente.prontuarios.map(prontuario => (
                                         <div key={prontuario.lookupId} className="prontuario-item">
@@ -110,7 +119,9 @@ const ProntuarioList = ({ busca }) => {
                                             </div>
                                             <div className="prontuario-item-acoes">
                                                 <button
+                                                    type="button"
                                                     className="btn-ver-detalhes"
+                                                    aria-expanded={prontuarioAbertoId === prontuario.lookupId}
                                                     onClick={() => toggleDetalhesProntuario(prontuario.lookupId)}
                                                 >
                                                     {prontuarioAbertoId === prontuario.lookupId ? 'Ocultar Detalhes' : 'Ver Detalhes'}
