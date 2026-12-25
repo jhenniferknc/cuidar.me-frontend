@@ -85,8 +85,11 @@ src/
 ├── services/
 │   ├── api.js               cliente Axios apontando para a API
 │   └── sessao.js            psicólogo logado (guardado no localStorage)
+├── testes/                  ajudantes dos testes de tela (rotas, avisos e API simulada)
 └── utils/                   formatação, regras de consultas, lembretes e impressão
 ```
+
+Os testes ficam ao lado de cada tela (`*.test.jsx`) e simulam a API, então rodam sem o backend. Eles cobrem os fluxos de cadastrar e editar paciente, agendar consulta (com a confirmação por WhatsApp), registrar pagamento e criar e editar prontuário.
 
 ## Limitações conhecidas
 
