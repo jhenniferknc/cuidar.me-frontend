@@ -1,5 +1,7 @@
 # Cuidar.me — Front-end
 
+[![CI](https://github.com/jhenniferknc/cuidar.me-frontend/actions/workflows/ci.yml/badge.svg)](https://github.com/jhenniferknc/cuidar.me-frontend/actions/workflows/ci.yml)
+
 Interface web do Cuidar.me, sistema de gestão para consultórios de psicologia. O psicólogo cadastra pacientes, agenda e acompanha consultas, registra prontuários e pagamentos, emite recibos e gera declarações.
 
 Este front consome a API do [cuidarme-springboot](https://github.com/jhenniferknc/cuidarme-springboot).
@@ -90,6 +92,8 @@ src/
 ```
 
 Os testes ficam ao lado de cada tela (`*.test.jsx`) e simulam a API, então rodam sem o backend. Eles cobrem os fluxos de cadastrar e editar paciente, agendar consulta (com a confirmação por WhatsApp), registrar pagamento e criar e editar prontuário.
+
+A cada push na `main` e a cada pull request, o GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) roda os testes e o build.
 
 ## Cores
 
