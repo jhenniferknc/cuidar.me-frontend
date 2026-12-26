@@ -1,10 +1,8 @@
 .consultas-container {
     background-color: white;
-    padding: 2.5rem;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
     border-radius: 16px;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-    max-width: 900px;
-    margin: 40px auto;
     font-family: 'Poppins', sans-serif;
 }
 

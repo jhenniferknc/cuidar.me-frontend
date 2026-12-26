@@ -138,9 +138,9 @@ const ConsultasAgendadas = () => {
 
     return (
         <div className="consultas-container">
-            <h1 className="main-titulo">
+            <h2 className="main-titulo">
                 <FontAwesomeIcon icon={faCalendar} /> Consultas Agendadas
-            </h1>
+            </h2>
 
             {carregando && <MensagemLista>Carregando consultas...</MensagemLista>}
             {!carregando && falhou && <MensagemLista>Não foi possível carregar as consultas.</MensagemLista>}

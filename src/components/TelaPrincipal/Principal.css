@@ -1,88 +1,19 @@
-.principal {
-  padding: 0;
-  min-height: calc(100vh - var(--altura-barra));
-  display: flex;
-  align-items: center;
-}
-
-.principal .main {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  box-sizing: border-box;
-}
-
 .principal .card-container {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
 }
 
 .principal .card {
-  width: auto;
-  min-height: 320px;
-  box-sizing: border-box;
-}
-
-@media (max-width: 900px) {
-  .principal .card-container {
-    grid-template-columns: 1fr;
-  }
-
-  .principal .card {
-    min-height: 0;
-  }
-
-  .principal .main {
-    padding: 24px 16px;
-  }
-
-  .principal .main h1 {
-    font-size: 36px;
-  }
-}
-
-.main {
-  padding: 40px;
-  text-align: center;
-}
-
-.main h1 {
-  font-size: 50px;
-  margin-bottom: 10px;
-  color: var(--cor-lavanda-clara);
-  text-shadow: var(--neutro-800) 1px 1px 1px;
-  /*background: var(--gradiente-botao);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  color: transparent;*/
-}
-
-.main p {
-  font-size: 20px;
-  margin-bottom: 30px;
-  color: var(--cor-lavanda-clara);
-  text-shadow: var(--neutro-800) 1px 1px 1px;
-}
-
-.card-container {
-  display: flex;
-  justify-content: space-around;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-.card {
   background-color: var(--cor-lavanda-clara);
   border-radius: 20px;
   padding: 20px;
-  width: 280px;
+  min-height: 320px;
   box-shadow: 10px 10px 10px rgba(0, 0, 0, 0.1);
   text-align: left;
 }
 
-.card h2 {
+.principal .card h2 {
   margin-bottom: 16px;
   background: var(--gradiente-roxo);
   -webkit-background-clip: text;
@@ -91,10 +22,9 @@
   color: transparent;
 }
 
-.consulta,
-.nota,
-.resumo-pacientes {
-  background-color: #ddc6ff;
+.principal .consulta,
+.principal .nota,
+.principal .resumo-pacientes {
   border-radius: 15px;
   padding: 12px;
   background: var(--gradiente-roxo);
@@ -105,16 +35,23 @@
   box-shadow: 5px 5px 10px 3px rgba(100, 70, 200, 0.2);
 }
 
-.data-horario {
+.principal .data-horario {
   margin-top: 8px;
   font-weight: 500;
 }
-.consulta + .consulta,
-.nota + .nota,
-.resumo-pacientes + .resumo-pacientes {
+
+.principal .consulta + .consulta,
+.principal .nota + .nota,
+.principal .resumo-pacientes + .resumo-pacientes {
   margin-top: 12px;
 }
 
-.icone-data {
+.principal .icone-data {
   color: var(--cor-roxo);
+}
+
+@media (max-width: 900px) {
+  .principal .card {
+    min-height: 0;
+  }
 }

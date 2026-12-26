@@ -87,10 +87,10 @@ const NovoAgendamento = ({ onAgendado }) => {
 
     return (
         <div className='form-container'>
-            <h1 className='form-titulo'>
+            <h2 className='form-titulo'>
                 <FontAwesomeIcon icon={faCalendar} />
                 Agendamento de Consulta
-            </h1>
+            </h2>
 
             <form onSubmit={handleSubmit}>
                 <section className="form-section">

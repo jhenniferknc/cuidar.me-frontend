@@ -1,0 +1,131 @@
+.pagina {
+  width: 100%;
+  max-width: calc(var(--largura-conteudo) + 2 * var(--margem-pagina));
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 2.5rem) var(--margem-pagina) 3rem;
+}
+
+.pagina-cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 1.75rem;
+  color: white;
+}
+
+.pagina-titulo {
+  font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  text-shadow: 0 2px 8px rgba(31, 31, 139, 0.25);
+}
+
+.pagina-subtitulo {
+  margin-top: 0.35rem;
+  font-size: clamp(0.95rem, 0.9rem + 0.3vw, 1.1rem);
+  opacity: 0.95;
+}
+
+.pagina-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.botao-pagina {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.4rem;
+  background-color: white;
+  color: var(--roxo-600);
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(31, 31, 139, 0.18);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.botao-pagina:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(31, 31, 139, 0.22);
+}
+
+.botao-pagina:focus-visible,
+.aba:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
+}
+
+.abas {
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  margin-bottom: 1.5rem;
+  background-color: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 12px;
+}
+
+.aba {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  background-color: transparent;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.aba:not(.ativa):hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.aba.ativa {
+  background-color: white;
+  color: var(--roxo-600);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.cartao-pagina {
+  background-color: white;
+  border-radius: 20px;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  box-shadow: 0 10px 30px rgba(31, 31, 139, 0.12);
+}
+
+@media (max-width: 600px) {
+  .pagina-acoes,
+  .botao-pagina {
+    width: 100%;
+  }
+
+  .abas {
+    display: flex;
+  }
+
+  .aba {
+    padding: 0.6rem 0.5rem;
+    font-size: 0.95rem;
+    white-space: normal;
+  }
+
+  .aba svg {
+    display: none;
+  }
+}

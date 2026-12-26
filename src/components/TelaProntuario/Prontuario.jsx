@@ -5,19 +5,32 @@ import { faSearch, faCalendar, faPlus, faRectangleList} from '@fortawesome/free-
 import { NavLink } from 'react-router-dom';
 import ProntuarioList from './ProntuarioList'; 
 import ModelosDeclaracoes from './ModelosDeclaracoes';
+import Pagina, { Abas } from '../Pagina/Pagina';
+
+const ABAS = [
+    { id: 'prontuarios', rotulo: 'Prontuários', icone: faCalendar },
+    { id: 'modelosDeclaracoes', rotulo: 'Modelos e Declarações', icone: faRectangleList },
+];
 
 const Prontuario = () => {
     const [busca, setBusca] = useState("");
     const [abaAtiva, setAbaAtiva] = useState('prontuarios'); 
 
     return(
-        <div className="prontuario-container">
-            <div className="prontuario-header">
-                <h1 className="prontuario-titulo">Prontuários</h1>
-                <p className="prontuario-subtitulo">Gerencie prontuários de pacientes e gere declarações profissionais</p>
-            </div>
-            <div className="action-bar">
-                {abaAtiva === 'prontuarios' && (
+        <Pagina
+            className="prontuario-container"
+            titulo="Prontuários"
+            subtitulo="Gerencie prontuários de pacientes e gere declarações profissionais"
+            acoes={
+                <NavLink to='/novoProntuario' className="botao-pagina">
+                    <FontAwesomeIcon icon={faPlus} /> Novo prontuário
+                </NavLink>
+            }
+        >
+            <Abas abas={ABAS} ativa={abaAtiva} onMudar={setAbaAtiva} />
+
+            {abaAtiva === 'prontuarios' && (
+                <>
                     <div className="search-wrapper">
                         <FontAwesomeIcon icon={faSearch} className="search-icon" />
                         <input
@@ -28,27 +41,11 @@ const Prontuario = () => {
                             onChange={(e) => setBusca(e.target.value)}
                         />
                     </div>
-                )}
-                <NavLink to='/novoProntuario' className="btn-novo-prontuario">
-                    <FontAwesomeIcon icon={faPlus} /> Novo prontuário
-                </NavLink>
-            </div>
-            <div className='header-button-group'>
-                <button onClick={() => setAbaAtiva('prontuarios')} className={`header-button ${abaAtiva === "prontuarios" ? "active" : ""}`}>
-                    <FontAwesomeIcon icon={faCalendar} /> Prontuários
-                </button>
-                <button onClick={() => setAbaAtiva('modelosDeclaracoes')} className={`header-button ${abaAtiva === "modelosDeclaracoes" ? "active" : ""}`}>
-                    <FontAwesomeIcon icon={faRectangleList} /> Modelos e Declarações
-                </button>
-            </div>
-
-            <div className="conteudo-principal-prontuario">
-                 {abaAtiva === 'prontuarios' && 
                     <ProntuarioList busca={busca} />
-                 }
-                {abaAtiva === 'modelosDeclaracoes' && <ModelosDeclaracoes />}
-            </div>        
-        </div>
+                </>
+            )}
+            {abaAtiva === 'modelosDeclaracoes' && <ModelosDeclaracoes />}
+        </Pagina>
     );
 };
 

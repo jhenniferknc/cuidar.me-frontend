@@ -4,13 +4,13 @@ import { obterPsicologoLogado } from '../../services/sessao';
 import { useEffect } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import './Pagamento.css'; 
-import { faCreditCard } from '@fortawesome/free-regular-svg-icons';
 import { faPlus } from '@fortawesome/free-solid-svg-icons';
 import PagamentoCard from './PagamentoCard';
 import NovoPagamento from './NovoPagamento';
 import EditarPagamento from './EditarPagamento';
 import { ERRO_CARREGAR, useAvisos } from '../Avisos/Avisos';
 import MensagemLista from '../MensagemLista/MensagemLista';
+import Pagina from '../Pagina/Pagina';
 
 const Pagamento = () => {
     const { avisarSucesso, avisarErro, confirmar } = useAvisos();
@@ -77,43 +77,41 @@ const Pagamento = () => {
     }
 
     return (
-        <div className="pagamento-container">
-            <div className="pagamento-card">
-                <h1 className="pagamento-titulo">
-                    <FontAwesomeIcon icon={faCreditCard} /> Controle de Pagamentos
-                </h1>
-                <div className="action-bar">
-                    <button className="btn-novo-pagamento" onClick={() => setIsFormVisible(true)}>
-                        <FontAwesomeIcon icon={faPlus} /> Novo pagamento
-                    </button>
-                </div>
-
-                {isFormVisible && <NovoPagamento onClose={() => setIsFormVisible(false)} onPagamentoCriado={handlePagamentoCriado} />}
-                {carregando && <MensagemLista>Carregando pagamentos...</MensagemLista>}
-                {!carregando && falhou && <MensagemLista>Não foi possível carregar os pagamentos.</MensagemLista>}
-                {!carregando && !falhou && pagamentos.length === 0 && (
-                    <MensagemLista>Nenhum pagamento registrado. Use o botão "Novo pagamento" para registrar o primeiro.</MensagemLista>
-                )}
-                <div className="pagamento-list">
-                    {pagamentos.map((pagamento) => (
-                        <Fragment key={pagamento.lookupId}>
-                            <PagamentoCard
+        <Pagina
+            className="pagamento-container"
+            titulo="Pagamentos"
+            subtitulo="Registre e acompanhe os pagamentos das consultas."
+            acoes={
+                <button className="botao-pagina" onClick={() => setIsFormVisible(true)}>
+                    <FontAwesomeIcon icon={faPlus} /> Novo pagamento
+                </button>
+            }
+        >
+            {isFormVisible && <NovoPagamento onClose={() => setIsFormVisible(false)} onPagamentoCriado={handlePagamentoCriado} />}
+            {carregando && <MensagemLista>Carregando pagamentos...</MensagemLista>}
+            {!carregando && falhou && <MensagemLista>Não foi possível carregar os pagamentos.</MensagemLista>}
+            {!carregando && !falhou && pagamentos.length === 0 && (
+                <MensagemLista>Nenhum pagamento registrado. Use o botão "Novo pagamento" para registrar o primeiro.</MensagemLista>
+            )}
+            <div className="pagamento-list">
+                {pagamentos.map((pagamento) => (
+                    <Fragment key={pagamento.lookupId}>
+                        <PagamentoCard
+                            pagamento={pagamento}
+                            onEditar={setEditandoPagamentoId}
+                            onExcluir={handleExcluirPagamento}
+                        />
+                        {editandoPagamentoId === pagamento.lookupId && (
+                            <EditarPagamento
                                 pagamento={pagamento}
-                                onEditar={setEditandoPagamentoId}
-                                onExcluir={handleExcluirPagamento}
+                                onSalvar={handleSalvarEdicao}
+                                onCancelar={() => setEditandoPagamentoId(null)}
                             />
-                            {editandoPagamentoId === pagamento.lookupId && (
-                                <EditarPagamento
-                                    pagamento={pagamento}
-                                    onSalvar={handleSalvarEdicao}
-                                    onCancelar={() => setEditandoPagamentoId(null)}
-                                />
-                            )}
-                        </Fragment>
-                    ))}
-                </div>
+                        )}
+                    </Fragment>
+                ))}
             </div>
-        </div>
+        </Pagina>
     );
 }
 

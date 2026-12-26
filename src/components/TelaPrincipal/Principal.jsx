@@ -7,6 +7,7 @@ import { obterPsicologoLogado } from '../../services/sessao';
 import { agruparPorPaciente, pacienteEstaAtivo, proximasConsultas } from '../../utils/atendimentos';
 import { formatarData, formatarDataPorExtenso, formatarHorario, formatarValor, metodoPagamentoLabel } from '../../utils/formatacao';
 import { ERRO_CARREGAR, useAvisos } from '../Avisos/Avisos';
+import Pagina from '../Pagina/Pagina';
 
 const LIMITE_ITENS = 5;
 
@@ -63,53 +64,52 @@ const Principal = () => {
     .length;
 
   return (
-    <div className="principal">
-      <main className="main">
-        <h1>Bem-vindo(a), {psicologo.nome.split(" ")[0]}!</h1>
-        <p>Veja suas informações e atividades.</p>
-
-        <div className="card-container">
-          <div className="card pacientes">
-            <h2>Pacientes</h2>
-            <div className="resumo-pacientes">
-              <strong>{carregando.pacientes ? '…' : pacientes.length}</strong> {pacientes.length === 1 ? 'paciente cadastrado' : 'pacientes cadastrados'}
-            </div>
-            <div className="resumo-pacientes">
-              <strong>{carregando.pacientes || carregando.atendimentos ? '…' : totalAtivos}</strong> {totalAtivos === 1 ? 'paciente ativo' : 'pacientes ativos'}
-            </div>
+    <Pagina
+      className="principal"
+      titulo={`Bem-vindo(a), ${psicologo.nome.split(" ")[0]}!`}
+      subtitulo="Veja suas informações e atividades."
+    >
+      <div className="card-container">
+        <div className="card pacientes">
+          <h2>Pacientes</h2>
+          <div className="resumo-pacientes">
+            <strong>{carregando.pacientes ? '…' : pacientes.length}</strong> {pacientes.length === 1 ? 'paciente cadastrado' : 'pacientes cadastrados'}
           </div>
-
-          <div className="card consultas">
-            <h2>Próximas consultas</h2>
-            {consultas.length > 0 ? (
-              consultas.map(consulta => (
-                <div className="consulta" key={consulta.lookupId}>
-                  <span>{consulta.pacienteNome} ({consulta.localidade === 'Online' ? 'Online' : 'Presencial'})</span>
-                  <div className="data-horario">
-                    <FontAwesomeIcon icon={faCalendar} className="icone-data" /> {formatarDataPorExtenso(consulta.data)} <strong>{formatarHorario(consulta.data)}</strong>
-                  </div>
-                </div>
-              ))
-            ) : (
-              <div className="consulta">{carregando.atendimentos ? 'Carregando consultas...' : 'Nenhuma consulta agendada.'}</div>
-            )}
-          </div>
-
-          <div className="card notas">
-            <h2>Notas</h2>
-            {pagamentos.length > 0 ? (
-              pagamentos.map(pagamento => (
-                <div className="nota" key={pagamento.lookupId}>
-                  Pagamento de {formatarValor(pagamento.valor)} recebido em {formatarData(pagamento.data)} ({metodoPagamentoLabel[pagamento.metodo] || pagamento.metodo})
-                </div>
-              ))
-            ) : (
-              <div className="nota">{carregando.pagamentos ? 'Carregando pagamentos...' : 'Nenhum pagamento registrado.'}</div>
-            )}
+          <div className="resumo-pacientes">
+            <strong>{carregando.pacientes || carregando.atendimentos ? '…' : totalAtivos}</strong> {totalAtivos === 1 ? 'paciente ativo' : 'pacientes ativos'}
           </div>
         </div>
-      </main>
-    </div>
+
+        <div className="card consultas">
+          <h2>Próximas consultas</h2>
+          {consultas.length > 0 ? (
+            consultas.map(consulta => (
+              <div className="consulta" key={consulta.lookupId}>
+                <span>{consulta.pacienteNome} ({consulta.localidade === 'Online' ? 'Online' : 'Presencial'})</span>
+                <div className="data-horario">
+                  <FontAwesomeIcon icon={faCalendar} className="icone-data" /> {formatarDataPorExtenso(consulta.data)} <strong>{formatarHorario(consulta.data)}</strong>
+                </div>
+              </div>
+            ))
+          ) : (
+            <div className="consulta">{carregando.atendimentos ? 'Carregando consultas...' : 'Nenhuma consulta agendada.'}</div>
+          )}
+        </div>
+
+        <div className="card notas">
+          <h2>Notas</h2>
+          {pagamentos.length > 0 ? (
+            pagamentos.map(pagamento => (
+              <div className="nota" key={pagamento.lookupId}>
+                Pagamento de {formatarValor(pagamento.valor)} recebido em {formatarData(pagamento.data)} ({metodoPagamentoLabel[pagamento.metodo] || pagamento.metodo})
+              </div>
+            ))
+          ) : (
+            <div className="nota">{carregando.pagamentos ? 'Carregando pagamentos...' : 'Nenhum pagamento registrado.'}</div>
+          )}
+        </div>
+      </div>
+    </Pagina>
   );
 };
 

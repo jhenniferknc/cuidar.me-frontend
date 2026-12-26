@@ -9,6 +9,7 @@ import { NavLink } from 'react-router-dom';
 import { agruparPorPaciente, consultasDoDia, pacienteEstaAtivo } from '../../utils/atendimentos';
 import { ERRO_CARREGAR, useAvisos } from '../Avisos/Avisos';
 import MensagemLista from '../MensagemLista/MensagemLista';
+import Pagina from '../Pagina/Pagina';
 
 const Paciente = () => {
     const { avisarErro } = useAvisos();
@@ -66,78 +67,75 @@ const Paciente = () => {
     const contagem = (valor) => (carregando ? '…' : valor);
 
     return (
-        <div className="pagina-pacientes">
-            <header className="header-pacientes-gradiente">
-                <h1>Meus Pacientes</h1>
-                <p>Gerencie e acompanhe seus pacientes.</p>
-                <div className="add-paciente-container">
-                    <NavLink to="/addPaciente" className="btn-novo-paciente">
-                        <FontAwesomeIcon icon={faPlus} /> Novo Paciente
-                    </NavLink>
+        <Pagina
+            className="pagina-pacientes"
+            titulo="Meus Pacientes"
+            subtitulo="Gerencie e acompanhe seus pacientes."
+            acoes={
+                <NavLink to="/addPaciente" className="botao-pagina">
+                    <FontAwesomeIcon icon={faPlus} /> Novo Paciente
+                </NavLink>
+            }
+        >
+            <section className="stats-container">
+                <div className="stat-card">
+                    <div className="stat-info">
+                        <p>Total de Pacientes</p>
+                        <span>{contagem(pacientes.length)}</span>
+                    </div>
+                    <FontAwesomeIcon icon={faUserFriends} className="stat-icon" />
                 </div>
-            </header>
 
-            <main className="conteudo-principal">
-                <section className="stats-container">
-                    <div className="stat-card">
-                        <div className="stat-info">
-                            <p>Total de Pacientes</p>
-                            <span>{contagem(pacientes.length)}</span>
-                        </div>
-                        <FontAwesomeIcon icon={faUserFriends} className="stat-icon" />
+                <div className="stat-card">
+                    <div className="stat-info">
+                        <p>Pacientes Ativos</p>
+                        <span>{contagem(totalAtivos)}</span>
                     </div>
+                    <FontAwesomeIcon icon={faCalendarDay} className="stat-icon" />
+                </div>
 
-                    <div className="stat-card">
-                        <div className="stat-info">
-                            <p>Pacientes Ativos</p>
-                            <span>{contagem(totalAtivos)}</span>
-                        </div>
-                        <FontAwesomeIcon icon={faCalendarDay} className="stat-icon" />
+                <div className="stat-card">
+                    <div className="stat-info">
+                        <p>Consultas Hoje</p>
+                        <span>{contagem(totalConsultasHoje)}</span>
                     </div>
+                    <FontAwesomeIcon icon={faClock} className="stat-icon" />
+                </div>
+            </section>
 
-                    <div className="stat-card">
-                        <div className="stat-info">
-                            <p>Consultas Hoje</p>
-                            <span>{contagem(totalConsultasHoje)}</span>
-                        </div>
-                        <FontAwesomeIcon icon={faClock} className="stat-icon" />
-                    </div>
-                </section>
+            <section className="filtro-container">
+                <div className="input-busca">
+                    <FontAwesomeIcon icon={faSearch} />
+                    <input
+                        type="text"
+                        placeholder="Buscar pacientes"
+                        value={busca}
+                        onChange={(e) => setBusca(e.target.value)}
+                    />
+                </div>
 
-                <section className="filtro-container">
-                    <div className="input-busca">
-                        <FontAwesomeIcon icon={faSearch} />
-                        <input
-                            type="text"
-                            placeholder="Buscar pacientes"
-                            value={busca}
-                            onChange={(e) => setBusca(e.target.value)}
-                        />
-                    </div>
+                <div className="input-filtro">
+                    <FontAwesomeIcon icon={faFilter} />
+                    <select value={statusFiltro} onChange={(e) => setStatusFiltro(e.target.value)}>
+                        <option value="todos">Todos os status</option>
+                        <option value="ativo">Ativo</option>
+                        <option value="inativo">Inativo</option>
+                    </select>
+                </div>
+            </section>
 
-                    <div className="input-filtro">
-                        <FontAwesomeIcon icon={faFilter} />
-                        <select value={statusFiltro} onChange={(e) => setStatusFiltro(e.target.value)}>
-                            <option value="todos">Todos os status</option>
-                            <option value="ativo">Ativo</option>
-                            <option value="inativo">Inativo</option>
-                        </select>
-                    </div>
-                </section>
+            {mensagemLista && <MensagemLista>{mensagemLista}</MensagemLista>}
 
-                {mensagemLista && <MensagemLista>{mensagemLista}</MensagemLista>}
-
-                <section className="lista-pacientes">
-                    {pacientesFiltrados.map(paciente => (
-                        <CardPaciente
-                            key={paciente.lookupId}
-                            paciente={paciente}
-                            atendimentos={atendimentosDoPaciente(paciente)}
-                        />
-                    ))}
-                </section>
-            </main>
-        </div>
+            <section className="lista-pacientes">
+                {pacientesFiltrados.map(paciente => (
+                    <CardPaciente
+                        key={paciente.lookupId}
+                        paciente={paciente}
+                        atendimentos={atendimentosDoPaciente(paciente)}
+                    />
+                ))}
+            </section>
+        </Pagina>
     );
 };
 

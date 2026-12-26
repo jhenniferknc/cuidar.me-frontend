@@ -6,6 +6,7 @@ import api from '../../services/api';
 import { obterPsicologoLogado, atualizarSessao } from '../../services/sessao';
 import { SENHA_VALIDA } from '../../utils/senha';
 import { useAvisos } from '../Avisos/Avisos';
+import Pagina from '../Pagina/Pagina';
 
 
 const Perfil = () => {
@@ -76,15 +77,17 @@ const Perfil = () => {
     };
 
     return (
-        <div className="perfil-background">
+        <Pagina className="perfil-pagina" titulo="Meu perfil" subtitulo="Gerencie suas informações de acesso.">
             <div className="perfil-card">
-                <div className="perfil-avatar">
-                    <span>{psicologo?.nome?.charAt(0)}{psicologo?.nome?.split(' ')[1]?.charAt(0)}</span>
+                <div className="perfil-identidade">
+                    <div className="perfil-avatar">
+                        <span>{psicologo?.nome?.charAt(0)}{psicologo?.nome?.split(' ')[1]?.charAt(0)}</span>
+                    </div>
+                    <div>
+                        <h2 className="perfil-nome">{psicologo?.nome}</h2>
+                        <p className="perfil-email">{psicologo?.email}</p>
+                    </div>
                 </div>
-                <h1 className="perfil-title">Perfil do Usuário</h1>
-                <p className="perfil-subtitle">
-                    Gerencie suas informações
-                </p>
 
                 {editando ? (
                     <form className="perfil-form" onSubmit={handleSalvar}>
@@ -128,30 +131,12 @@ const Perfil = () => {
                         </div>
                     </form>
                 ) : (
-                    <>
-                        <div className="info-section">
-                            <div className="info-field">
-                                <label className="info-label">
-                                    <FontAwesomeIcon icon={faUser} /> Nome Completo
-                                </label>
-                                <div className="info-value">{psicologo?.nome}</div>
-                            </div>
-
-                            <div className="info-field">
-                                <label className="info-label">
-                                    <FontAwesomeIcon icon={faEnvelope} /> E-mail
-                                </label>
-                                <div className="info-value">{psicologo?.email}</div>
-                            </div>
-                        </div>
-
-                        <button className="edit-profile-button" onClick={iniciarEdicao}>
-                            <FontAwesomeIcon icon={faPencilAlt} /> Editar Perfil
-                        </button>
-                    </>
+                    <button className="edit-profile-button perfil-editar" onClick={iniciarEdicao}>
+                        <FontAwesomeIcon icon={faPencilAlt} /> Editar Perfil
+                    </button>
                 )}
             </div>
-        </div>
+        </Pagina>
     );
 };
 
