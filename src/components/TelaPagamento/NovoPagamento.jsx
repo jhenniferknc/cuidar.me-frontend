@@ -3,6 +3,7 @@ import './NovoPagamento.css';
 import api from '../../services/api';
 import { useNavigate } from 'react-router-dom';
 import { useAvisos } from '../Avisos/Avisos';
+import { DICA_VALOR, lerValorEmReais } from '../../utils/pagamento';
 import BuscaPaciente from '../BuscaPaciente/BuscaPaciente';
 
 const NovoPagamento = ({onClose, onPagamentoCriado}) => {
@@ -59,9 +60,9 @@ const NovoPagamento = ({onClose, onPagamentoCriado}) => {
             return;
         }
 
-        const valor = parseFloat(quantia.replace(',', '.'));
-        if (Number.isNaN(valor) || valor <= 0) {
-            avisarErro("Informe um valor válido");
+        const { valor, erro } = lerValorEmReais(quantia);
+        if (erro) {
+            avisarErro(erro);
             return;
         }
 
@@ -137,11 +138,14 @@ const NovoPagamento = ({onClose, onPagamentoCriado}) => {
                             <input
                                 id="quantia"
                                 type="text"
-                                placeholder="0,00"
+                                inputMode="numeric"
+                                placeholder="0"
+                                aria-describedby="quantia-dica"
                                 value={quantia}
                                 onChange={(e) => setQuantia(e.target.value)}
                                 required
                             />
+                            <small id="quantia-dica" className="dica-campo">{DICA_VALOR}</small>
                         </div>
                         <div className="form-group">
                             <label htmlFor="metodo">Método</label>

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import './NovoPagamento.css';
 import { useAvisos } from '../Avisos/Avisos';
+import { DICA_VALOR, lerValorEmReais } from '../../utils/pagamento';
 
 const EditarPagamento = ({ pagamento, onSalvar, onCancelar }) => {
     const { avisarErro } = useAvisos();
@@ -11,9 +12,9 @@ const EditarPagamento = ({ pagamento, onSalvar, onCancelar }) => {
     const handleSubmit = (event) => {
         event.preventDefault();
 
-        const valor = parseFloat(quantia.replace(',', '.'));
-        if (Number.isNaN(valor) || valor <= 0) {
-            avisarErro("Informe um valor válido");
+        const { valor, erro } = lerValorEmReais(quantia);
+        if (erro) {
+            avisarErro(erro);
             return;
         }
 
@@ -35,11 +36,14 @@ const EditarPagamento = ({ pagamento, onSalvar, onCancelar }) => {
                         <input
                             id={`quantia-${pagamento.lookupId}`}
                             type="text"
-                            placeholder="0,00"
+                            inputMode="numeric"
+                            placeholder="0"
+                            aria-describedby={`quantia-dica-${pagamento.lookupId}`}
                             value={quantia}
                             onChange={(e) => setQuantia(e.target.value)}
                             required
                         />
+                        <small id={`quantia-dica-${pagamento.lookupId}`} className="dica-campo">{DICA_VALOR}</small>
                     </div>
                     <div className="form-group">
                         <label htmlFor={`metodo-${pagamento.lookupId}`}>Método</label>

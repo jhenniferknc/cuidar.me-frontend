@@ -63,6 +63,11 @@
     font-family: 'Poppins', sans-serif;
 }
 
+.pagamento-form-card .dica-campo {
+    font-size: 0.8rem;
+    color: var(--cinza-500);
+}
+
 .pagamento-form-card .form-group input:focus,
 .pagamento-form-card .select-wrapper select:focus {
     outline: 2px solid var(--roxo-400);

@@ -58,16 +58,16 @@ test('lista as consultas do paciente, sem as canceladas e da mais recente para a
     ]);
 });
 
-test('registra o pagamento com valor em vírgula e o método escolhido', async () => {
+test('registra o pagamento em reais inteiros e o método escolhido', async () => {
     renderizar();
     await escolherConsulta('a2');
-    preencher('quantia', '150,50');
+    preencher('quantia', '150,00');
     preencher('metodo', 'CARTAO');
     registrar();
 
     await waitFor(() => expect(aoFechar).toHaveBeenCalled());
     expect(api.post).toHaveBeenCalledWith('/atendimentos/cadastrar-pagamento/a2', {
-        valor: 150.5,
+        valor: 150,
         metodo: 'CARTAO',
         status: 'PAGO',
         data: expect.stringMatching(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/),
@@ -75,6 +75,17 @@ test('registra o pagamento com valor em vírgula e o método escolhido', async (
     expect(aoCriar).toHaveBeenCalledWith({ lookupId: 'pg1' });
     expect(api.patch).not.toHaveBeenCalled();
     expect(screen.getByText('Pagamento realizado com sucesso!')).toBeInTheDocument();
+});
+
+test('recusa valor com centavos', async () => {
+    renderizar();
+    await escolherConsulta('a2');
+    preencher('quantia', '150,50');
+    registrar();
+
+    expect(await screen.findByText('Informe o valor em reais inteiros, sem centavos.')).toBeInTheDocument();
+    expect(api.post).not.toHaveBeenCalled();
+    expect(screen.getByLabelText('Valor (R$)')).toHaveAccessibleDescription('Somente reais inteiros, sem centavos.');
 });
 
 test('pagar uma consulta já concluída não mexe na consulta', async () => {
