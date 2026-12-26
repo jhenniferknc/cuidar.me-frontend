@@ -77,18 +77,15 @@ test('registra o pagamento com valor em vírgula e o método escolhido', async (
     expect(screen.getByText('Pagamento realizado com sucesso!')).toBeInTheDocument();
 });
 
-test('devolve o status da consulta já concluída depois de pagar', async () => {
+test('pagar uma consulta já concluída não mexe na consulta', async () => {
     renderizar();
     await escolherConsulta('a1');
     preencher('quantia', '200');
     registrar();
 
     await waitFor(() => expect(aoFechar).toHaveBeenCalled());
-    expect(api.patch).toHaveBeenCalledWith('/atendimentos/atualizar/a1', {
-        data: '2026-12-01T10:00:00',
-        localidade: 'Online',
-        status: 'CONCLUIDO',
-    });
+    expect(api.post).toHaveBeenCalledWith('/atendimentos/cadastrar-pagamento/a1', expect.objectContaining({ valor: 200 }));
+    expect(api.patch).not.toHaveBeenCalled();
 });
 
 test('não registra sem consulta ou com valor inválido', async () => {
@@ -107,9 +104,21 @@ test('não registra sem consulta ou com valor inválido', async () => {
     expect(api.post).not.toHaveBeenCalled();
 });
 
-test('avisa quando o backend recusa o pagamento', async () => {
+test('avisa quando a consulta já tem pagamento', async () => {
     silenciarErrosDoConsole();
     api.post.mockRejectedValue({ response: { status: 409 } });
+    renderizar();
+    await escolherConsulta('a2');
+    preencher('quantia', '150');
+    registrar();
+
+    expect(await screen.findByText('Esta consulta já tem um pagamento registrado.')).toBeInTheDocument();
+    expect(aoFechar).not.toHaveBeenCalled();
+});
+
+test('avisa quando o backend recusa o pagamento', async () => {
+    silenciarErrosDoConsole();
+    api.post.mockRejectedValue({ response: { status: 400 } });
     renderizar();
     await escolherConsulta('a2');
     preencher('quantia', '150');

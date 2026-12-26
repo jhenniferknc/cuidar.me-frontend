@@ -72,22 +72,8 @@ const NovoPagamento = ({onClose, onPagamentoCriado}) => {
             status: 'PAGO'
         };
 
-        const atendimento = atendimentos.find(a => a.lookupId === atendimentoId);
-
         try {
             const response = await api.post(`/atendimentos/cadastrar-pagamento/${atendimentoId}`, novoPagamento);
-
-            if (atendimento && atendimento.status !== 'AGENDADO') {
-                try {
-                    await api.patch(`/atendimentos/atualizar/${atendimentoId}`, {
-                        data: atendimento.data,
-                        localidade: atendimento.localidade,
-                        status: atendimento.status,
-                    });
-                } catch (error) {
-                    console.error("Erro ao restaurar o status da consulta: ", error);
-                }
-            }
 
             avisarSucesso("Pagamento realizado com sucesso!");
 
@@ -102,7 +88,11 @@ const NovoPagamento = ({onClose, onPagamentoCriado}) => {
             }
         } catch (error) {
             console.error("Erro ao registrar pagamento: ", error);
-            avisarErro("Não foi possível realizar o pagamento. Verifique os dados e tente novamente.");
+            if (error.response?.status === 409) {
+                avisarErro("Esta consulta já tem um pagamento registrado.");
+            } else {
+                avisarErro("Não foi possível realizar o pagamento. Verifique os dados e tente novamente.");
+            }
         }
     };
 
