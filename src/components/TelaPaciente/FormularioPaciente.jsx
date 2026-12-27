@@ -5,6 +5,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import './AddPaciente.css';
 import { useAvisos } from '../Avisos/Avisos';
 import { formatarCPF, formatarTelefone, pacienteVazio, validarPaciente } from '../../utils/paciente';
+import Pagina from '../Pagina/Pagina';
 
 const OPCOES_SEXO = ['Feminino', 'Masculino'];
 
@@ -103,13 +104,8 @@ const FormularioPaciente = ({ titulo, subtitulo, inicial = pacienteVazio(), text
   };
 
   return (
-    <div className="cadastro-paciente">
+    <Pagina className="cadastro-paciente" titulo={titulo} subtitulo={subtitulo}>
       <div className="cadastro-card">
-        <div className="form-header">
-          <h1>{titulo}</h1>
-          <p>{subtitulo}</p>
-        </div>
-
         <form onSubmit={handleSubmit}>
           <section className="form-section">
             <h2 className="section-title">
@@ -117,7 +113,7 @@ const FormularioPaciente = ({ titulo, subtitulo, inicial = pacienteVazio(), text
               Dados Pessoais
             </h2>
 
-            <div className="grupo-form">
+            <div className="grupo-form campo-largo">
               <label htmlFor="nome-completo">Nome*</label>
               <div className="input-with-icon">
                 <FontAwesomeIcon icon={faUser} className="input-icon" />
@@ -284,70 +280,72 @@ const FormularioPaciente = ({ titulo, subtitulo, inicial = pacienteVazio(), text
               </div>
             </div>
 
-            <div className="grupo-form">
+            <div className="grupo-form campo-linha">
               <label htmlFor="nome-emergencia">Contato de Emergência</label>
-              <div className="input-with-icon">
-                <FontAwesomeIcon icon={faUser} className="input-icon" />
-                <input
-                  type="text"
-                  id="nome-emergencia"
-                  placeholder="Nome"
-                  value={contatoEmergencia.nome}
-                  onChange={(e) => setContatoEmergencia({
-                    ...contatoEmergencia,
-                    nome: e.target.value
-                  })}
-                />
-              </div>
+              <div className="contato-emergencia-campos">
+                <div className="input-with-icon">
+                  <FontAwesomeIcon icon={faUser} className="input-icon" />
+                  <input
+                    type="text"
+                    id="nome-emergencia"
+                    placeholder="Nome"
+                    value={contatoEmergencia.nome}
+                    onChange={(e) => setContatoEmergencia({
+                      ...contatoEmergencia,
+                      nome: e.target.value
+                    })}
+                  />
+                </div>
 
-              <div className="input-with-icon">
-                <FontAwesomeIcon icon={faPhone} className="input-icon" />
-                <input
-                  type="text"
-                  id="telefone-emergencia"
-                  aria-label="Telefone do contato de emergência"
-                  placeholder="Apenas números"
-                  value={contatoEmergencia.telefone}
-                  onChange={(e) => setContatoEmergencia({
-                    ...contatoEmergencia,
-                    telefone: formatarTelefone(e.target.value)
-                  })}
-                />
-              </div>
+                <div className="input-with-icon">
+                  <FontAwesomeIcon icon={faPhone} className="input-icon" />
+                  <input
+                    type="text"
+                    id="telefone-emergencia"
+                    aria-label="Telefone do contato de emergência"
+                    placeholder="Apenas números"
+                    value={contatoEmergencia.telefone}
+                    onChange={(e) => setContatoEmergencia({
+                      ...contatoEmergencia,
+                      telefone: formatarTelefone(e.target.value)
+                    })}
+                  />
+                </div>
 
-              <div className="input-with-icon">
-                <select
-                  id="parentesco"
-                  aria-label="Parentesco do contato de emergência"
-                  value={contatoEmergencia.parentesco}
-                  onChange={(e) => setContatoEmergencia({
-                    ...contatoEmergencia,
-                    parentesco: e.target.value
-                  })}>
-                  <option value="">Selecione o grau de parentesco</option>
-                  <option value="Pai">Pai</option>
-                  <option value="Mãe">Mãe</option>
-                  <option value="Filho">Filho</option>
-                  <option value="Filha">Filha</option>
-                  <option value="Avô">Avô</option>
-                  <option value="Avó">Avó</option>
-                  <option value="Neto">Neto</option>
-                  <option value="Neta">Neta</option>
-                  <option value="Irmão">Irmão</option>
-                  <option value="Irmã">Irmã</option>
-                  <option value="Tio">Tio</option>
-                  <option value="Tia">Tia</option>
-                  <option value="Sobrinho">Sobrinho</option>
-                  <option value="Sobrinha">Sobrinha</option>
-                  <option value="Primo">Primo</option>
-                  <option value="Prima">Prima</option>
-                  <option value="Cônjuge">Cônjuge</option>
-                  <option value="Outro">Outro</option>
-                </select>
+                <div className="input-with-icon">
+                  <select
+                    id="parentesco"
+                    aria-label="Parentesco do contato de emergência"
+                    value={contatoEmergencia.parentesco}
+                    onChange={(e) => setContatoEmergencia({
+                      ...contatoEmergencia,
+                      parentesco: e.target.value
+                    })}>
+                    <option value="">Selecione o grau de parentesco</option>
+                    <option value="Pai">Pai</option>
+                    <option value="Mãe">Mãe</option>
+                    <option value="Filho">Filho</option>
+                    <option value="Filha">Filha</option>
+                    <option value="Avô">Avô</option>
+                    <option value="Avó">Avó</option>
+                    <option value="Neto">Neto</option>
+                    <option value="Neta">Neta</option>
+                    <option value="Irmão">Irmão</option>
+                    <option value="Irmã">Irmã</option>
+                    <option value="Tio">Tio</option>
+                    <option value="Tia">Tia</option>
+                    <option value="Sobrinho">Sobrinho</option>
+                    <option value="Sobrinha">Sobrinha</option>
+                    <option value="Primo">Primo</option>
+                    <option value="Prima">Prima</option>
+                    <option value="Cônjuge">Cônjuge</option>
+                    <option value="Outro">Outro</option>
+                  </select>
+                </div>
               </div>
             </div>
 
-            <div className="grupo-form">
+            <div className="grupo-form campo-linha">
               <label htmlFor="info-adicionais">Informações Adicionais</label>
               <div className="input-with-icon">
                 <FontAwesomeIcon icon={faNoteSticky} className="input-icon" />
@@ -383,7 +381,7 @@ const FormularioPaciente = ({ titulo, subtitulo, inicial = pacienteVazio(), text
               </div>
             </div>
 
-            <div className="grupo-form">
+            <div className="grupo-form campo-largo">
               <label htmlFor="endereco-rua">Logradouro*</label>
               <div className="input-with-icon">
                 <FontAwesomeIcon icon={faMapMarkedAlt} className="input-icon" />
@@ -459,7 +457,7 @@ const FormularioPaciente = ({ titulo, subtitulo, inicial = pacienteVazio(), text
               </div>
             </div>
 
-            <div className="grupo-form">
+            <div className="grupo-form campo-largo">
               <label htmlFor="trabalho-rua">Logradouro</label>
               <div className="input-with-icon">
                 <FontAwesomeIcon icon={faMapMarkedAlt} className="input-icon" />
@@ -526,7 +524,7 @@ const FormularioPaciente = ({ titulo, subtitulo, inicial = pacienteVazio(), text
           </div>
         </form>
       </div>
-    </div>
+    </Pagina>
   );
 };
 

@@ -139,40 +139,39 @@ const NovoAgendamento = ({ onAgendado }) => {
                                 </select>
                             </div>
                         </div>
-                    </div>
 
-                    <div className="form-field">
-                        <label htmlFor="tipo">Tipo de Atendimento</label>
-                        <div className="input-with-icon">
-                            <select 
-                                id="tipo" 
-                                value={tipo} 
-                                onChange={(e) => setTipo(e.target.value)}
-                                required
-                            >
-                                <option value="">Selecione o tipo</option>
-                                <option value="online">Online</option>
-                                <option value="presencial">Presencial</option>
-                            </select>
-                        </div>
-                    </div>
-                    {tipo === "presencial" && (
                         <div className="form-field">
-                            <label htmlFor="localizacao">Localidade</label>
-                            <select 
-                                id="localizacao"
-                                value={localidade}
-                                onChange={(e) => setLocalidade(e.target.value)}
-                                required
-                            >
-                                <option value="">Selecione o local</option>
-                                <option value="CRAS - Alagoa Grande">CRAS - Alagoa Grande</option>
-                                <option value="CRAS - Nova Cruz">CRAS - Nova Cruz</option>
-                                <option value="Cuidar e Ser - Campina Grande">Cuidar e Ser - Campina Grande</option>
-                            </select>
+                            <label htmlFor="tipo">Tipo de Atendimento</label>
+                            <div className="input-with-icon">
+                                <select 
+                                    id="tipo" 
+                                    value={tipo} 
+                                    onChange={(e) => setTipo(e.target.value)}
+                                    required
+                                >
+                                    <option value="">Selecione o tipo</option>
+                                    <option value="online">Online</option>
+                                    <option value="presencial">Presencial</option>
+                                </select>
+                            </div>
                         </div>
-                    )}
-
+                        {tipo === "presencial" && (
+                            <div className="form-field">
+                                <label htmlFor="localizacao">Localidade</label>
+                                <select 
+                                    id="localizacao"
+                                    value={localidade}
+                                    onChange={(e) => setLocalidade(e.target.value)}
+                                    required
+                                >
+                                    <option value="">Selecione o local</option>
+                                    <option value="CRAS - Alagoa Grande">CRAS - Alagoa Grande</option>
+                                    <option value="CRAS - Nova Cruz">CRAS - Nova Cruz</option>
+                                    <option value="Cuidar e Ser - Campina Grande">Cuidar e Ser - Campina Grande</option>
+                                </select>
+                            </div>
+                        )}
+                    </div>
                 </section>
 
                 <section className="form-section">

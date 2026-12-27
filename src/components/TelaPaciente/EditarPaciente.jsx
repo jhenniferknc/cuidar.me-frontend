@@ -5,6 +5,7 @@ import './AddPaciente.css';
 import { useAvisos } from '../Avisos/Avisos';
 import MensagemLista from '../MensagemLista/MensagemLista';
 import FormularioPaciente from './FormularioPaciente';
+import Pagina from '../Pagina/Pagina';
 import { mensagemErroPaciente, pacienteParaFormulario } from '../../utils/paciente';
 
 const EditarPaciente = () => {
@@ -60,13 +61,11 @@ const EditarPaciente = () => {
 
   if (!paciente) {
     return (
-      <div className="cadastro-paciente">
-        <div className="cadastro-card">
-          <MensagemLista>
-            {falhou ? 'Não foi possível carregar os dados do paciente.' : 'Carregando paciente...'}
-          </MensagemLista>
-        </div>
-      </div>
+      <Pagina className="cadastro-paciente" titulo="Editar informações do Paciente">
+        <MensagemLista>
+          {falhou ? 'Não foi possível carregar os dados do paciente.' : 'Carregando paciente...'}
+        </MensagemLista>
+      </Pagina>
     );
   }
 

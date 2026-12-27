@@ -158,3 +158,46 @@
     color: var(--cinza-600);
     margin-bottom: 0.5rem;
 }
+
+.novo-pagamento-container .pagamento-form-card {
+    max-width: none;
+    padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.novo-pagamento-container form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    align-items: start;
+    gap: 1rem 1.5rem;
+}
+
+.novo-pagamento-container .busca-paciente {
+    grid-column: span 2;
+}
+
+.novo-pagamento-container .form-row {
+    display: contents;
+}
+
+.novo-pagamento-container .form-acoes {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+.novo-pagamento-container .form-acoes .submit-button {
+    width: auto;
+    min-width: 180px;
+}
+
+@media (max-width: 700px) {
+    .novo-pagamento-container .busca-paciente {
+        grid-column: 1 / -1;
+    }
+
+    .novo-pagamento-container .form-acoes .submit-button {
+        flex: 1;
+        min-width: 0;
+    }
+}

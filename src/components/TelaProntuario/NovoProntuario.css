@@ -1,54 +1,34 @@
-/* Estilo geral para o container da página */
 .novoProntuario-container {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  min-height: calc(100vh - var(--altura-barra));
-  padding: 40px 20px;
-  background: var(--gradiente-fundo);
   font-family: 'Poppins', sans-serif;
 }
 
-/* Card principal do formulário */
 .novoProntuario-card {
   background-color: #ffffff;
-  padding: 40px;
-  border-radius: 24px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-  width: 100%;
-  max-width: 750px;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(31, 31, 139, 0.12);
 }
 
-/* Cabeçalho do formulário */
-.novoProntuario-header {
-  margin-bottom: 30px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--ardosia-200);
+.novoProntuario-form {
+  display: grid;
+  grid-template-columns: minmax(340px, 1fr) 2fr;
+  gap: 0 2rem;
 }
 
-.novoProntuario-header h1 {
-  color: var(--roxo-400);
-  font-size: 1.8rem;
-  font-weight: 600;
-  margin: 0 0 8px 0;
+.novoProntuario-form .submit-button {
+  grid-column: 1 / -1;
+  justify-self: end;
 }
 
-.novoProntuario-header p {
-  font-size: 1rem;
-  color: #64748b;
-  margin: 0;
-}
-
-/* Agrupador para múltiplos campos na mesma linha (ex: data e hora) */
 .novoProntuario-container .input-group {
-  display: flex;
-  gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1rem;
 }
 
-/* Container para um campo de formulário individual (label + input/textarea) */
 .novoProntuario-container .form-field {
-  flex: 1;
   margin-bottom: 24px;
+  min-width: 0;
 }
 
 .novoProntuario-container .form-field label {
@@ -59,10 +39,10 @@
   margin-bottom: 8px;
 }
 
-/* Estilo geral para inputs e textareas */
 .novoProntuario-container .form-field input,
 .novoProntuario-container .form-field textarea {
   width: 100%;
+  min-width: 0;
   padding: 12px 16px;
   border: 1px solid var(--ardosia-300);
   border-radius: 8px;
@@ -71,12 +51,17 @@
   font-family: 'Poppins', sans-serif;
   color: var(--ardosia-700);
   transition: border-color 0.2s, box-shadow 0.2s;
-  box-sizing: border-box;
 }
 
-.novoProntuario-container .form-field textarea {
-    resize: vertical; /* Permite que o usuário redimensione a altura */
-    min-height: 120px;
+.novoProntuario-anotacoes {
+  display: flex;
+  flex-direction: column;
+}
+
+.novoProntuario-container .novoProntuario-anotacoes textarea {
+  flex: 1;
+  resize: vertical;
+  min-height: 260px;
 }
 
 .novoProntuario-container .form-field input::placeholder,
@@ -91,10 +76,8 @@
   box-shadow: 0 0 0 3px rgba(167, 85, 247, 0.2);
 }
 
-/* Estilo para o botão de submissão */
 .novoProntuario-container .submit-button {
-  display: block;
-  width: 100%;
+  min-width: 240px;
   padding: 14px 24px;
   border: none;
   border-radius: 8px;
@@ -104,12 +87,26 @@
   transition: all 0.2s ease;
   background: var(--gradiente-botao);
   color: white;
-  margin-top: 10px;
 }
 
 .novoProntuario-container .submit-button:hover {
   box-shadow: 0 4px 15px rgba(91, 0, 210, 0.3);
 }
+
 .novoProntuario-container .busca-paciente {
   margin-bottom: 24px;
+}
+
+@media (max-width: 900px) {
+  .novoProntuario-form {
+    grid-template-columns: 1fr;
+  }
+
+  .novoProntuario-container .novoProntuario-anotacoes textarea {
+    min-height: 180px;
+  }
+
+  .novoProntuario-form .submit-button {
+    justify-self: stretch;
+  }
 }

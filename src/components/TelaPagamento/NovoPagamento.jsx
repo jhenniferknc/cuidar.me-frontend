@@ -164,9 +164,14 @@ const NovoPagamento = ({onClose, onPagamentoCriado}) => {
                         </div>
                     </div>
 
-                    <button type="submit" className="submit-button">
-                        Gerar Pagamento
-                    </button>
+                    <div className="form-acoes">
+                        <button type="button" className="submit-button botao-cancelar-edicao" onClick={onClose}>
+                            Cancelar
+                        </button>
+                        <button type="submit" className="submit-button">
+                            Gerar Pagamento
+                        </button>
+                    </div>
                 </form>
             </div>
         </div>

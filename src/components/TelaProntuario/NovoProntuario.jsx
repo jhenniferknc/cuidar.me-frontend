@@ -4,6 +4,7 @@ import api from '../../services/api';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useAvisos } from '../Avisos/Avisos';
 import BuscaPaciente from '../BuscaPaciente/BuscaPaciente';
+import Pagina from '../Pagina/Pagina';
 
 const NovoProntuario = () => {
     const { avisarSucesso, avisarErro } = useAvisos();
@@ -70,45 +71,45 @@ const NovoProntuario = () => {
     };
 
     return (
-        <div className="novoProntuario-container">
+        <Pagina
+            className="novoProntuario-container"
+            titulo={emEdicao ? 'Editar Prontuário' : 'Novo Prontuário'}
+            subtitulo={emEdicao ? 'Altere os dados do registro do paciente.' : 'Preencha os dados para criar um novo registro para o paciente.'}
+        >
             <div className="novoProntuario-card">
-                <div className="novoProntuario-header">
-                    <h1>{emEdicao ? 'Editar Prontuário' : 'Novo Prontuário'}</h1>
-                    <p>{emEdicao ? 'Altere os dados do registro do paciente.' : 'Preencha os dados para criar um novo registro para o paciente.'}</p>
-                </div>
-
                 <form className="novoProntuario-form" onSubmit={handleSubmit}>
-                    
-                    <BuscaPaciente
-                        id="busca-paciente"
-                        rotulo={emEdicao ? 'Paciente' : 'Buscar paciente'}
-                        selecionadoId={pacienteSelecionadoId}
-                        onSelecionar={(paciente) => setPacienteSelecionadoId(paciente?.lookupId ?? null)}
-                        bloqueado={emEdicao}
-                    />
+                    <div className="novoProntuario-dados">
+                        <BuscaPaciente
+                            id="busca-paciente"
+                            rotulo={emEdicao ? 'Paciente' : 'Buscar paciente'}
+                            selecionadoId={pacienteSelecionadoId}
+                            onSelecionar={(paciente) => setPacienteSelecionadoId(paciente?.lookupId ?? null)}
+                            bloqueado={emEdicao}
+                        />
 
-                    <div className="input-group">
-                        <div className="form-field">
-                            <label htmlFor="data">Data do Registro</label>
-                            <input
-                                type="date"
-                                id="data"
-                                value={dataRegistro}
-                                onChange={(e) => setDataRegistro(e.target.value)}
-                            />
-                        </div>
-                        <div className="form-field">
-                            <label htmlFor="horario">Horário</label>
-                            <input
-                                type="time"
-                                id="horario"
-                                value={horario}
-                                onChange={(e) => setHorario(e.target.value)}
-                            />
+                        <div className="input-group">
+                            <div className="form-field">
+                                <label htmlFor="data">Data do Registro</label>
+                                <input
+                                    type="date"
+                                    id="data"
+                                    value={dataRegistro}
+                                    onChange={(e) => setDataRegistro(e.target.value)}
+                                />
+                            </div>
+                            <div className="form-field">
+                                <label htmlFor="horario">Horário</label>
+                                <input
+                                    type="time"
+                                    id="horario"
+                                    value={horario}
+                                    onChange={(e) => setHorario(e.target.value)}
+                                />
+                            </div>
                         </div>
                     </div>
 
-                    <div className="form-field">
+                    <div className="form-field novoProntuario-anotacoes">
                         <label htmlFor="anotacoes">Anotações do Dia</label>
                         <textarea
                             id="anotacoes"
@@ -118,13 +119,13 @@ const NovoProntuario = () => {
                             onChange={(e) => setAnotacoes(e.target.value)}
                         ></textarea>
                     </div>
-                    
+
                     <button type="submit" className="submit-button">
                         {emEdicao ? 'Salvar Alterações' : 'Criar Prontuário'}
                     </button>
                 </form>
             </div>
-        </div>
+        </Pagina>
     );
 };
 
