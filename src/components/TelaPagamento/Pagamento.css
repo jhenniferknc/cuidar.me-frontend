@@ -7,7 +7,27 @@
 }
 
 .pagamento-list {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+  align-items: start;
+}
+
+.pagamento-container > .pagamento-form-card {
+  margin-bottom: 1.5rem;
+}
+
+.pagamento-list .pagamento-form-card {
+  max-width: none;
+  padding: 1.5rem;
+  animation: none;
+}
+
+.pagamento-list .pagamento-form-card .form-row {
+  flex-wrap: wrap;
   gap: 1rem;
+}
+
+.pagamento-list .pagamento-form-card .form-row .form-group {
+  min-width: 140px;
 }

@@ -80,7 +80,7 @@ const ProntuarioList = ({ busca }) => {
         <div className="lista-pacientes-container">
             {pacientesFiltrados.length > 0 ? (
                 pacientesFiltrados.map((paciente) => (
-                    <div key={paciente.lookupId} className="paciente-card">
+                    <div key={paciente.lookupId} className={`paciente-card ${pacienteAbertoId === paciente.lookupId ? 'aberto' : ''}`.trim()}>
                         <h3 className="paciente-card-titulo">
                             <button
                                 type="button"

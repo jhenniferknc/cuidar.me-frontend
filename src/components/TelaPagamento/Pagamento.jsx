@@ -1,4 +1,4 @@
-import { Fragment, useCallback, useState } from 'react';
+import { useCallback, useState } from 'react';
 import api from '../../services/api';
 import { obterPsicologoLogado } from '../../services/sessao';
 import { useEffect } from 'react';
@@ -95,20 +95,21 @@ const Pagamento = () => {
             )}
             <div className="pagamento-list">
                 {pagamentos.map((pagamento) => (
-                    <Fragment key={pagamento.lookupId}>
+                    editandoPagamentoId === pagamento.lookupId ? (
+                        <EditarPagamento
+                            key={pagamento.lookupId}
+                            pagamento={pagamento}
+                            onSalvar={handleSalvarEdicao}
+                            onCancelar={() => setEditandoPagamentoId(null)}
+                        />
+                    ) : (
                         <PagamentoCard
+                            key={pagamento.lookupId}
                             pagamento={pagamento}
                             onEditar={setEditandoPagamentoId}
                             onExcluir={handleExcluirPagamento}
                         />
-                        {editandoPagamentoId === pagamento.lookupId && (
-                            <EditarPagamento
-                                pagamento={pagamento}
-                                onSalvar={handleSalvarEdicao}
-                                onCancelar={() => setEditandoPagamentoId(null)}
-                            />
-                        )}
-                    </Fragment>
+                    )
                 ))}
             </div>
         </Pagina>

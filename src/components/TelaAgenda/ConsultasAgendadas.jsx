@@ -138,85 +138,83 @@ const ConsultasAgendadas = () => {
 
     return (
         <div className="consultas-container">
-            <h2 className="main-titulo">
-                <FontAwesomeIcon icon={faCalendar} /> Consultas Agendadas
-            </h2>
-
             {carregando && <MensagemLista>Carregando consultas...</MensagemLista>}
             {!carregando && falhou && <MensagemLista>Não foi possível carregar as consultas.</MensagemLista>}
             {!carregando && !falhou && consultas.length === 0 && (
                 <MensagemLista>Nenhuma consulta agendada. Use a aba "Novo Agendamento" para marcar a primeira.</MensagemLista>
             )}
 
-            {consultas.map((consulta) => {
-                const { data, horario } = formatarDataHora(consulta.data);
-                const tipo = consulta.localidade === 'Online' ? 'Online' : 'Presencial';
+            <div className="consultas-lista">
+                {consultas.map((consulta) => {
+                    const { data, horario } = formatarDataHora(consulta.data);
+                    const tipo = consulta.localidade === 'Online' ? 'Online' : 'Presencial';
 
-                return (
-                    <div className="dadosPacientes-card" key={consulta.lookupId}>
-                        <div className="card-header-agendamento">
-                            <div className="paciente-info">
-                                <h2>{consulta.pacienteNome || 'Paciente não encontrado'}</h2>
-                                <span className={`status-badge-status-${consulta.status.toLowerCase()}`}>{consulta.status}</span>
+                    return (
+                        <div className="dadosPacientes-card" key={consulta.lookupId}>
+                            <div className="card-header-agendamento">
+                                <div className="paciente-info">
+                                    <h2>{consulta.pacienteNome || 'Paciente não encontrado'}</h2>
+                                    <span className={`status-badge-status-${consulta.status.toLowerCase()}`}>{consulta.status}</span>
+                                </div>
                             </div>
-                        </div>
 
-                        <div className="card-body-consultas">
-                            <div className="detalhes-consulta">
-                                <p><FontAwesomeIcon icon={faCalendar} /> {data}</p>
-                                <p><FontAwesomeIcon icon={faClock} /> {horario}</p>
-                                <p>
-                                    {tipo === 'Online' ? <FontAwesomeIcon icon={faVideo} /> : <FontAwesomeIcon icon={faMap} />}
-                                    {tipo === 'Presencial' && consulta.localidade}
-                                    <span className="consulta-type-badge">{tipo}</span>
-                                </p>
+                            <div className="card-body-consultas">
+                                <div className="detalhes-consulta">
+                                    <p><FontAwesomeIcon icon={faCalendar} /> {data}</p>
+                                    <p><FontAwesomeIcon icon={faClock} /> {horario}</p>
+                                    <p>
+                                        {tipo === 'Online' ? <FontAwesomeIcon icon={faVideo} /> : <FontAwesomeIcon icon={faMap} />}
+                                        {tipo === 'Presencial' && consulta.localidade}
+                                        <span className="consulta-type-badge">{tipo}</span>
+                                    </p>
+                                </div>
                             </div>
-                        </div>
 
-                        {consultaEmAberto(consulta) && (
-                            <div className="card-footer">
-                                {podeEnviarLembrete(consulta) && (
+                            {consultaEmAberto(consulta) && (
+                                <div className="card-footer">
+                                    {podeEnviarLembrete(consulta) && (
+                                        <button
+                                            className="footer-button"
+                                            onClick={() => handleEnviarLembrete(consulta)}
+                                        >
+                                            Enviar Lembrete
+                                        </button>
+                                    )}
+                                    {podeConcluir(consulta) && (
+                                        <button
+                                            className="footer-button"
+                                            onClick={() => handleConcluirConsulta(consulta)}
+                                        >
+                                            Concluir
+                                        </button>
+                                    )}
                                     <button
                                         className="footer-button"
-                                        onClick={() => handleEnviarLembrete(consulta)}
+                                        onClick={() => setRemarcandoConsultaId(consulta.lookupId)}
                                     >
-                                        Enviar Lembrete
+                                        Remarcar
                                     </button>
-                                )}
-                                {podeConcluir(consulta) && (
                                     <button
                                         className="footer-button"
-                                        onClick={() => handleConcluirConsulta(consulta)}
+                                        onClick={() => handleCancelarConsulta(consulta.lookupId)}
                                     >
-                                        Concluir
+                                        Cancelar
                                     </button>
-                                )}
-                                <button
-                                    className="footer-button"
-                                    onClick={() => setRemarcandoConsultaId(consulta.lookupId)}
-                                >
-                                    Remarcar
-                                </button>
-                                <button
-                                    className="footer-button"
-                                    onClick={() => handleCancelarConsulta(consulta.lookupId)}
-                                >
-                                    Cancelar
-                                </button>
-                            </div>
-                        )}
+                                </div>
+                            )}
 
-                        {remarcandoConsultaId === consulta.lookupId && (
-                            <RemarcarAgendamento
-                                consulta={consulta}
-                                onSalvar={handleSalvarRemarcacao}
-                                onCancelar={() => setRemarcandoConsultaId(null)}
-                            />
-                        )}
+                            {remarcandoConsultaId === consulta.lookupId && (
+                                <RemarcarAgendamento
+                                    consulta={consulta}
+                                    onSalvar={handleSalvarRemarcacao}
+                                    onCancelar={() => setRemarcandoConsultaId(null)}
+                                />
+                            )}
 
-                    </div>
-                );
-            })}
+                        </div>
+                    );
+                })}
+            </div>
         </div>
     );
 };
