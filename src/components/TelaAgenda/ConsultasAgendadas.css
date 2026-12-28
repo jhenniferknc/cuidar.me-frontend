@@ -8,7 +8,7 @@
 
 .consultas-lista {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
     gap: clamp(1rem, 2vw, 1.5rem);
 }
 
@@ -87,7 +87,7 @@
     border: 1px solid var(--neutro-300);
     border-radius: 8px;
     padding: 0.2rem 0.6rem;
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     margin-left: 0.8rem;
     font-weight: 500;
     color: #444;
@@ -140,11 +140,11 @@
 .remarcar-form {
     display: grid;
     gap: 1rem;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
 }
 
 .remarcar-form .form-field label {
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 500;
     color: var(--neutro-600);
     margin-bottom: 0.5rem;

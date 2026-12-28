@@ -1,6 +1,6 @@
 .lista-pacientes-container {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
     gap: 1rem;
     align-items: start;
 }
@@ -92,7 +92,7 @@
 }
 
 .prontuario-item-info {
-    flex: 1 1 320px;
+    flex: 1 1 20rem;
     display: flex;
     align-items: center;
     gap: 1rem;

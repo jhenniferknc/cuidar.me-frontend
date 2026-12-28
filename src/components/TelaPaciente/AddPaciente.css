@@ -11,7 +11,7 @@
 
 .cadastro-paciente .form-section {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
   gap: 0 1.5rem;
   margin-bottom: 1.5rem;
 }
@@ -30,7 +30,7 @@
 }
 
 .cadastro-paciente .section-title span {
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 400;
   color: var(--ardosia-500);
 }
@@ -47,7 +47,7 @@
 
 .contato-emergencia-campos {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.75rem), 1fr));
   gap: 8px 1.5rem;
 }
 
@@ -61,7 +61,7 @@
 
 .grupo-form label {
   display: block;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--ardosia-600);
   margin-bottom: 8px;
@@ -79,7 +79,7 @@
   border: 1px solid var(--ardosia-300);
   border-radius: 8px;
   background-color: var(--ardosia-50);
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--ardosia-700);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
@@ -125,7 +125,7 @@
   padding: 12px 24px;
   border: none;
   border-radius: 8px;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -142,7 +142,7 @@
   padding: 12px 24px;
   border: none;
   border-radius: 8px;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -158,7 +158,7 @@
   padding: 12px 24px;
   border: 1px solid var(--ardosia-300);
   border-radius: 8px;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;

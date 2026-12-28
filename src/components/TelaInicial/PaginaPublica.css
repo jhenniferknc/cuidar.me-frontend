@@ -100,7 +100,7 @@
 }
 
 .publica-imagem img {
-  width: min(100%, 460px);
+  width: min(100%, 32rem);
   height: auto;
   filter: drop-shadow(0 0 5px var(--cor-violeta)) drop-shadow(0 0 5px var(--cor-rosa));
   animation: brilho 2s ease-in-out infinite alternate;

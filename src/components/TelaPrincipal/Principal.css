@@ -20,9 +20,9 @@
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.875rem;
   background-color: var(--roxo-50);
   color: var(--roxo-600);
   font-size: 1.25rem;
@@ -102,7 +102,7 @@
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 52px;
+  width: 3.25rem;
   padding: 0.4rem 0;
   border-radius: 12px;
   background: var(--gradiente-roxo);
@@ -116,7 +116,7 @@
 }
 
 .principal-data-mes {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -163,7 +163,7 @@
 }
 
 .principal-status {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   padding: 0.1rem 0.55rem;
   border-radius: 999px;
@@ -210,8 +210,8 @@
   }
 
   .principal-indicador-icone {
-    width: 40px;
-    height: 40px;
+    width: 2.5rem;
+    height: 2.5rem;
     font-size: 1.05rem;
   }
 

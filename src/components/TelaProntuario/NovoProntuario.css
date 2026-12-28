@@ -11,7 +11,7 @@
 
 .novoProntuario-form {
   display: grid;
-  grid-template-columns: minmax(340px, 1fr) 2fr;
+  grid-template-columns: minmax(21.25rem, 1fr) 2fr;
   gap: 0 2rem;
 }
 
@@ -33,7 +33,7 @@
 
 .novoProntuario-container .form-field label {
   display: block;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--ardosia-600);
   margin-bottom: 8px;
@@ -47,7 +47,7 @@
   border: 1px solid var(--ardosia-300);
   border-radius: 8px;
   background-color: var(--ardosia-50);
-  font-size: 16px;
+  font-size: 1rem;
   font-family: 'Poppins', sans-serif;
   color: var(--ardosia-700);
   transition: border-color 0.2s, box-shadow 0.2s;
@@ -77,11 +77,11 @@
 }
 
 .novoProntuario-container .submit-button {
-  min-width: 240px;
+  min-width: 15rem;
   padding: 14px 24px;
   border: none;
   border-radius: 8px;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;

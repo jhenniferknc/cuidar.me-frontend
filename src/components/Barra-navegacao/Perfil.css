@@ -22,8 +22,8 @@
 }
 
 .perfil-avatar {
-  width: 80px;
-  height: 80px;
+  width: 5rem;
+  height: 5rem;
   flex-shrink: 0;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--roxo-700), var(--cor-magenta-escuro));
@@ -31,7 +31,7 @@
   justify-content: center;
   align-items: center;
   color: white;
-  font-size: 30px;
+  font-size: 1.875rem;
   font-weight: 600;
   box-shadow: 0 4px 15px rgba(162, 108, 252, 0.4);
 }
@@ -65,7 +65,7 @@
   align-items: center;
   gap: 8px;
   color: #5b6b84;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 500;
   margin-bottom: 8px;
 }
@@ -74,7 +74,7 @@
   background-color: #f7f8fc;
   border-radius: 12px;
   padding: 14px 18px;
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--ardosia-700);
 }
 
@@ -85,7 +85,7 @@
   border-radius: 12px;
   background: linear-gradient(135deg, #5417a4, #ba1ac3, #a6600f);
   color: white;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
   display: flex;
@@ -136,7 +136,7 @@
   border-radius: 12px;
   background: #ffffff;
   color: var(--cor-roxo);
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
 }

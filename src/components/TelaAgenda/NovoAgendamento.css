@@ -28,7 +28,7 @@
 
 .form-container .input-group {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
     gap: 0 1.5rem;
 }
 
@@ -38,7 +38,7 @@
 
 .form-container .form-field label {
     display: block;
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 500;
     color: var(--neutro-600);
     margin-bottom: 0.5rem;
@@ -113,7 +113,7 @@
     .form-container .submit-button {
         display: block;
         width: auto;
-        min-width: 240px;
+        min-width: 15rem;
         margin-left: auto;
     }
 }

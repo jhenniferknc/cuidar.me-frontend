@@ -55,7 +55,7 @@
 }
 
 .pagina-pacientes .input-busca {
-  flex: 1 1 260px;
+  flex: 1 1 16.25rem;
 }
 
 .pagina-pacientes .input-filtro {
@@ -77,7 +77,7 @@
 
 .lista-pacientes {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21.25rem), 1fr));
   gap: 1.5rem;
   align-items: start;
 }
@@ -102,8 +102,8 @@
 }
 
 .avatar {
-  width: 50px;
-  height: 50px;
+  width: 3.125rem;
+  height: 3.125rem;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--roxo-700), var(--cor-magenta-escuro));
   color: white;
@@ -217,7 +217,7 @@
   }
 
   .stat-info p {
-    font-size: 0.8rem;
+    font-size: 0.875rem;
     line-height: 1.25;
   }
 
