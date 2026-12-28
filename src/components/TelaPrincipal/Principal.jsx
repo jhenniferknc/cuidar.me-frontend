@@ -1,15 +1,27 @@
 import './Principal.css';
 import { useEffect, useState } from 'react';
+import { NavLink } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCalendar } from '@fortawesome/free-regular-svg-icons';
+import { faArrowRight, faCalendarDay, faUserCheck, faUserFriends, faWallet } from '@fortawesome/free-solid-svg-icons';
 import api from '../../services/api';
 import { obterPsicologoLogado } from '../../services/sessao';
-import { agruparPorPaciente, pacienteEstaAtivo, proximasConsultas } from '../../utils/atendimentos';
-import { formatarData, formatarDataPorExtenso, formatarHorario, formatarValor, metodoPagamentoLabel } from '../../utils/formatacao';
+import { agruparPorPaciente, consultasDoDia, pacienteEstaAtivo, proximasConsultas } from '../../utils/atendimentos';
+import { formatarData, formatarHorario, formatarValor, metodoPagamentoLabel } from '../../utils/formatacao';
+import { recebidoNoMes } from '../../utils/pagamento';
 import { ERRO_CARREGAR, useAvisos } from '../Avisos/Avisos';
 import Pagina from '../Pagina/Pagina';
 
 const LIMITE_ITENS = 5;
+
+const STATUS_PAGAMENTO = {
+  PAGO: { rotulo: 'Pago', classe: 'pago' },
+  PENDENTE: { rotulo: 'Pendente', classe: 'pendente' },
+  CANCELADO: { rotulo: 'Cancelado', classe: 'cancelado' },
+};
+
+const diaDoMes = (data) => String(new Date(data).getDate()).padStart(2, '0');
+
+const mesAbreviado = (data) => new Date(data).toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '');
 
 const Principal = () => {
   const psicologo = obterPsicologoLogado();
@@ -46,10 +58,7 @@ const Principal = () => {
 
     api.get(`/psicologos/pagamentos/${psicologo.lookupId}`)
       .then(response => {
-        const recentes = [...response.data]
-          .sort((a, b) => new Date(b.data) - new Date(a.data))
-          .slice(0, LIMITE_ITENS);
-        setPagamentos(recentes);
+        setPagamentos(response.data);
       })
       .catch(error => {
         console.error('Erro ao buscar pagamentos:', error);
@@ -62,6 +71,16 @@ const Principal = () => {
   const totalAtivos = pacientes
     .filter(paciente => pacienteEstaAtivo(atendimentosPorPaciente[paciente.lookupId] || []))
     .length;
+  const pagamentosRecentes = [...pagamentos]
+    .sort((a, b) => new Date(b.data) - new Date(a.data))
+    .slice(0, LIMITE_ITENS);
+
+  const resumo = [
+    { rotulo: 'Pacientes cadastrados', valor: pacientes.length, icone: faUserFriends, carregando: carregando.pacientes },
+    { rotulo: 'Pacientes ativos', valor: totalAtivos, icone: faUserCheck, carregando: carregando.pacientes || carregando.atendimentos },
+    { rotulo: 'Consultas hoje', valor: consultasDoDia(atendimentos).length, icone: faCalendarDay, carregando: carregando.atendimentos },
+    { rotulo: 'Recebido no mês', valor: formatarValor(recebidoNoMes(pagamentos)), icone: faWallet, carregando: carregando.pagamentos },
+  ];
 
   return (
     <Pagina
@@ -69,45 +88,80 @@ const Principal = () => {
       titulo={`Bem-vindo(a), ${psicologo.nome.split(" ")[0]}!`}
       subtitulo="Veja suas informações e atividades."
     >
-      <div className="card-container">
-        <div className="card pacientes">
-          <h2>Pacientes</h2>
-          <div className="resumo-pacientes">
-            <strong>{carregando.pacientes ? '…' : pacientes.length}</strong> {pacientes.length === 1 ? 'paciente cadastrado' : 'pacientes cadastrados'}
+      <section className="principal-resumo" aria-label="Resumo">
+        {resumo.map(({ rotulo, valor, icone, carregando: aguardando }) => (
+          <div className="principal-indicador" key={rotulo}>
+            <span className="principal-indicador-icone">
+              <FontAwesomeIcon icon={icone} />
+            </span>
+            <div>
+              <strong className="principal-indicador-valor">{aguardando ? '…' : valor}</strong>
+              <span className="principal-indicador-rotulo">{rotulo}</span>
+            </div>
           </div>
-          <div className="resumo-pacientes">
-            <strong>{carregando.pacientes || carregando.atendimentos ? '…' : totalAtivos}</strong> {totalAtivos === 1 ? 'paciente ativo' : 'pacientes ativos'}
-          </div>
-        </div>
+        ))}
+      </section>
 
-        <div className="card consultas">
-          <h2>Próximas consultas</h2>
+      <div className="principal-paineis">
+        <section className="principal-painel">
+          <header className="principal-painel-cabecalho">
+            <h2>Próximas consultas</h2>
+            <NavLink to="/agenda" className="principal-painel-link">
+              Ver agenda <FontAwesomeIcon icon={faArrowRight} />
+            </NavLink>
+          </header>
           {consultas.length > 0 ? (
-            consultas.map(consulta => (
-              <div className="consulta" key={consulta.lookupId}>
-                <span>{consulta.pacienteNome} ({consulta.localidade === 'Online' ? 'Online' : 'Presencial'})</span>
-                <div className="data-horario">
-                  <FontAwesomeIcon icon={faCalendar} className="icone-data" /> {formatarDataPorExtenso(consulta.data)} <strong>{formatarHorario(consulta.data)}</strong>
-                </div>
-              </div>
-            ))
+            <ul className="principal-lista">
+              {consultas.map(consulta => (
+                <li className="principal-consulta" key={consulta.lookupId}>
+                  <span className="principal-data">
+                    <span className="principal-data-dia">{diaDoMes(consulta.data)}</span>
+                    <span className="principal-data-mes">{mesAbreviado(consulta.data)}</span>
+                  </span>
+                  <span className="principal-item-texto">
+                    <span className="principal-item-titulo">{consulta.pacienteNome}</span>
+                    <span className="principal-item-detalhe">{consulta.localidade === 'Online' ? 'Online' : `Presencial · ${consulta.localidade}`}</span>
+                  </span>
+                  <span className="principal-horario">{formatarHorario(consulta.data)}</span>
+                </li>
+              ))}
+            </ul>
           ) : (
-            <div className="consulta">{carregando.atendimentos ? 'Carregando consultas...' : 'Nenhuma consulta agendada.'}</div>
+            <p className="principal-vazio">{carregando.atendimentos ? 'Carregando consultas...' : 'Nenhuma consulta agendada.'}</p>
           )}
-        </div>
+        </section>
 
-        <div className="card notas">
-          <h2>Notas</h2>
-          {pagamentos.length > 0 ? (
-            pagamentos.map(pagamento => (
-              <div className="nota" key={pagamento.lookupId}>
-                Pagamento de {formatarValor(pagamento.valor)} recebido em {formatarData(pagamento.data)} ({metodoPagamentoLabel[pagamento.metodo] || pagamento.metodo})
-              </div>
-            ))
+        <section className="principal-painel">
+          <header className="principal-painel-cabecalho">
+            <h2>Últimos pagamentos</h2>
+            <NavLink to="/pagamentos" className="principal-painel-link">
+              Ver todos <FontAwesomeIcon icon={faArrowRight} />
+            </NavLink>
+          </header>
+          {pagamentosRecentes.length > 0 ? (
+            <ul className="principal-lista">
+              {pagamentosRecentes.map(pagamento => {
+                const status = STATUS_PAGAMENTO[pagamento.status] || STATUS_PAGAMENTO.PENDENTE;
+                return (
+                  <li className="principal-pagamento" key={pagamento.lookupId}>
+                    <span className="principal-item-texto">
+                      <span className="principal-item-titulo">{pagamento.pacienteNome || 'Pagamento'}</span>
+                      <span className="principal-item-detalhe">
+                        {formatarData(pagamento.data)} · {metodoPagamentoLabel[pagamento.metodo] || pagamento.metodo}
+                      </span>
+                    </span>
+                    <span className="principal-pagamento-valor">
+                      <strong>{formatarValor(pagamento.valor)}</strong>
+                      <span className={`principal-status ${status.classe}`}>{status.rotulo}</span>
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
           ) : (
-            <div className="nota">{carregando.pagamentos ? 'Carregando pagamentos...' : 'Nenhum pagamento registrado.'}</div>
+            <p className="principal-vazio">{carregando.pagamentos ? 'Carregando pagamentos...' : 'Nenhum pagamento registrado.'}</p>
           )}
-        </div>
+        </section>
       </div>
     </Pagina>
   );

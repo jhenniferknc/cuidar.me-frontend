@@ -18,3 +18,13 @@ export const lerValorEmReais = (texto) => {
 
     return { erro: MENSAGEM_VALOR_INVALIDO };
 };
+
+export const recebidoNoMes = (pagamentos, agora = new Date()) =>
+    pagamentos
+        .filter(pagamento => {
+            const data = new Date(pagamento.data);
+            return pagamento.status === 'PAGO'
+                && data.getMonth() === agora.getMonth()
+                && data.getFullYear() === agora.getFullYear();
+        })
+        .reduce((total, pagamento) => total + Number(pagamento.valor || 0), 0);
