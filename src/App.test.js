@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import App from './App';
 
 jest.mock('./services/api', () => ({
@@ -19,8 +19,19 @@ test('exibe a tela inicial com as opções de login e cadastro', () => {
   render(<App />);
 
   expect(screen.getByRole('heading', { name: /cuidando da sua/i })).toBeInTheDocument();
-  expect(screen.getByRole('button', { name: 'Login' })).toBeInTheDocument();
-  expect(screen.getByRole('button', { name: 'Cadastrar' })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Criar conta' })).toHaveAttribute('href', '/cadastro');
+  expect(screen.getAllByRole('link', { name: 'Entrar' }).map((link) => link.getAttribute('href'))).toEqual(['/login', '/login']);
+});
+
+test('o menu das páginas públicas leva a início, sobre e contato', () => {
+  window.history.pushState({}, '', '/sobre');
+
+  render(<App />);
+
+  const menu = screen.getByRole('navigation', { name: 'Principal' });
+  expect(within(menu).getByRole('link', { name: 'Sobre' })).toHaveAttribute('aria-current', 'page');
+  expect(within(menu).getByRole('link', { name: 'Início' })).toHaveAttribute('href', '/');
+  expect(within(menu).getByRole('link', { name: 'Contato' })).toHaveAttribute('href', '/contato');
 });
 
 test('redireciona para o login ao acessar página interna sem sessão', () => {

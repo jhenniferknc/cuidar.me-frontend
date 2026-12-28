@@ -1,37 +1,17 @@
 import './TelaInicial.css';
-import { NavLink, useNavigate } from 'react-router-dom';
-import logonome from '../../assets/logonome.webp';
+import { NavLink } from 'react-router-dom';
 import psicologa from '../../assets/psicologa.webp';
+import PaginaPublica from './PaginaPublica';
 
-const TelaInicial = () => {
-  const navigate = useNavigate();
-
-  return (
-    <div className="pagina-inicial-container">
-      <header className="cabecalho">
-        <img src={logonome} alt="Logo Cuidar.me" className="logo" />
-        <nav className="menu">
-          <NavLink to="/">Início</NavLink>
-          <NavLink to="/sobre">Sobre</NavLink>
-          <NavLink to="/contato">Contato</NavLink>
-        </nav>
-      </header>
-
-      <main className="conteudo-inicial">
-        <div className="texto">
-          <h1>Cuidando da sua<br />saúde mental</h1>
-          <p>Faça login ou cadastre-se para começar a usar o Cuidar.me.</p>
-          <div className="botoes">
-            <button className="btn" onClick={() => navigate('/login')}>Login</button>
-            <button className="btn btn-secundario" onClick={() => navigate('/cadastro')}>Cadastrar</button>
-          </div>
-        </div>
-        <div className="imagem">
-          <img src={psicologa} alt="Psicóloga" />
-        </div>
-      </main>
+const TelaInicial = () => (
+  <PaginaPublica imagem={psicologa} descricaoImagem="Ilustração de uma psicóloga meditando">
+    <h1>Cuidando da sua saúde mental</h1>
+    <p>Organize pacientes, agenda, prontuários e pagamentos do seu consultório em um só lugar. Entre ou crie sua conta para começar.</p>
+    <div className="publica-botoes">
+      <NavLink to="/login" className="publica-botao">Entrar</NavLink>
+      <NavLink to="/cadastro" className="publica-botao publica-botao-secundario">Criar conta</NavLink>
     </div>
-  );
-};
+  </PaginaPublica>
+);
 
 export default TelaInicial;

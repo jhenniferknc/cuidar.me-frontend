@@ -1,61 +1,42 @@
-.conteudo-contato {
-  flex: 1;
+.contato-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1rem;
+  list-style: none;
+  text-align: left;
+}
+
+.contato-cartao {
   display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 16px;
+  background-color: white;
+  color: var(--cinza-800);
+  box-shadow: 0 10px 30px rgba(31, 31, 139, 0.15);
+}
+
+.contato-nome {
+  font-size: 1.05rem;
+  color: var(--roxo-600);
+}
+
+.contato-cartao a {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 4rem;
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 2rem 4rem;
-  box-sizing: border-box;
+  gap: 0.6rem;
+  color: var(--cinza-600);
+  text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
-.texto-contato h1 {
-    color: white;
-    margin-top: 1px;
-    font-size: 3rem;
-    margin-bottom: 1rem;
-    text-shadow: var(--neutro-800) 1px 1px 1px;
+.contato-cartao a:hover {
+  color: var(--roxo-600);
+  text-decoration: underline;
 }
 
-.texto-contato p {
-    color: white;
-    font-size: 1.2rem;
-    margin-bottom: 2rem;
-    text-shadow: var(--neutro-800) 0.5px 0.5px 0.5px;
-}
-
-.icone {
-    color: white;
-    margin-right: 8px;
-    vertical-align: middle;
-    font-size: 1.2rem;
-}
-
-.imagem-contato img {
-    width: clamp(280px, 28vw, 440px);
-    max-width: 100%;
-    filter: drop-shadow(0 0 5px var(--cor-violeta)) drop-shadow(0 0 5px var(--cor-rosa));
-    animation: brilho 2s ease-in-out infinite alternate;
-}
-
-@keyframes brilho {
-    from {
-        filter: drop-shadow(0 0 5px var(--cor-violeta)) drop-shadow(0 0 5px var(--cor-rosa));
-    }
-
-    to {
-        filter: drop-shadow(0 0 5px var(--cor-laranja)) drop-shadow(0 0 5px var(--cor-destaque));
-    }
-}
-
-@media (max-width: 768px) {
-  .conteudo-contato {
-    flex-direction: column-reverse;
-    justify-content: center;
-    gap: 2rem;
-    padding: 2rem 1.5rem;
-    text-align: center;
-  }
+.contato-cartao svg {
+  flex-shrink: 0;
+  color: var(--roxo-500);
 }
