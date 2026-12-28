@@ -18,6 +18,8 @@ import Prontuario from './components/TelaProntuario/Prontuario';
 import { estaLogado } from './services/sessao';
 import { AvisosProvider } from './components/Avisos/Avisos';
 import NaoEncontrada from './components/NaoEncontrada/NaoEncontrada';
+import { AvisoModoTeste, EntrarModoTeste } from './components/ModoTeste/ModoTeste';
+import { modoTesteDisponivel } from './services/modoTeste/modoTeste';
 
 const MainLayout = () => {
   if (!estaLogado()) {
@@ -26,6 +28,7 @@ const MainLayout = () => {
 
   return (
     <>
+    <AvisoModoTeste />
     <BarraNavegacao />
     <main>
       <Outlet/>
@@ -47,6 +50,7 @@ function App() {
         <Route path="/cadastro" element={<RotaPublica><Cadastro /></RotaPublica>} />
         <Route path="/sobre" element={<Sobre />} />
         <Route path="/contato" element={<Contato />} />
+        {modoTesteDisponivel() && <Route path="/modo-teste" element={<EntrarModoTeste />} />}
 
         <Route element={<MainLayout/> }>
           <Route path="/principal" element={<Principal />} />  

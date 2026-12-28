@@ -4,6 +4,8 @@ import { NavLink, useNavigate, useSearchParams } from 'react-router-dom';
 import { useState } from 'react';
 import { useAvisos } from '../Avisos/Avisos';
 import LayoutAcesso from './LayoutAcesso';
+import { entrarModoTeste, modoTesteDisponivel } from '../../services/modoTeste/modoTeste';
+import '../ModoTeste/ModoTeste.css';
 
 const Login = () => {
     const { avisarErro } = useAvisos();
@@ -26,6 +28,11 @@ const Login = () => {
                 console.error('Erro no login:', error);
                 avisarErro('Email ou senha inválidos.');
             });
+    };
+
+    const entrarEmTeste = () => {
+        entrarModoTeste();
+        navigate('/principal');
     };
 
     return (
@@ -65,6 +72,11 @@ const Login = () => {
                     />
                 </div>
                 <button type="submit" className="btn-submit">Entrar</button>
+                {modoTesteDisponivel() && (
+                    <button type="button" className="acesso-modo-teste" onClick={entrarEmTeste}>
+                        Entrar em modo teste (Jhennifer Kelly)
+                    </button>
+                )}
             </form>
         </LayoutAcesso>
     );

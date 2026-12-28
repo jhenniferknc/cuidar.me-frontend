@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { encerrarSessao, obterToken } from './sessao';
+import { adaptadorModoTeste, modoTesteAtivo } from './modoTeste/modoTeste';
 
 const ROTAS_PUBLICAS = ['/psicologos/login', '/psicologos/cadastrar'];
 
@@ -12,6 +13,9 @@ const api = axios.create({
 const ehRotaPublica = (url = '') => ROTAS_PUBLICAS.some((rota) => url.startsWith(rota));
 
 api.interceptors.request.use((config) => {
+    if (modoTesteAtivo()) {
+        config.adapter = adaptadorModoTeste;
+    }
     const token = obterToken();
     if (token && !ehRotaPublica(config.url)) {
         config.headers.Authorization = `Bearer ${token}`;
