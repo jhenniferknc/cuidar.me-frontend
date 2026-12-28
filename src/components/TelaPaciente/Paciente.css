@@ -32,7 +32,7 @@
 
 .stat-icon {
   font-size: 1.8rem;
-  color: var(--cor-violeta);
+  color: var(--roxo-600);
 }
 
 .filtro-container {
@@ -105,7 +105,7 @@
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--cor-violeta), var(--cor-rosa));
+  background: linear-gradient(135deg, var(--roxo-700), var(--cor-magenta-escuro));
   color: white;
   display: flex;
   align-items: center;
@@ -134,17 +134,18 @@
   padding: 0.2rem 0.6rem;
   border-radius: 12px;
   font-size: 0.8rem;
-  font-weight: 500;
-  color: white;
+  font-weight: 600;
   text-transform: capitalize;
 }
 
 .card-paciente .status-badge.ativo {
-  background-color: var(--cor-sucesso);
+  background-color: var(--status-sucesso-fundo);
+  color: var(--status-sucesso-texto);
 }
 
 .card-paciente .status-badge.inativo {
-  background-color: var(--cinza-secundario);
+  background-color: var(--cinza-100);
+  color: var(--cinza-600);
 }
 
 .card-body-paciente {

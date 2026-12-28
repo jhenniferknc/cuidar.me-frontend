@@ -14,11 +14,19 @@
     color: white;
 }
 
+.acesso-logo-link {
+    align-self: flex-start;
+    padding: 0.75rem 1.25rem;
+    background-color: white;
+    border-radius: 1.25rem;
+    box-shadow: 0 10px 30px rgba(15, 10, 60, 0.25);
+}
+
 .acesso-logo {
     display: block;
-    width: min(100%, 360px);
+    width: 280px;
+    max-width: 100%;
     height: auto;
-    filter: drop-shadow(0 0 10px #ffffff);
 }
 
 .acesso-slogan {
@@ -110,7 +118,7 @@
 }
 
 .acesso-campo input::placeholder {
-    color: var(--ardosia-400);
+    color: var(--ardosia-500);
 }
 
 .acesso-campo input:focus {
@@ -191,8 +199,14 @@
         text-align: center;
     }
 
+    .acesso-logo-link {
+        align-self: center;
+        padding: 0.5rem 1rem;
+        border-radius: 1rem;
+    }
+
     .acesso-logo {
-        width: 190px;
+        width: 170px;
     }
 
     .acesso-slogan {

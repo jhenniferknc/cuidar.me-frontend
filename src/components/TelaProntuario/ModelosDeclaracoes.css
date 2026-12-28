@@ -48,7 +48,7 @@
 }
 
 .template-categoria.prontuario {
-  background: linear-gradient(45deg, #d88cff, #a062ff);
+  background: linear-gradient(45deg, var(--roxo-700), var(--cor-magenta-escuro));
 }
 
 .template-descricao {

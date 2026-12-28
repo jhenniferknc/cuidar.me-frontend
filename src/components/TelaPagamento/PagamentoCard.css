@@ -34,17 +34,19 @@
     padding: 5px 12px; 
     border-radius: 9999px; 
     font-size: 0.85rem; 
-    font-weight: 500; 
-    color: white; 
+    font-weight: 600; 
 }
 .status-quitado { 
-    background-color: #22c55e; 
+    background-color: var(--status-sucesso-fundo); 
+    color: var(--status-sucesso-texto); 
 }
 .status-pendente { 
-    background-color: #f59e0b; 
+    background-color: var(--status-alerta-fundo); 
+    color: var(--status-alerta-texto); 
 }
 .status-vencido { 
-    background-color: #ef4444; 
+    background-color: var(--status-perigo-fundo); 
+    color: var(--status-perigo-texto); 
 }
 .secondary-info { 
     display: flex; 

@@ -137,9 +137,9 @@
 }
 
 .confirmacao-confirmar {
-    background-color: var(--roxo-400);
+    background-color: var(--roxo-600);
     color: white;
-    border: 1px solid var(--roxo-400);
+    border: 1px solid var(--roxo-600);
 }
 
 .confirmacao-confirmar:hover {

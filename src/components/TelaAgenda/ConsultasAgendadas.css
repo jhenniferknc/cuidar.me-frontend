@@ -45,24 +45,27 @@
     padding: 0.3rem 0.8rem;
     border-radius: 12px;
     font-size: 0.8rem;
-    font-weight: 500;
-    color: white;
+    font-weight: 600;
 }
 
 .card-header-agendamento .status-badge-status-agendado {
-    background-color: #9f3eff;
+    background-color: var(--status-info-fundo);
+    color: var(--status-info-texto);
 }
 
 .card-header-agendamento .status-badge-status-remarcado {
-    background-color: #f59e0b;
+    background-color: var(--status-alerta-fundo);
+    color: var(--status-alerta-texto);
 }
 
 .card-header-agendamento .status-badge-status-concluido {
-    background-color: var(--cor-sucesso);
+    background-color: var(--status-sucesso-fundo);
+    color: var(--status-sucesso-texto);
 }
 
 .card-header-agendamento .status-badge-status-cancelado {
-    background-color: var(--cor-perigo);
+    background-color: var(--status-perigo-fundo);
+    color: var(--status-perigo-texto);
 }
 
 
@@ -101,7 +104,7 @@
 
 .footer-button {
     background-color: var(--roxo-50);
-    color: var(--roxo-400);
+    color: var(--roxo-700);
     border: 1px solid var(--roxo-200);
     border-radius: 8px;
     padding: 0.6rem 1rem;
@@ -122,7 +125,7 @@
 }
 
 .footer-button:hover {
-    background-color: var(--roxo-400);
+    background-color: var(--roxo-600);
     color: white;
 }
 

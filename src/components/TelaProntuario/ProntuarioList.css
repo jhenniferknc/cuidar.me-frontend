@@ -62,7 +62,7 @@
 }
 
 .toggle-icon {
-    color: var(--roxo-400); /* Roxo claro */
+    color: var(--roxo-700);
     font-size: 1.2rem;
     transition: transform 0.3s ease;
 }
@@ -101,7 +101,7 @@
 
 .prontuario-item-info .fa-file-lines {
     font-size: 1.5rem;
-    color: var(--roxo-400);
+    color: var(--roxo-700);
 }
 
 .prontuario-item-info strong {
