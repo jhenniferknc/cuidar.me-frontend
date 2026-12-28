@@ -99,10 +99,33 @@
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(162, 108, 252, 0.3);
 }
-.perfil-form {
+.perfil-form,
+.perfil-dados {
   flex-basis: 100%;
   padding-top: 1.5rem;
   border-top: 1px solid var(--ardosia-200);
+}
+
+.perfil-secao-titulo {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--roxo-700);
+}
+
+.perfil-dados .info-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.perfil-dica {
+  font-size: 0.875rem;
+  color: var(--ardosia-600);
 }
 
 .perfil-editar {

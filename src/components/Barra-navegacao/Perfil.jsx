@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faUser, faEnvelope, faPencilAlt, faLock, faKey } from '@fortawesome/free-solid-svg-icons';
+import { faUser, faEnvelope, faPencilAlt, faLock, faKey, faClock } from '@fortawesome/free-solid-svg-icons';
 import './Perfil.css';
 import api from '../../services/api';
 import { obterPsicologoLogado, atualizarSessao } from '../../services/sessao';
@@ -8,6 +8,11 @@ import { SENHA_VALIDA } from '../../utils/senha';
 import { useAvisos } from '../Avisos/Avisos';
 import Pagina from '../Pagina/Pagina';
 
+const formatarValidade = (instante) => {
+    const data = instante ? new Date(instante) : null;
+    if (!data || Number.isNaN(data.getTime())) return null;
+    return data.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+};
 
 const Perfil = () => {
     const { avisarSucesso, avisarErro } = useAvisos();
@@ -76,6 +81,8 @@ const Perfil = () => {
         }
     };
 
+    const validadeSessao = formatarValidade(psicologo?.expiraEm);
+
     return (
         <Pagina className="perfil-pagina" titulo="Meu perfil" subtitulo="Gerencie suas informações de acesso.">
             <div className="perfil-card">
@@ -131,9 +138,38 @@ const Perfil = () => {
                         </div>
                     </form>
                 ) : (
-                    <button className="edit-profile-button perfil-editar" onClick={iniciarEdicao}>
-                        <FontAwesomeIcon icon={faPencilAlt} /> Editar Perfil
-                    </button>
+                    <>
+                        <button className="edit-profile-button perfil-editar" onClick={iniciarEdicao}>
+                            <FontAwesomeIcon icon={faPencilAlt} /> Editar Perfil
+                        </button>
+
+                        <section className="perfil-dados" aria-labelledby="perfil-dados-titulo">
+                            <h3 id="perfil-dados-titulo" className="perfil-secao-titulo">Dados da conta</h3>
+                            <dl className="info-section">
+                                <div className="info-field">
+                                    <dt className="info-label"><FontAwesomeIcon icon={faUser} /> Nome Completo</dt>
+                                    <dd className="info-value">{psicologo?.nome}</dd>
+                                </div>
+                                <div className="info-field">
+                                    <dt className="info-label"><FontAwesomeIcon icon={faEnvelope} /> E-mail</dt>
+                                    <dd className="info-value">{psicologo?.email}</dd>
+                                </div>
+                                <div className="info-field">
+                                    <dt className="info-label"><FontAwesomeIcon icon={faLock} /> Senha</dt>
+                                    <dd className="info-value">
+                                        <span aria-hidden="true">••••••••</span>
+                                        <span className="perfil-dica">Para trocar, use Editar Perfil.</span>
+                                    </dd>
+                                </div>
+                                {validadeSessao && (
+                                    <div className="info-field">
+                                        <dt className="info-label"><FontAwesomeIcon icon={faClock} /> Sessão válida até</dt>
+                                        <dd className="info-value">{validadeSessao}</dd>
+                                    </div>
+                                )}
+                            </dl>
+                        </section>
+                    </>
                 )}
             </div>
         </Pagina>
