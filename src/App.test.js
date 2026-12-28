@@ -78,6 +78,29 @@ test('avisa no login quando a sessão expirou', () => {
   expect(screen.getByRole('status')).toHaveTextContent('Sua sessão expirou. Entre de novo para continuar.');
 });
 
+test('o login tem campos com rótulo e leva ao cadastro', () => {
+  window.history.pushState({}, '', '/login');
+
+  render(<App />);
+
+  expect(screen.getByRole('heading', { name: 'Entrar' })).toBeInTheDocument();
+  expect(screen.getByLabelText('E-mail')).toBeRequired();
+  expect(screen.getByLabelText('Senha')).toHaveAttribute('type', 'password');
+  expect(screen.getByRole('link', { name: 'Cadastre-se' })).toHaveAttribute('href', '/cadastro');
+  expect(screen.getByRole('link', { name: /voltar à página inicial/i })).toHaveAttribute('href', '/');
+});
+
+test('o cadastro tem campos com rótulo e leva ao login', () => {
+  window.history.pushState({}, '', '/cadastro');
+
+  render(<App />);
+
+  expect(screen.getByRole('heading', { name: 'Criar conta' })).toBeInTheDocument();
+  expect(screen.getByLabelText('Nome completo')).toBeRequired();
+  expect(screen.getByLabelText('Senha')).toHaveAccessibleDescription('Mínimo 8 caracteres, com letras e números.');
+  expect(screen.getByRole('link', { name: 'Entrar' })).toHaveAttribute('href', '/login');
+});
+
 test('o login comum não mostra o aviso de sessão expirada', () => {
   window.history.pushState({}, '', '/login');
 

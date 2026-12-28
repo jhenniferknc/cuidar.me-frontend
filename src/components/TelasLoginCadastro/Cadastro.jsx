@@ -1,11 +1,10 @@
-import './LoginCadastro.css';
 import api from '../../services/api';
 import { iniciarSessao } from '../../services/sessao';
-import logonome from '../../assets/logonome.webp';
-import { useNavigate } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { useAvisos } from '../Avisos/Avisos';
 import { REGRA_SENHA, SENHA_VALIDA } from '../../utils/senha';
+import LayoutAcesso from './LayoutAcesso';
 
 const Cadastro = () => {
     const { avisarSucesso, avisarErro } = useAvisos();
@@ -46,46 +45,50 @@ const Cadastro = () => {
     };
 
     return (
-        <div className="pagina-logincadastro-container">
-            <div className="conteudo">
-                <h1>Cadastro</h1>
-
-                <form className="form-group" onSubmit={handleSubmit}>
+        <LayoutAcesso
+            titulo="Criar conta"
+            subtitulo="Cadastre-se para começar a usar o Cuidar.me."
+            rodape={<>Já tem conta? <NavLink to="/login">Entrar</NavLink></>}
+        >
+            <form className="acesso-form" onSubmit={handleSubmit}>
+                <div className="acesso-campo">
+                    <label htmlFor="nome-psicologo">Nome completo</label>
                     <input
                         type="text"
                         id="nome-psicologo"
-                        placeholder="Nome completo"
+                        placeholder="Seu nome completo"
+                        autoComplete="name"
                         value={nome}
                         onChange={(e) => setNome(e.target.value)}
                         required />
+                </div>
+                <div className="acesso-campo">
+                    <label htmlFor="email">E-mail</label>
                     <input
                         type="email"
                         id="email"
-                        placeholder="E-mail"
+                        placeholder="voce@exemplo.com"
+                        autoComplete="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         required />
+                </div>
+                <div className="acesso-campo">
+                    <label htmlFor="senha">Senha</label>
                     <input
                         type="password"
                         id="senha"
-                        placeholder="Senha"
+                        placeholder="Crie uma senha"
                         value={senha}
                         onChange={(e) => setSenha(e.target.value)}
                         aria-describedby="regra-senha"
                         autoComplete="new-password"
                         required />
                     <small id="regra-senha" className="regra-senha">{REGRA_SENHA}</small>
-
-                    <div className="form-options">
-                        <button type="submit" className="btn-submit">Cadastrar</button>
-                    </div>
-                </form>
-            </div>
-
-            <div className="right">
-                <img src={logonome} alt="logoNome" />
-            </div>
-        </div>
+                </div>
+                <button type="submit" className="btn-submit">Cadastrar</button>
+            </form>
+        </LayoutAcesso>
     );
 };
 

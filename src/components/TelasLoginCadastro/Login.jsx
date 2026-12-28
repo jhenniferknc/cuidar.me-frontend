@@ -1,10 +1,9 @@
-import './LoginCadastro.css';
 import api from '../../services/api';
 import { iniciarSessao } from '../../services/sessao';
-import { useNavigate, useSearchParams } from 'react-router-dom';
-import logonome from '../../assets/logonome.webp';
+import { NavLink, useNavigate, useSearchParams } from 'react-router-dom';
 import { useState } from 'react';
 import { useAvisos } from '../Avisos/Avisos';
+import LayoutAcesso from './LayoutAcesso';
 
 const Login = () => {
     const { avisarErro } = useAvisos();
@@ -30,40 +29,44 @@ const Login = () => {
     };
 
     return (
-        <div className="pagina-logincadastro-container">
-            <div className="conteudo">
-                <h1>Login</h1>
-
-                <form className="form-group" onSubmit={handleLogin}>
-                    {sessaoExpirada && (
-                        <p className="aviso-sessao" role="status">
-                            Sua sessão expirou. Entre de novo para continuar.
-                        </p>
-                    )}
+        <LayoutAcesso
+            titulo="Entrar"
+            subtitulo="Use seu e-mail e senha para acessar o consultório."
+            rodape={<>Ainda não tem conta? <NavLink to="/cadastro">Cadastre-se</NavLink></>}
+        >
+            <form className="acesso-form" onSubmit={handleLogin}>
+                {sessaoExpirada && (
+                    <p className="aviso-sessao" role="status">
+                        Sua sessão expirou. Entre de novo para continuar.
+                    </p>
+                )}
+                <div className="acesso-campo">
+                    <label htmlFor="login-email">E-mail</label>
                     <input
-                        type="text"
-                        placeholder="E-mail"
+                        type="email"
+                        id="login-email"
+                        placeholder="voce@exemplo.com"
+                        autoComplete="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         required
                     />
+                </div>
+                <div className="acesso-campo">
+                    <label htmlFor="login-senha">Senha</label>
                     <input
                         type="password"
-                        placeholder="Senha"
+                        id="login-senha"
+                        placeholder="Sua senha"
+                        autoComplete="current-password"
                         value={senha}
                         onChange={(e) => setSenha(e.target.value)}
                         required
                     />
-                    <div className="form-options">
-                        <button type="submit" className="btn-submit">Entrar</button>
-                    </div>
-                </form>
-            </div>
-
-            <div className="right">
-                <img src={logonome} alt="logoNome" />
-            </div>
-        </div>
+                </div>
+                <button type="submit" className="btn-submit">Entrar</button>
+            </form>
+        </LayoutAcesso>
     );
 };
 

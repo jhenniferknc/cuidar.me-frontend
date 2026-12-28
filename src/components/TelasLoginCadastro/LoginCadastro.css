@@ -1,61 +1,125 @@
-.pagina-logincadastro-container {
-    display: flex;
-    height: 100vh;
-    animation: fadeIn 1.5s ease forwards;
-    opacity: 0;
+.acesso {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: 100vh;
 }
 
-@keyframes fadeIn {
-    to {
-        opacity: 1;
-    }
-}
-
-.conteudo {
-    flex: 1;
-    background-color: #fff;
-    padding: 60px 40px;
+.acesso-marca {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
-    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    gap: 1.5rem;
+    padding: clamp(2rem, 6vw, 5rem);
+    background: var(--gradiente-fundo);
+    color: white;
 }
 
-.conteudo h1 {
-    background: var(--gradiente-roxo);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    color: transparent;
-    margin-bottom: 30px;
-    font-size: 32px;
+.acesso-logo {
+    display: block;
+    width: min(100%, 360px);
+    height: auto;
+    filter: drop-shadow(0 0 10px #ffffff);
 }
 
-.pagina-logincadastro-container .form-group {
-    width: 100%;
-    max-width: 300px;
+.acesso-slogan {
+    max-width: 26ch;
+    font-size: clamp(1.5rem, 1rem + 1.6vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.2;
+    text-shadow: 0 2px 8px rgba(31, 31, 139, 0.25);
+}
+
+.acesso-beneficios {
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 0.75rem;
+    list-style: none;
+    font-size: 1.05rem;
 }
 
-.pagina-logincadastro-container .form-group input {
-    padding: 12px 10px;
-    border: none;
-    border-bottom: 2px solid #ccc;
-    background-color: #f9f9ff;
+.acesso-beneficios li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.acesso-beneficios svg {
+    flex-shrink: 0;
+    padding: 0.35rem;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+.acesso-conteudo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    padding: clamp(1.5rem, 5vw, 4rem) var(--margem-pagina);
+    background-color: #f8f7fc;
+}
+
+.acesso-cartao {
+    width: min(100%, 440px);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(31, 31, 139, 0.12);
+}
+
+.acesso-cartao h1 {
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--roxo-600);
+}
+
+.acesso-subtitulo {
+    margin-top: 0.35rem;
+    color: var(--cinza-500);
+}
+
+.acesso-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    margin-top: 1.75rem;
+}
+
+.acesso-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.acesso-campo label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--cinza-600);
+}
+
+.acesso-campo input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--ardosia-300);
+    border-radius: 10px;
+    background-color: var(--ardosia-50);
+    font-size: 16px;
+    color: var(--ardosia-700);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.acesso-campo input::placeholder {
+    color: var(--ardosia-400);
+}
+
+.acesso-campo input:focus {
     outline: none;
-    font-size: 14px;
-    transition: border-color 0.3s;
+    border-color: var(--roxo-400);
+    box-shadow: 0 0 0 3px rgba(167, 85, 247, 0.2);
 }
 
-.pagina-logincadastro-container .form-group input:focus {
-    border-bottom: 2px solid var(--cor-roxo);
-}
-
-.pagina-logincadastro-container .aviso-sessao {
-    margin: 0;
+.aviso-sessao {
     padding: 10px 12px;
     border-left: 4px solid var(--cor-roxo);
     border-radius: 6px;
@@ -65,81 +129,82 @@
 }
 
 .regra-senha {
-    margin-top: -8px;
-    font-size: 12px;
+    font-size: 0.8rem;
     color: var(--cinza-500);
 }
 
-.form-options {
-    margin-top: 40px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
+.acesso .btn-submit {
+    margin-top: 0.5rem;
+    padding: 14px;
+    background: var(--gradiente-botao);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.form-options a {
-    background: var(--gradiente-botao);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    color: transparent;
-    font-size: 14px;
+.acesso .btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(162, 89, 255, 0.45);
+}
+
+.acesso-rodape {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--cinza-100);
+    text-align: center;
+    color: var(--cinza-600);
+}
+
+.acesso-rodape a {
+    font-weight: 700;
+    color: var(--roxo-600);
+}
+
+.acesso-voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--roxo-600);
     text-decoration: none;
 }
 
-.btn-submit {
-    padding: 10px 40px;
-    background: var(--gradiente-botao);
-    color: #fff;
-    border: none;
-    border-radius: 20px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: background-color 0.3s;
+.acesso-voltar:hover {
+    text-decoration: underline;
 }
 
-.btn-submit:hover {
-    transform: scale(1.05);
-    background-color: #7a00ff;
-    box-shadow: 0 6px 16px rgba(162, 89, 255, 0.6)
-}
-
-.right {
-    flex: 1;
-    background: var(--gradiente-fundo);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-}
-
-.right img {
-    width: 400px;
-    height: auto;
-    filter: drop-shadow(0 0 10px #ffffff);
-    animation: brilho 2s ease-in-out infinite alternate;
-}
-@media (max-width: 768px) {
-    .pagina-logincadastro-container {
-        flex-direction: column;
-        height: auto;
-        min-height: 100vh;
+@media (max-width: 800px) {
+    .acesso {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
     }
 
-    .right {
-        order: -1;
-        flex: none;
-        padding: 32px 24px;
+    .acesso-marca {
+        align-items: center;
+        gap: 0.5rem;
+        padding: 1.5rem var(--margem-pagina);
+        text-align: center;
     }
 
-    .right img {
-        width: 220px;
-        max-width: 100%;
+    .acesso-logo {
+        width: 190px;
     }
 
-    .conteudo {
-        padding: 40px 24px;
-        box-shadow: none;
+    .acesso-slogan {
+        max-width: none;
+        font-size: 1.05rem;
+    }
+
+    .acesso-beneficios {
+        display: none;
+    }
+
+    .acesso-conteudo {
+        justify-content: flex-start;
     }
 }
